@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Pre-commit check: blocks anything that must never be committed to this public repository.
+# Installed with: git config core.hooksPath tools/hooks
+# Blocks: anything under data/, databases, .env files, the private instruction files,
+# Claude Code local settings, files over 50 MB, and text that looks like a secret.
+set -u
+
+MAX_BYTES=$((50 * 1024 * 1024))
+fail=0
+
+block() {
+  echo "pre-commit: BLOCKED $1 ($2)" >&2
+  fail=1
+}
+
+while IFS= read -r -d '' path; do
+  case "$path" in
+    data/*)                       block "$path" "data is archived in GitHub Releases, never committed" ;;
+    *.db|*.sqlite|*.sqlite3)      block "$path" "database file" ;;
+    .env|.env.*|*/.env|*/.env.*)  block "$path" "environment/secret file" ;;
+    CLAUDE.md|CLAUDE.local.md)    block "$path" "private instruction file" ;;
+    .claude/settings.local.json)  block "$path" "private Claude Code settings" ;;
+  esac
+
+  size=$(git cat-file -s ":$path" 2>/dev/null || echo 0)
+  if [ "$size" -gt "$MAX_BYTES" ]; then
+    block "$path" "file is $size bytes; the limit is 50 MB"
+  fi
+
+  # Look for likely secrets in the staged version of text files.
+  if git show ":$path" 2>/dev/null | LC_ALL=C grep -I -q -E \
+      '(ghp_|github_pat_|gho_|ghs_)[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(SOCRATA_APP_TOKEN|SEC_USER_AGENT)[[:space:]]*[:=][[:space:]]*["'"'"']?[^[:space:]"'"'"'$]'; then
+    block "$path" "looks like it contains a token, key or secret value"
+  fi
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+
+if [ "$fail" -ne 0 ]; then
+  echo "pre-commit: commit stopped. Unstage the files above (git restore --staged <file>)." >&2
+  echo "pre-commit: never bypass this check with --no-verify." >&2
+  exit 1
+fi
+exit 0

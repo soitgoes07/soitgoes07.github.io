@@ -1,0 +1,21 @@
+# Private instructions, context and Claude Code settings: private by the owner's decision
+CLAUDE.md
+CLAUDE.local.md
+.claude/settings.local.json
+
+# All data (raw, parsed, checks) is archived in GitHub Releases and never committed
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets
+.env
+.env.*
+
+# Python, notebooks, OS and editor files
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
