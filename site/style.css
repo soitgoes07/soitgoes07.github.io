@@ -1,8 +1,17 @@
 :root {
+  color-scheme: light dark;
+  --font: system-ui, sans-serif;
   --text: #1d2733;
   --muted: #52606d;
   --background: #ffffff;
   --rule: #d5dbe1;
+  /* One accent per work area, the same everywhere on the site. */
+  --pricing: #0b6e5f;
+  --fpa: #8a4b08;
+  --data: #3f51b5;
+  --page-width: 60rem;
+  --text-width: 40rem;
+  --gutter: 1.25rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -11,31 +20,170 @@
     --muted: #a9b4bf;
     --background: #14191f;
     --rule: #36414c;
+    --pricing: #5cc9b5;
+    --fpa: #e5a663;
+    --data: #a3b1f5;
   }
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font: 1.0625rem/1.6 system-ui, sans-serif;
+  font: 1.0625rem/1.6 var(--font);
 }
 
-main {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem;
+/* Bands run the full width of the screen; their contents stay in the center column.
+   A later full-width chart goes in .hero as a direct child with max-width: none. */
+.site-header,
+main > section,
+.site-footer {
+  padding: 0 var(--gutter);
 }
 
-h1 {
-  margin: 0 0 1rem;
-  font-size: 1.875rem;
+.site-header > *,
+main > section > *,
+.site-footer > * {
+  max-width: var(--page-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+main > section {
+  padding-top: 2.5rem;
+}
+
+/* Long lines are hard to read, so text stops well short of the full column. */
+main > section > p {
+  padding-right: max(0rem, min(100%, var(--page-width)) - var(--text-width));
+}
+
+h1,
+h2,
+h3 {
   line-height: 1.2;
 }
 
-.status {
-  margin-top: 2rem;
+h1 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+}
+
+h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.site-header {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-name {
+  margin-bottom: 0;
+  font-weight: 600;
+}
+
+.results ul {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  list-style: none;
+}
+
+.results li {
+  color: var(--muted);
+}
+
+.results strong {
+  display: block;
+  color: var(--text);
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.work-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.work {
   padding-top: 1rem;
+  border-top: 3px solid var(--accent);
+}
+
+.work h3 {
+  margin: 0 0 0.5rem;
+}
+
+.work a {
+  color: var(--accent);
+}
+
+.work-pricing { --accent: var(--pricing); }
+.work-fpa { --accent: var(--fpa); }
+.work-data { --accent: var(--data); }
+
+.facts {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+}
+
+.facts > div {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
+}
+
+.site-footer p {
+  margin-bottom: 0;
+}
+
+@media (min-width: 45rem) {
+  main > section {
+    padding-top: 3.5rem;
+  }
+
+  .results ul,
+  .work-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .facts > div {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 1.5rem;
+  }
 }
