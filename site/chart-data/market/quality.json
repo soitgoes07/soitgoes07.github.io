@@ -1,0 +1,99 @@
+{
+ "rows_total": 73815,
+ "rows_window": 65120,
+ "tickers": 37,
+ "trading_days": 1760,
+ "days_per_ticker_min": 1760,
+ "days_per_ticker_max": 1760,
+ "missing_prices": 0,
+ "duplicate_days": 0,
+ "nonpositive_prices": 0,
+ "first_day": "2019-01-02",
+ "last_day": "2025-12-31",
+ "splits": 12,
+ "splits_still_jumping": 0,
+ "dividends_window": 890,
+ "largest_adjustment_gap": 4.2e-05,
+ "range_rows": [
+  {
+   "ticker": "ORCL",
+   "date": "2026-12-08",
+   "in_window": false
+  }
+ ],
+ "range_row_count": 1,
+ "range_rows_in_window": 0,
+ "ten_year_missing": 13,
+ "vix_missing": 0,
+ "fed_funds_missing": 0,
+ "pfizer": {
+  "date": "2020-11-17",
+  "ratio": 1.054,
+  "value_removed_share": 0.051233
+ },
+ "ten_year_missing_weekly": 1,
+ "checks": [
+  {
+   "name": "every ticker has every trading day",
+   "passed": true
+  },
+  {
+   "name": "no missing price",
+   "passed": true
+  },
+  {
+   "name": "no duplicate day",
+   "passed": true
+  },
+  {
+   "name": "no zero or negative price",
+   "passed": true
+  },
+  {
+   "name": "prices are adjusted for splits",
+   "passed": true
+  },
+  {
+   "name": "prices are adjusted for dividends",
+   "passed": true
+  },
+  {
+   "name": "no row in the window has a price outside its day's range",
+   "passed": true
+  },
+  {
+   "name": "yearly returns compound to the full-period growth",
+   "passed": true
+  },
+  {
+   "name": "weekly drawdowns are never deeper than the daily maximum",
+   "passed": true
+  },
+  {
+   "name": "SPY's 2024 return ties to its prospectus",
+   "passed": true
+  },
+  {
+   "name": "SQL and Python agree on returns",
+   "passed": true
+  },
+  {
+   "name": "SQL and Python agree on losers by year",
+   "passed": true
+  },
+  {
+   "name": "SQL and Python agree on drawdowns",
+   "passed": true
+  },
+  {
+   "name": "SQL and Python agree on high-VIX weeks",
+   "passed": true
+  },
+  {
+   "name": "SQL and Python agree on total growth",
+   "passed": true
+  }
+ ],
+ "checks_passed": 15,
+ "checks_total": 15
+}

@@ -10,7 +10,7 @@ This project is in progress. The site isn't published yet.
 2. **Parse and check.** Separate scripts turn the raw files into tables and test them. Data that fails a check is set aside, not published.
 3. **Publish.** The site's figures are generated from the checked tables, not typed in by hand. The few career figures on the home page come from `site/content/facts.json`, where each one has the date it was approved.
 
-So far, the home page and the fetch step for Texas are built.
+So far, the home page, the stock-market case study and the fetch step for Texas are built.
 
 ## Data sources
 
@@ -20,7 +20,9 @@ So far, the home page and the fetch step for Texas are built.
 | Oregon Department of Transportation bid data | Item prices by bidder (planned) |
 | Tennessee Department of Transportation lettings | Item prices, totals and awards (planned) |
 | FHWA National Highway Construction Cost Index, FRED producer prices | Cost benchmarks (planned) |
-| SEC EDGAR | Company filings for the financial case study (planned) |
+| SEC EDGAR | Checks on the stock-market page; company filings for the financial case study (planned) |
+| Yahoo Finance via yfinance | Stock-market case study. Only derived figures are published, never prices |
+| FRED: Treasury yields, fed funds rate, VIX | Stock-market case study |
 
 Texas data is credited to the Texas Department of Transportation (TxDOT). This project isn't affiliated with or endorsed by any agency listed here.
 
@@ -36,9 +38,12 @@ git config core.hooksPath tools/hooks
 python -m pytest
 python -m pipeline.build_home
 python -m pipeline.fetch_texas
+python -m pipeline.build_market
 ```
 
 `build_home` writes `site/index.html` from `pipeline/templates/home.html` and the facts file, so edit those, not the page.
+
+`build_market` writes `site/market-data.html` from its template and the JSON files in `site/chart-data/market/`. Those files come from `python -m pipeline.market_data`, which reads a private database of Yahoo prices. The database isn't published, because Yahoo's data is for personal use, so that step and one test run only on the author's computer.
 
 The download script needs an environment variable, `SEC_USER_AGENT`, holding your name and email. It's sent to the data site as a contact.
 

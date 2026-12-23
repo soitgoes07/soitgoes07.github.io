@@ -1,5 +1,7 @@
 [
   {"id": "pricing", "heading": "Pricing", "on": false, "page": "", "summary": "", "link_text": ""},
   {"id": "fpa", "heading": "FP&A", "on": false, "page": "", "summary": "", "link_text": ""},
-  {"id": "data", "heading": "Data", "on": false, "page": "", "summary": "", "link_text": ""}
+  {"id": "data", "heading": "Data", "on": true, "page": "market-data.html",
+   "summary": "Did the riskier stocks pay investors more? {{summary:finding|text}}",
+   "link_text": "See the charts, the SQL and the data checks"}
 ]

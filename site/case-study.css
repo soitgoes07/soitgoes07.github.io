@@ -1,0 +1,398 @@
+/* Case-study pages: stat cards, charts, tables. Colors come from style.css. */
+.case a {
+  color: var(--accent);
+}
+
+.case { --accent: var(--data); }
+
+.case h3 {
+  margin: 2rem 0 0.5rem;
+}
+
+.finding {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cards li {
+  padding-top: 0.75rem;
+  border-top: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.cards strong {
+  display: block;
+  color: var(--text);
+  font-size: 1.875rem;
+  line-height: 1.2;
+}
+
+/* --- charts --- */
+.chart {
+  position: relative;
+  margin: 1.25rem auto;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart svg text {
+  fill: var(--text);
+  font: 12px var(--font);
+}
+
+.chart svg .tick,
+.chart svg .axis,
+.chart svg .reference text {
+  fill: var(--muted);
+}
+
+.chart svg .tick {
+  font-variant-numeric: tabular-nums;
+}
+
+.chart svg.wide {
+  display: none;
+}
+
+.grid line {
+  stroke: var(--rule);
+}
+
+.reference line {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.dot .mark {
+  fill: var(--sector);
+  stroke: var(--background);
+  stroke-width: 2;
+  paint-order: stroke;
+}
+
+/* A halo keeps names readable where they cross a line. */
+.dot text,
+.point text {
+  stroke: var(--background);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.live .dot {
+  cursor: pointer;
+}
+
+.live svg.scatter,
+.live svg.lines {
+  touch-action: pan-y;
+}
+
+.dot.faded {
+  opacity: 0.15;
+}
+
+.dot.faded.near {
+  opacity: 1;
+}
+
+.dot.near .mark,
+.dot.chosen .mark {
+  stroke: var(--text);
+}
+
+.dot:focus {
+  outline: none;
+}
+
+.dot:focus-visible .mark {
+  stroke: var(--text);
+  stroke-width: 4;
+}
+
+.chart svg.lines:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line-stock { stroke: var(--sector); }
+.line-spy { stroke: var(--muted); }
+.line-ten-year { stroke: var(--data); }
+.line-fed-funds { stroke: var(--muted); }
+.line-vix { stroke: var(--text); }
+
+.point circle {
+  fill: var(--sector);
+  stroke: var(--background);
+  stroke-width: 2;
+}
+
+.cross {
+  stroke: var(--muted);
+}
+
+.sector-communication { --sector: var(--communication); }
+.sector-discretionary { --sector: var(--discretionary); }
+.sector-staples { --sector: var(--staples); }
+.sector-energy { --sector: var(--energy); }
+.sector-financials { --sector: var(--financials); }
+.sector-health { --sector: var(--health); }
+.sector-industrials { --sector: var(--industrials); }
+.sector-technology { --sector: var(--technology); }
+.sector-materials { --sector: var(--materials); }
+.sector-real-estate { --sector: var(--real-estate); }
+.sector-utilities { --sector: var(--utilities); }
+.sector-benchmark { --sector: var(--text); }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+}
+
+.live button.key {
+  cursor: pointer;
+}
+
+.key[aria-pressed="true"] {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.key svg {
+  width: 14px;
+  height: 14px;
+}
+
+.key .swatch {
+  width: 18px;
+  height: 0;
+  border-top: 3px solid;
+}
+
+.swatch.line-stock { border-color: var(--sector); }
+.swatch.line-spy { border-color: var(--muted); }
+.swatch.line-ten-year { border-color: var(--data); }
+.swatch.line-fed-funds { border-color: var(--muted); }
+.swatch.line-vix { border-color: var(--text); }
+
+.tip {
+  position: absolute;
+  z-index: 1;
+  width: 13rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  background: var(--background);
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.2);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.tip strong {
+  display: block;
+}
+
+.readout {
+  min-height: 3.2em;
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.chart-title {
+  margin: 1rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* --- stock panel --- */
+.panel {
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--sector);
+  border-radius: 0.375rem;
+}
+
+.panel h3 {
+  margin-top: 0;
+}
+
+.picker {
+  margin-bottom: 1rem;
+}
+
+.picker select {
+  max-width: 100%;
+  min-height: 2.5rem;
+  font: inherit;
+}
+
+.no-script .picker,
+.no-script .hint {
+  display: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1rem;
+}
+
+.stats dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.stats dd {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* --- tables, lists, code --- */
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+caption {
+  padding-bottom: 0.5rem;
+  color: var(--muted);
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.375rem 1rem 0.375rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+td.figure,
+th.figure {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.top-lists {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.top-lists h3 {
+  margin-top: 0;
+}
+
+.top-lists ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.sql {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+summary {
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+details {
+  margin-bottom: 1rem;
+}
+
+.issues {
+  padding-left: 1.25rem;
+}
+
+.issues li {
+  max-width: var(--text-width);
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 45rem) {
+  .chart svg.wide {
+    display: block;
+  }
+
+  .chart svg.phone {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .panel {
+    padding: 1.5rem;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .top-lists {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}

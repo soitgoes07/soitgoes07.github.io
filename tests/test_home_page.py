@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 
 import pytest
 
-from pipeline import build_home as bh
+from pipeline import build_home as bh, slots
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1] / "site"
@@ -20,7 +20,8 @@ SPOKEN_ATTRIBUTES = {"alt", "title", "aria-label", "placeholder"}
 
 
 class Reader(HTMLParser):
-    """Splits a page into text inside fact slots and all other text a visitor or search engine sees."""
+    """Splits a page into text inside fact and pipeline-figure slots, and all other text a visitor or
+    search engine sees."""
 
     def __init__(self, html):
         super().__init__()
@@ -39,6 +40,9 @@ class Reader(HTMLParser):
         if "data-fact" in attrs:
             self._fact = attrs["data-fact"]
             self.slots.append([self._fact, ""])
+        if "data-num" in attrs:
+            self._fact = "num " + attrs["data-num"]
+            self.slots.append([self._fact, ""])
 
     def handle_endtag(self, tag):
         if tag == self._hidden:
@@ -54,11 +58,23 @@ class Reader(HTMLParser):
             self.other.append(data)
 
 
+def traced(ref, text):
+    """Whether a figure is exactly what its pipeline output file holds."""
+    try:
+        return text == slots.show(slots.load(), *re.fullmatch(r"(\w+):(.+)\|(\w+)", ref).groups())
+    except (AttributeError, KeyError, IndexError, StopIteration, TypeError, ValueError):
+        return False
+
+
 def number_problems(html, facts):
-    """Every number on the page that isn't an approved value in its own slot."""
+    """Every number on the page that isn't an approved fact or a pipeline figure in its own slot."""
     page = Reader(html)
     problems = [t.strip() for t in page.other if NUMBER.search(t)]
     for fact_id, text in page.slots:
+        if fact_id.startswith("num "):
+            if not traced(fact_id[4:], text):
+                problems.append(f"{fact_id}: {text}")
+            continue
         fact = facts.get(fact_id, {})
         if text not in (fact.get("figure"), fact.get("in_words")):
             problems.append(f"{fact_id}: {text}")
@@ -88,6 +104,10 @@ FACTS = {"years": {"id": "years", "figure": "6", "in_words": "six", "approved": 
     '<p><span data-fact="years">7</span> years</p>',
     '<p><span data-fact="unknown">6</span> years</p>',
     '<p><span data-fact="years">6</span> years and 6 more</p>',
+    '<p><span data-num="summary:meta.stocks|count">35</span> stocks</p>',
+    '<p><span data-num="summary:meta.nothing|count">36</span> stocks</p>',
+    '<p><span data-num="typed by hand">36</span> stocks</p>',
+    '<p><span data-num="summary:meta.stocks|count">36</span> stocks over 7 years</p>',
 ])
 def test_a_number_not_from_the_facts_file_is_caught(html):
     assert number_problems(html, FACTS)
@@ -149,9 +169,15 @@ def sections(**changes):
     return [first, {"id": "fpa", "heading": "FP&A", "on": False}]
 
 
+def test_only_the_data_section_is_on():
+    assert {s["id"]: s["on"] for s in bh.load_sections()} == {
+        "pricing": False, "fpa": False, "data": True}
+    html = PAGE.read_text()
+    assert "work-data" in html and "work-pricing" not in html and "work-fpa" not in html
+
+
 def test_my_work_is_absent_while_every_section_is_off():
-    assert [s["on"] for s in bh.load_sections()] == [False, False, False]
-    assert "My work" not in PAGE.read_text()
+    assert "My work" not in bh.build(sections=[s | {"on": False} for s in bh.load_sections()])
 
 
 def test_only_sections_switched_on_appear(tmp_path):

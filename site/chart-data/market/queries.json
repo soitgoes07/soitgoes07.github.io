@@ -1,0 +1,362 @@
+[
+ {
+  "id": "1-beat_spy",
+  "question": "Which stocks returned more than SPY over the whole period?",
+  "sql": "WITH ends AS (\n  SELECT ticker, MIN(date) AS first_day, MAX(date) AS last_day, COUNT(*) - 1 AS days\n  FROM prices\n  WHERE date BETWEEN '2019-01-01' AND '2025-12-31'\n  GROUP BY ticker\n),\nreturns AS (\n  SELECT e.ticker,\n         POW(b.adj_close / a.adj_close, 252.0 / e.days) - 1 AS annual_return\n  FROM ends e\n  JOIN prices a ON a.ticker = e.ticker AND a.date = e.first_day\n  JOIN prices b ON b.ticker = e.ticker AND b.date = e.last_day\n)\nSELECT r.ticker AS \"Ticker\",\n       c.company AS \"Company\",\n       ROUND(100 * r.annual_return, 1) AS \"Return per year, %\",\n       ROUND(100 * (r.annual_return - spy.annual_return), 1) AS \"Ahead of SPY, points\"\nFROM returns r\nJOIN companies c ON c.ticker = r.ticker\nJOIN returns spy ON spy.ticker = 'SPY'\nWHERE r.annual_return > spy.annual_return\nORDER BY r.annual_return DESC;",
+  "columns": [
+   "Ticker",
+   "Company",
+   "Return per year, %",
+   "Ahead of SPY, points"
+  ],
+  "rows": [
+   [
+    "NVDA",
+    "NVIDIA",
+    77.7,
+    60.4
+   ],
+   [
+    "TSLA",
+    "Tesla",
+    55.5,
+    38.2
+   ],
+   [
+    "LLY",
+    "Eli Lilly",
+    39.6,
+    22.4
+   ],
+   [
+    "AAPL",
+    "Apple",
+    32.8,
+    15.6
+   ],
+   [
+    "GS",
+    "Goldman Sachs",
+    29.3,
+    12.1
+   ],
+   [
+    "GOOGL",
+    "Alphabet",
+    29.2,
+    12.0
+   ],
+   [
+    "CAT",
+    "Caterpillar",
+    26.9,
+    9.7
+   ],
+   [
+    "MSFT",
+    "Microsoft",
+    26.3,
+    9.1
+   ],
+   [
+    "META",
+    "Meta Platforms",
+    25.6,
+    8.3
+   ],
+   [
+    "ORCL",
+    "Oracle",
+    25.1,
+    7.9
+   ],
+   [
+    "COST",
+    "Costco",
+    24.6,
+    7.4
+   ],
+   [
+    "WMT",
+    "Walmart",
+    21.9,
+    4.6
+   ],
+   [
+    "JPM",
+    "JPMorgan Chase",
+    21.7,
+    4.5
+   ],
+   [
+    "NFLX",
+    "Netflix",
+    19.7,
+    2.5
+   ]
+  ],
+  "row_count": 14
+ },
+ {
+  "id": "2-losers_by_year",
+  "question": "How many of the stocks lost money in each year, and what did SPY do?",
+  "sql": "WITH days AS (\n  SELECT ticker, date, adj_close, SUBSTR(date, 1, 4) AS year,\n         ROW_NUMBER() OVER (PARTITION BY ticker, SUBSTR(date, 1, 4) ORDER BY date DESC) AS from_end,\n         FIRST_VALUE(adj_close) OVER (PARTITION BY ticker ORDER BY date) AS first_close\n  FROM prices\n  WHERE date BETWEEN '2019-01-01' AND '2025-12-31'\n),\nyearly AS (\n  SELECT ticker, year,\n         adj_close / COALESCE(LAG(adj_close) OVER (PARTITION BY ticker ORDER BY year),\n                              first_close) - 1 AS year_return\n  FROM days\n  WHERE from_end = 1\n)\nSELECT CAST(year AS INTEGER) AS \"Year\",\n       SUM(ticker <> 'SPY' AND year_return < 0) AS \"Stocks that lost money\",\n       SUM(ticker <> 'SPY') AS \"Stocks\",\n       ROUND(100 * MAX(CASE WHEN ticker = 'SPY' THEN year_return END), 1) AS \"SPY return, %\"\nFROM yearly\nGROUP BY year\nORDER BY year;",
+  "columns": [
+   "Year",
+   "Stocks that lost money",
+   "Stocks",
+   "SPY return, %"
+  ],
+  "rows": [
+   [
+    2019,
+    1,
+    36,
+    31.1
+   ],
+   [
+    2020,
+    7,
+    36,
+    18.3
+   ],
+   [
+    2021,
+    3,
+    36,
+    28.7
+   ],
+   [
+    2022,
+    27,
+    36,
+    -18.2
+   ],
+   [
+    2023,
+    9,
+    36,
+    26.2
+   ],
+   [
+    2024,
+    8,
+    36,
+    24.9
+   ],
+   [
+    2025,
+    7,
+    36,
+    17.7
+   ]
+  ],
+  "row_count": 7
+ },
+ {
+  "id": "3-deepest_falls",
+  "question": "Which stocks fell furthest from a peak, and how long did they take to get back?",
+  "sql": "WITH peaks AS (\n  SELECT ticker, date, adj_close,\n         MAX(adj_close) OVER (PARTITION BY ticker ORDER BY date) AS peak\n  FROM prices\n  WHERE date BETWEEN '2019-01-01' AND '2025-12-31' AND ticker <> 'SPY'\n),\nranked AS (\n  SELECT ticker, date AS low_day, peak, adj_close / peak - 1 AS fall,\n         ROW_NUMBER() OVER (PARTITION BY ticker ORDER BY adj_close / peak) AS depth\n  FROM peaks\n),\ndeepest AS (\n  SELECT * FROM ranked WHERE depth = 1 ORDER BY fall LIMIT 10\n)\nSELECT d.ticker AS \"Ticker\",\n       c.company AS \"Company\",\n       ROUND(100 * d.fall, 1) AS \"Deepest fall, %\",\n       d.low_day AS \"Lowest day\",\n       COALESCE(MIN(p.date), 'Not by the end of 2025') AS \"Back to its old peak\"\nFROM deepest d\nJOIN companies c ON c.ticker = d.ticker\nLEFT JOIN prices p ON p.ticker = d.ticker AND p.date > d.low_day\n                  AND p.date <= '2025-12-31' AND p.adj_close >= d.peak\nGROUP BY d.ticker\nORDER BY d.fall;",
+  "columns": [
+   "Ticker",
+   "Company",
+   "Deepest fall, %",
+   "Lowest day",
+   "Back to its old peak"
+  ],
+  "rows": [
+   [
+    "BA",
+    "Boeing",
+    -77.9,
+    "2020-03-20",
+    "Not by the end of 2025"
+   ],
+   [
+    "META",
+    "Meta Platforms",
+    -76.7,
+    "2022-11-03",
+    "2024-01-19"
+   ],
+   [
+    "NFLX",
+    "Netflix",
+    -75.9,
+    "2022-05-11",
+    "2024-08-20"
+   ],
+   [
+    "TSLA",
+    "Tesla",
+    -73.6,
+    "2023-01-03",
+    "2024-12-11"
+   ],
+   [
+    "NKE",
+    "Nike",
+    -68.5,
+    "2025-04-08",
+    "Not by the end of 2025"
+   ],
+   [
+    "NVDA",
+    "NVIDIA",
+    -66.3,
+    "2022-10-14",
+    "2023-05-25"
+   ],
+   [
+    "UNH",
+    "UnitedHealth Group",
+    -61.4,
+    "2025-08-01",
+    "Not by the end of 2025"
+   ],
+   [
+    "XOM",
+    "Exxon Mobil",
+    -60.3,
+    "2020-03-23",
+    "2022-01-11"
+   ],
+   [
+    "PFE",
+    "Pfizer",
+    -59.0,
+    "2025-04-10",
+    "Not by the end of 2025"
+   ],
+   [
+    "AMZN",
+    "Amazon",
+    -56.1,
+    "2022-12-28",
+    "2024-04-11"
+   ]
+  ],
+  "row_count": 10
+ },
+ {
+  "id": "4-high_vix",
+  "question": "How did SPY do in the week after VIX ended a week high, compared with low?",
+  "sql": "WITH spy AS (\n  SELECT date, adj_close,\n         ROW_NUMBER() OVER (PARTITION BY DATE(date, 'weekday 5') ORDER BY date DESC) AS from_end\n  FROM prices\n  WHERE ticker = 'SPY' AND date BETWEEN '2019-01-01' AND '2025-12-31'\n),\nweek_ends AS (\n  SELECT date, LEAD(adj_close) OVER (ORDER BY date) / adj_close - 1 AS next_week\n  FROM spy\n  WHERE from_end = 1\n),\nthirds AS (\n  SELECT v.value AS vix, w.next_week, NTILE(3) OVER (ORDER BY v.value, w.date) AS third\n  FROM week_ends w\n  JOIN macro v ON v.series_id = 'VIXCLS' AND v.date = w.date\n  WHERE w.next_week IS NOT NULL\n)\nSELECT CASE third WHEN 1 THEN 'Calmest third' WHEN 2 THEN 'Middle third'\n                  ELSE 'Highest third' END AS \"Weeks by VIX\",\n       COUNT(*) AS \"Weeks\",\n       ROUND(MIN(vix), 1) || ' to ' || ROUND(MAX(vix), 1) AS \"VIX range\",\n       ROUND(100 * AVG(next_week), 2) AS \"SPY's average next week, %\",\n       ROUND(100.0 * SUM(next_week > 0) / COUNT(*), 0) AS \"Weeks SPY rose, %\"\nFROM thirds\nGROUP BY third\nORDER BY third;",
+  "columns": [
+   "Weeks by VIX",
+   "Weeks",
+   "VIX range",
+   "SPY's average next week, %",
+   "Weeks SPY rose, %"
+  ],
+  "rows": [
+   [
+    "Calmest third",
+    122,
+    "11.9 to 16.0",
+    0.26,
+    60.0
+   ],
+   [
+    "Middle third",
+    122,
+    "16.1 to 20.9",
+    0.1,
+    55.0
+   ],
+   [
+    "Highest third",
+    121,
+    "20.9 to 66.0",
+    0.65,
+    58.0
+   ]
+  ],
+  "row_count": 3
+ },
+ {
+  "id": "5-dividend_share",
+  "question": "Where did dividends matter most to the ending value?",
+  "sql": "WITH ends AS (\n  SELECT ticker, MIN(date) AS first_day, MAX(date) AS last_day\n  FROM prices\n  WHERE date BETWEEN '2019-01-01' AND '2025-12-31'\n  GROUP BY ticker\n),\ngrowth AS (\n  SELECT e.ticker,\n         b.close / a.close - 1 AS price_only,\n         b.adj_close / a.adj_close - 1 AS with_dividends\n  FROM ends e\n  JOIN prices a ON a.ticker = e.ticker AND a.date = e.first_day\n  JOIN prices b ON b.ticker = e.ticker AND b.date = e.last_day\n)\nSELECT g.ticker AS \"Ticker\",\n       c.company AS \"Company\",\n       ROUND(100 * g.price_only, 1) AS \"Price change, %\",\n       ROUND(100 * g.with_dividends, 1) AS \"With dividends, %\",\n       ROUND(100 * ((1 + g.with_dividends) / (1 + g.price_only) - 1), 1)\n         AS \"Extra ending value, %\"\nFROM growth g\nJOIN companies c ON c.ticker = g.ticker\nWHERE g.ticker <> 'SPY'\nORDER BY (1 + g.with_dividends) / (1 + g.price_only) DESC\nLIMIT 10;",
+  "columns": [
+   "Ticker",
+   "Company",
+   "Price change, %",
+   "With dividends, %",
+   "Extra ending value, %"
+  ],
+  "rows": [
+   [
+    "VZ",
+    "Verizon",
+    -27.3,
+    6.7,
+    46.8
+   ],
+   [
+    "XOM",
+    "Exxon Mobil",
+    72.7,
+    139.1,
+    38.5
+   ],
+   [
+    "PFE",
+    "Pfizer",
+    -39.3,
+    -16.4,
+    37.8
+   ],
+   [
+    "CVX",
+    "Chevron",
+    37.7,
+    87.3,
+    36.0
+   ],
+   [
+    "DUK",
+    "Duke Energy",
+    38.4,
+    83.3,
+    32.5
+   ],
+   [
+    "KO",
+    "Coca-Cola",
+    49.0,
+    84.7,
+    24.0
+   ],
+   [
+    "JNJ",
+    "Johnson & Johnson",
+    62.0,
+    97.2,
+    21.7
+   ],
+   [
+    "JPM",
+    "JPMorgan Chase",
+    224.5,
+    294.8,
+    21.7
+   ],
+   [
+    "PLD",
+    "Prologis",
+    123.8,
+    171.3,
+    21.2
+   ],
+   [
+    "AMT",
+    "American Tower",
+    12.0,
+    34.5,
+    20.1
+   ]
+  ],
+  "row_count": 10
+ }
+]

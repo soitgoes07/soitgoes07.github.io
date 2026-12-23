@@ -1,11 +1,15 @@
 """Builds site/index.html from the template, the approved facts and the "My work" switches.
 
+A number in a "My work" summary is a slot filled from a pipeline output file (see slots.py).
+
 Run: python -m pipeline.build_home
 """
 import json
 import re
 from html import escape
 from pathlib import Path
+
+from pipeline import slots
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "site"
@@ -57,7 +61,7 @@ def my_work(sections, site):
         parts.append(f"""\
         <article class="work work-{s['id']}">
           <h3>{escape(s['heading'])}</h3>
-          <p>{escape(s['summary'], quote=False)}</p>
+          <p>{slots.fill(escape(s['summary'], quote=False), slots.load() if '{{' in s['summary'] else {})}</p>
           <p><a href="{escape(s['page'])}">{escape(s['link_text'], quote=False)}</a></p>
         </article>
 """)

@@ -1,0 +1,984 @@
+{
+ "meta": {
+  "stocks": 36,
+  "sectors": 11,
+  "years": 7,
+  "first_year": 2019,
+  "last_year": 2025,
+  "trading_days": 1760,
+  "weeks": 366,
+  "days_per_year": 252,
+  "first_day": "2019-01-02",
+  "last_day": "2025-12-31",
+  "retrieved": "2026-12-08",
+  "first_week": "2019-01-04"
+ },
+ "findings": {
+  "calmer": {
+   "count": 18,
+   "median_return": 0.115326,
+   "mean_return": 0.123858,
+   "median_sharpe": 0.460661,
+   "losers": [
+    "PFE"
+   ],
+   "loser_count": 1
+  },
+  "riskier": {
+   "count": 18,
+   "median_return": 0.23437,
+   "mean_return": 0.243191,
+   "median_sharpe": 0.702747,
+   "losers": [
+    "BA",
+    "NKE"
+   ],
+   "loser_count": 2
+  },
+  "rank_correlation": 0.375547,
+  "correlation": 0.565904,
+  "top_two": [
+   "NVDA",
+   "TSLA"
+  ],
+  "top_two_count": 2,
+  "correlation_without_top_two": 0.135462,
+  "beat_benchmark": 14,
+  "beat_benchmark_sharpe": 10,
+  "loser_count": 3
+ },
+ "top": {
+  "sharpe": [
+   {
+    "ticker": "NVDA",
+    "value": 1.320462
+   },
+   {
+    "ticker": "LLY",
+    "value": 1.109254
+   },
+   {
+    "ticker": "AAPL",
+    "value": 0.982502
+   }
+  ],
+  "drawdown": [
+   {
+    "ticker": "BA",
+    "value": -0.779201
+   },
+   {
+    "ticker": "META",
+    "value": -0.767361
+   },
+   {
+    "ticker": "NFLX",
+    "value": -0.759473
+   }
+  ],
+  "calm_winners": [
+   {
+    "ticker": "WMT",
+    "value": 0.219725
+   },
+   {
+    "ticker": "COST",
+    "value": 0.228075
+   },
+   {
+    "ticker": "MSFT",
+    "value": 0.283672
+   }
+  ]
+ },
+ "stocks": [
+  {
+   "ticker": "AAPL",
+   "company": "Apple",
+   "sector": "Information Technology",
+   "volatility": 0.310772,
+   "annual_return": 0.327966,
+   "sharpe": 0.982502,
+   "max_drawdown": -0.333605,
+   "max_drawdown_date": "2025-04-08",
+   "growth_of_1": 7.242103,
+   "by_year": {
+    "2019": 0.887424,
+    "2020": 0.823068,
+    "2021": 0.346481,
+    "2022": -0.264042,
+    "2023": 0.49008,
+    "2024": 0.307052,
+    "2025": 0.090526
+   },
+   "sentence": "$1 in Apple grew to $7.24, against $3.03 in SPY. Its deepest fall was 33.4%, reached on Apr 8, 2025."
+  },
+  {
+   "ticker": "MSFT",
+   "company": "Microsoft",
+   "sector": "Information Technology",
+   "volatility": 0.283672,
+   "annual_return": 0.26331,
+   "sharpe": 0.872163,
+   "max_drawdown": -0.371485,
+   "max_drawdown_date": "2022-11-03",
+   "growth_of_1": 5.11158,
+   "by_year": {
+    "2019": 0.582592,
+    "2020": 0.425341,
+    "2021": 0.524769,
+    "2022": -0.280248,
+    "2023": 0.581913,
+    "2024": 0.129273,
+    "2025": 0.155843
+   },
+   "sentence": "$1 in Microsoft grew to $5.11, against $3.03 in SPY. Its deepest fall was 37.1%, reached on Nov 3, 2022."
+  },
+  {
+   "ticker": "NVDA",
+   "company": "NVIDIA",
+   "sector": "Information Technology",
+   "volatility": 0.515607,
+   "annual_return": 0.776572,
+   "sharpe": 1.320462,
+   "max_drawdown": -0.66335,
+   "max_drawdown_date": "2022-10-14",
+   "growth_of_1": 55.223907,
+   "by_year": {
+    "2019": 0.734088,
+    "2020": 1.222978,
+    "2021": 1.254818,
+    "2022": -0.502645,
+    "2023": 2.390164,
+    "2024": 1.712491,
+    "2025": 0.389166
+   },
+   "sentence": "$1 in NVIDIA grew to $55.22, against $3.03 in SPY. Its deepest fall was 66.3%, reached on Oct 14, 2022."
+  },
+  {
+   "ticker": "ORCL",
+   "company": "Oracle",
+   "sector": "Information Technology",
+   "volatility": 0.369463,
+   "annual_return": 0.251325,
+   "sharpe": 0.714007,
+   "max_drawdown": -0.455518,
+   "max_drawdown_date": "2025-12-17",
+   "growth_of_1": 4.782541,
+   "by_year": {
+    "2019": 0.191586,
+    "2020": 0.24251,
+    "2021": 0.368893,
+    "2022": -0.046459,
+    "2023": 0.309417,
+    "2024": 0.599903,
+    "2025": 0.181281
+   },
+   "sentence": "$1 in Oracle grew to $4.78, against $3.03 in SPY. Its deepest fall was 45.6%, reached on Dec 17, 2025."
+  },
+  {
+   "ticker": "GOOGL",
+   "company": "Alphabet",
+   "sector": "Communication Services",
+   "volatility": 0.313679,
+   "annual_return": 0.292039,
+   "sharpe": 0.889105,
+   "max_drawdown": -0.4432,
+   "max_drawdown_date": "2022-11-03",
+   "growth_of_1": 5.980292,
+   "by_year": {
+    "2019": 0.269948,
+    "2020": 0.308537,
+    "2021": 0.652957,
+    "2022": -0.390895,
+    "2023": 0.583248,
+    "2024": 0.360056,
+    "2025": 0.659936
+   },
+   "sentence": "$1 in Alphabet grew to $5.98, against $3.03 in SPY. Its deepest fall was 44.3%, reached on Nov 3, 2022."
+  },
+  {
+   "ticker": "META",
+   "company": "Meta Platforms",
+   "sector": "Communication Services",
+   "volatility": 0.418958,
+   "annual_return": 0.255647,
+   "sharpe": 0.691486,
+   "max_drawdown": -0.767361,
+   "max_drawdown_date": "2022-11-03",
+   "growth_of_1": 4.899035,
+   "by_year": {
+    "2019": 0.512751,
+    "2020": 0.330865,
+    "2021": 0.23133,
+    "2022": -0.642218,
+    "2023": 1.941331,
+    "2024": 0.660489,
+    "2025": 0.130931
+   },
+   "sentence": "$1 in Meta Platforms grew to $4.90, against $3.03 in SPY. Its deepest fall was 76.7%, reached on Nov 3, 2022."
+  },
+  {
+   "ticker": "NFLX",
+   "company": "Netflix",
+   "sector": "Communication Services",
+   "volatility": 0.426105,
+   "annual_return": 0.196733,
+   "sharpe": 0.578608,
+   "max_drawdown": -0.759473,
+   "max_drawdown_date": "2022-05-11",
+   "growth_of_1": 3.502952,
+   "by_year": {
+    "2019": 0.208884,
+    "2020": 0.671138,
+    "2021": 0.114123,
+    "2022": -0.510524,
+    "2023": 0.651112,
+    "2024": 0.830677,
+    "2025": 0.051923
+   },
+   "sentence": "$1 in Netflix grew to $3.50, against $3.03 in SPY. Its deepest fall was 75.9%, reached on May 11, 2022."
+  },
+  {
+   "ticker": "VZ",
+   "company": "Verizon",
+   "sector": "Communication Services",
+   "volatility": 0.206562,
+   "annual_return": 0.009372,
+   "sharpe": 0.019546,
+   "max_drawdown": -0.41207,
+   "max_drawdown_date": "2023-10-13",
+   "growth_of_1": 1.067278,
+   "by_year": {
+    "2019": 0.142429,
+    "2020": -0.001309,
+    "2021": -0.07549,
+    "2022": -0.200215,
+    "2023": 0.027132,
+    "2024": 0.131425,
+    "2025": 0.08863
+   },
+   "sentence": "$1 in Verizon grew to $1.07, against $3.03 in SPY. Its deepest fall was 41.2%, reached on Oct 13, 2023."
+  },
+  {
+   "ticker": "AMZN",
+   "company": "Amazon",
+   "sector": "Consumer Discretionary",
+   "volatility": 0.341625,
+   "annual_return": 0.170417,
+   "sharpe": 0.553373,
+   "max_drawdown": -0.561453,
+   "max_drawdown_date": "2022-12-28",
+   "growth_of_1": 2.999357,
+   "by_year": {
+    "2019": 0.200574,
+    "2020": 0.762561,
+    "2021": 0.023768,
+    "2022": -0.496152,
+    "2023": 0.80881,
+    "2024": 0.443925,
+    "2025": 0.052099
+   },
+   "sentence": "$1 in Amazon grew to $3.00, against $3.03 in SPY. Its deepest fall was 56.1%, reached on Dec 28, 2022."
+  },
+  {
+   "ticker": "TSLA",
+   "company": "Tesla",
+   "sector": "Consumer Discretionary",
+   "volatility": 0.643277,
+   "annual_return": 0.554587,
+   "sharpe": 0.965259,
+   "max_drawdown": -0.736322,
+   "max_drawdown_date": "2023-01-03",
+   "growth_of_1": 21.75219,
+   "by_year": {
+    "2019": 0.348929,
+    "2020": 7.434359,
+    "2021": 0.497556,
+    "2022": -0.650315,
+    "2023": 1.017211,
+    "2024": 0.625241,
+    "2025": 0.113609
+   },
+   "sentence": "$1 in Tesla grew to $21.75, against $3.03 in SPY. Its deepest fall was 73.6%, reached on Jan 3, 2023."
+  },
+  {
+   "ticker": "HD",
+   "company": "Home Depot",
+   "sector": "Consumer Discretionary",
+   "volatility": 0.268091,
+   "annual_return": 0.131611,
+   "sharpe": 0.497597,
+   "max_drawdown": -0.379937,
+   "max_drawdown_date": "2020-03-20",
+   "growth_of_1": 2.370359,
+   "by_year": {
+    "2019": 0.30113,
+    "2020": 0.245016,
+    "2021": 0.59506,
+    "2022": -0.219762,
+    "2023": 0.127694,
+    "2024": 0.149957,
+    "2025": -0.093347
+   },
+   "sentence": "$1 in Home Depot grew to $2.37, against $3.03 in SPY. Its deepest fall was 38.0%, reached on Mar 20, 2020."
+  },
+  {
+   "ticker": "MCD",
+   "company": "McDonald's",
+   "sector": "Consumer Discretionary",
+   "volatility": 0.217484,
+   "annual_return": 0.107739,
+   "sharpe": 0.456735,
+   "max_drawdown": -0.368986,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 2.042586,
+   "by_year": {
+    "2019": 0.14949,
+    "2020": 0.112967,
+    "2021": 0.277882,
+    "2022": 0.005081,
+    "2023": 0.15062,
+    "2024": 0.001366,
+    "2025": 0.078887
+   },
+   "sentence": "$1 in McDonald's grew to $2.04, against $3.03 in SPY. Its deepest fall was 36.9%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "NKE",
+   "company": "Nike",
+   "sector": "Consumer Discretionary",
+   "volatility": 0.343066,
+   "annual_return": -0.008455,
+   "sharpe": 0.070204,
+   "max_drawdown": -0.685343,
+   "max_drawdown_date": "2025-04-08",
+   "growth_of_1": 0.942456,
+   "by_year": {
+    "2019": 0.382431,
+    "2020": 0.409715,
+    "2021": 0.186989,
+    "2022": -0.290411,
+    "2023": -0.060137,
+    "2024": -0.291075,
+    "2025": -0.138277
+   },
+   "sentence": "$1 in Nike shrank to $0.94, against $3.03 in SPY. Its deepest fall was 68.5%, reached on Apr 8, 2025."
+  },
+  {
+   "ticker": "JPM",
+   "company": "JPMorgan Chase",
+   "sector": "Financials",
+   "volatility": 0.29891,
+   "annual_return": 0.217414,
+   "sharpe": 0.718381,
+   "max_drawdown": -0.436265,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 3.947966,
+   "by_year": {
+    "2019": 0.447511,
+    "2020": -0.055348,
+    "2021": 0.277458,
+    "2022": -0.126412,
+    "2023": 0.306268,
+    "2024": 0.442881,
+    "2025": 0.372663
+   },
+   "sentence": "$1 in JPMorgan Chase grew to $3.95, against $3.03 in SPY. Its deepest fall was 43.6%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "BAC",
+   "company": "Bank of America",
+   "sector": "Financials",
+   "volatility": 0.33027,
+   "annual_return": 0.147406,
+   "sharpe": 0.500535,
+   "max_drawdown": -0.489468,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 2.611161,
+   "by_year": {
+    "2019": 0.443163,
+    "2020": -0.116329,
+    "2021": 0.496091,
+    "2022": -0.23823,
+    "2023": 0.04826,
+    "2024": 0.338532,
+    "2025": 0.280406
+   },
+   "sentence": "$1 in Bank of America grew to $2.61, against $3.03 in SPY. Its deepest fall was 48.9%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "GS",
+   "company": "Goldman Sachs",
+   "sector": "Financials",
+   "volatility": 0.316336,
+   "annual_return": 0.293083,
+   "sharpe": 0.886394,
+   "max_drawdown": -0.45621,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 6.014088,
+   "by_year": {
+    "2019": 0.364123,
+    "2020": 0.174538,
+    "2021": 0.476112,
+    "2022": -0.07871,
+    "2023": 0.159056,
+    "2024": 0.520313,
+    "2025": 0.566377
+   },
+   "sentence": "$1 in Goldman Sachs grew to $6.01, against $3.03 in SPY. Its deepest fall was 45.6%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "V",
+   "company": "Visa",
+   "sector": "Financials",
+   "volatility": 0.259694,
+   "annual_return": 0.15718,
+   "sharpe": 0.589429,
+   "max_drawdown": -0.363649,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 2.770441,
+   "by_year": {
+    "2019": 0.422703,
+    "2020": 0.171242,
+    "2021": -0.003149,
+    "2022": -0.034047,
+    "2023": 0.263079,
+    "2024": 0.223183,
+    "2025": 0.117583
+   },
+   "sentence": "$1 in Visa grew to $2.77, against $3.03 in SPY. Its deepest fall was 36.4%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "JNJ",
+   "company": "Johnson & Johnson",
+   "sector": "Health Care",
+   "volatility": 0.192184,
+   "annual_return": 0.102174,
+   "sharpe": 0.463684,
+   "max_drawdown": -0.273663,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 1.972027,
+   "by_year": {
+    "2019": 0.174027,
+    "2020": 0.108237,
+    "2021": 0.114381,
+    "2022": 0.059749,
+    "2023": -0.085784,
+    "2024": -0.048114,
+    "2025": 0.474795
+   },
+   "sentence": "$1 in Johnson & Johnson grew to $1.97, against $3.03 in SPY. Its deepest fall was 27.4%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "UNH",
+   "company": "UnitedHealth Group",
+   "sector": "Health Care",
+   "volatility": 0.323827,
+   "annual_return": 0.061856,
+   "sharpe": 0.268227,
+   "max_drawdown": -0.613909,
+   "max_drawdown_date": "2025-08-01",
+   "growth_of_1": 1.520346,
+   "by_year": {
+    "2019": 0.227778,
+    "2020": 0.212502,
+    "2021": 0.452037,
+    "2022": 0.069363,
+    "2023": 0.007952,
+    "2024": -0.024104,
+    "2025": -0.331358
+   },
+   "sentence": "$1 in UnitedHealth Group grew to $1.52, against $3.03 in SPY. Its deepest fall was 61.4%, reached on Aug 1, 2025."
+  },
+  {
+   "ticker": "PFE",
+   "company": "Pfizer",
+   "sector": "Health Care",
+   "volatility": 0.262117,
+   "annual_return": -0.025338,
+   "sharpe": -0.068823,
+   "max_drawdown": -0.589621,
+   "max_drawdown_date": "2025-04-10",
+   "growth_of_1": 0.835988,
+   "by_year": {
+    "2019": -0.060472,
+    "2020": 0.030697,
+    "2021": 0.66695,
+    "2022": -0.104081,
+    "2023": -0.412641,
+    "2024": -0.022169,
+    "2025": 0.006469
+   },
+   "sentence": "$1 in Pfizer shrank to $0.84, against $3.03 in SPY. Its deepest fall was 59.0%, reached on Apr 10, 2025."
+  },
+  {
+   "ticker": "LLY",
+   "company": "Eli Lilly",
+   "sector": "Health Care",
+   "volatility": 0.323994,
+   "annual_return": 0.396356,
+   "sharpe": 1.109254,
+   "max_drawdown": -0.34475,
+   "max_drawdown_date": "2025-08-08",
+   "growth_of_1": 10.282447,
+   "by_year": {
+    "2019": 0.169892,
+    "2020": 0.310398,
+    "2021": 0.660782,
+    "2022": 0.342553,
+    "2023": 0.60909,
+    "2024": 0.333011,
+    "2025": 0.402456
+   },
+   "sentence": "$1 in Eli Lilly grew to $10.28, against $3.03 in SPY. Its deepest fall was 34.5%, reached on Aug 8, 2025."
+  },
+  {
+   "ticker": "XOM",
+   "company": "Exxon Mobil",
+   "sector": "Energy",
+   "volatility": 0.311432,
+   "annual_return": 0.133002,
+   "sharpe": 0.471253,
+   "max_drawdown": -0.603474,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 2.390777,
+   "by_year": {
+    "2019": 0.049248,
+    "2020": -0.36211,
+    "2021": 0.575756,
+    "2022": 0.874091,
+    "2023": -0.062615,
+    "2024": 0.112616,
+    "2025": 0.159771
+   },
+   "sentence": "$1 in Exxon Mobil grew to $2.39, against $3.03 in SPY. Its deepest fall was 60.3%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "CVX",
+   "company": "Chevron",
+   "sector": "Energy",
+   "volatility": 0.321829,
+   "annual_return": 0.094029,
+   "sharpe": 0.358848,
+   "max_drawdown": -0.55774,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 1.872527,
+   "by_year": {
+    "2019": 0.13295,
+    "2020": -0.259521,
+    "2021": 0.462414,
+    "2022": 0.584623,
+    "2023": -0.136327,
+    "2024": 0.012871,
+    "2025": 0.101045
+   },
+   "sentence": "$1 in Chevron grew to $1.87, against $3.03 in SPY. Its deepest fall was 55.8%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "PG",
+   "company": "Procter & Gamble",
+   "sector": "Consumer Staples",
+   "volatility": 0.200762,
+   "annual_return": 0.09419,
+   "sharpe": 0.416125,
+   "max_drawdown": -0.237724,
+   "max_drawdown_date": "2022-10-10",
+   "growth_of_1": 1.874445,
+   "by_year": {
+    "2019": 0.406799,
+    "2020": 0.141526,
+    "2021": 0.205221,
+    "2022": -0.05048,
+    "2023": -0.008577,
+    "2024": 0.172538,
+    "2025": -0.122599
+   },
+   "sentence": "$1 in Procter & Gamble grew to $1.87, against $3.03 in SPY. Its deepest fall was 23.8%, reached on Oct 10, 2022."
+  },
+  {
+   "ticker": "KO",
+   "company": "Coca-Cola",
+   "sector": "Consumer Staples",
+   "volatility": 0.198457,
+   "annual_return": 0.091919,
+   "sharpe": 0.408719,
+   "max_drawdown": -0.369875,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 1.847463,
+   "by_year": {
+    "2019": 0.216787,
+    "2020": 0.024692,
+    "2021": 0.113725,
+    "2022": 0.106096,
+    "2023": -0.044344,
+    "2024": 0.088775,
+    "2025": 0.155999
+   },
+   "sentence": "$1 in Coca-Cola grew to $1.85, against $3.03 in SPY. Its deepest fall was 37.0%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "WMT",
+   "company": "Walmart",
+   "sector": "Consumer Staples",
+   "volatility": 0.219725,
+   "annual_return": 0.218625,
+   "sharpe": 0.888815,
+   "max_drawdown": -0.257397,
+   "max_drawdown_date": "2022-06-17",
+   "growth_of_1": 3.975459,
+   "by_year": {
+    "2019": 0.298979,
+    "2020": 0.233225,
+    "2021": 0.019709,
+    "2022": -0.004639,
+    "2023": 0.128815,
+    "2024": 0.739923,
+    "2025": 0.244896
+   },
+   "sentence": "$1 in Walmart grew to $3.98, against $3.03 in SPY. Its deepest fall was 25.7%, reached on Jun 17, 2022."
+  },
+  {
+   "ticker": "COST",
+   "company": "Costco",
+   "sector": "Consumer Staples",
+   "volatility": 0.228075,
+   "annual_return": 0.246361,
+   "sharpe": 0.963393,
+   "max_drawdown": -0.314024,
+   "max_drawdown_date": "2022-05-20",
+   "growth_of_1": 4.65167,
+   "by_year": {
+    "2019": 0.449536,
+    "2020": 0.326663,
+    "2021": 0.518212,
+    "2022": -0.190498,
+    "2023": 0.490038,
+    "2024": 0.396227,
+    "2025": -0.053947
+   },
+   "sentence": "$1 in Costco grew to $4.65, against $3.03 in SPY. Its deepest fall was 31.4%, reached on May 20, 2022."
+  },
+  {
+   "ticker": "CAT",
+   "company": "Caterpillar",
+   "sector": "Industrials",
+   "volatility": 0.316775,
+   "annual_return": 0.269217,
+   "sharpe": 0.827367,
+   "max_drawdown": -0.385542,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 5.280764,
+   "by_year": {
+    "2019": 0.201662,
+    "2020": 0.269659,
+    "2021": 0.159537,
+    "2022": 0.185988,
+    "2023": 0.259488,
+    "2024": 0.246587,
+    "2025": 0.603046
+   },
+   "sentence": "$1 in Caterpillar grew to $5.28, against $3.03 in SPY. Its deepest fall was 38.6%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "BA",
+   "company": "Boeing",
+   "sector": "Industrials",
+   "volatility": 0.467567,
+   "annual_return": -0.051762,
+   "sharpe": 0.063315,
+   "max_drawdown": -0.779201,
+   "max_drawdown_date": "2020-03-20",
+   "growth_of_1": 0.690047,
+   "by_year": {
+    "2019": 0.029201,
+    "2020": -0.338981,
+    "2021": -0.059516,
+    "2022": -0.053795,
+    "2023": 0.368366,
+    "2024": -0.320955,
+    "2025": 0.226667
+   },
+   "sentence": "$1 in Boeing shrank to $0.69, against $3.03 in SPY. Its deepest fall was 77.9%, reached on Mar 20, 2020."
+  },
+  {
+   "ticker": "UNP",
+   "company": "Union Pacific",
+   "sector": "Industrials",
+   "volatility": 0.264616,
+   "annual_return": 0.101253,
+   "sharpe": 0.396197,
+   "max_drawdown": -0.387193,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 1.960552,
+   "by_year": {
+    "2019": 0.341365,
+    "2020": 0.17635,
+    "2021": 0.233134,
+    "2022": -0.159337,
+    "2023": 0.216086,
+    "2024": -0.051024,
+    "2025": 0.038589
+   },
+   "sentence": "$1 in Union Pacific grew to $1.96, against $3.03 in SPY. Its deepest fall was 38.7%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "NEE",
+   "company": "NextEra Energy",
+   "sector": "Utilities",
+   "volatility": 0.282846,
+   "annual_return": 0.122913,
+   "sharpe": 0.457638,
+   "max_drawdown": -0.449697,
+   "max_drawdown_date": "2023-10-09",
+   "growth_of_1": 2.246078,
+   "by_year": {
+    "2019": 0.46038,
+    "2020": 0.300644,
+    "2021": 0.233925,
+    "2022": -0.08544,
+    "2023": -0.25293,
+    "2024": 0.214645,
+    "2025": 0.154751
+   },
+   "sentence": "$1 in NextEra Energy grew to $2.25, against $3.03 in SPY. Its deepest fall was 45.0%, reached on Oct 9, 2023."
+  },
+  {
+   "ticker": "DUK",
+   "company": "Duke Energy",
+   "sector": "Utilities",
+   "volatility": 0.222975,
+   "annual_return": 0.090729,
+   "sharpe": 0.381539,
+   "max_drawdown": -0.373718,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 1.833448,
+   "by_year": {
+    "2019": 0.123715,
+    "2020": 0.047715,
+    "2021": 0.191113,
+    "2022": 0.020265,
+    "2023": -0.016265,
+    "2024": 0.155598,
+    "2025": 0.127244
+   },
+   "sentence": "$1 in Duke Energy grew to $1.83, against $3.03 in SPY. Its deepest fall was 37.4%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "AMT",
+   "company": "American Tower",
+   "sector": "Real Estate",
+   "volatility": 0.283243,
+   "annual_return": 0.043412,
+   "sharpe": 0.19749,
+   "max_drawdown": -0.453443,
+   "max_drawdown_date": "2023-10-04",
+   "growth_of_1": 1.34532,
+   "by_year": {
+    "2019": 0.492341,
+    "2020": -0.004823,
+    "2021": 0.328861,
+    "2022": -0.256682,
+    "2023": 0.05371,
+    "2024": -0.121637,
+    "2025": -0.009151
+   },
+   "sentence": "$1 in American Tower grew to $1.35, against $3.03 in SPY. Its deepest fall was 45.3%, reached on Oct 4, 2023."
+  },
+  {
+   "ticker": "PLD",
+   "company": "Prologis",
+   "sector": "Real Estate",
+   "volatility": 0.294712,
+   "annual_return": 0.153735,
+   "sharpe": 0.543049,
+   "max_drawdown": -0.432953,
+   "max_drawdown_date": "2025-04-08",
+   "growth_of_1": 2.713383,
+   "by_year": {
+    "2019": 0.604844,
+    "2020": 0.147405,
+    "2021": 0.723301,
+    "2022": -0.313261,
+    "2023": 0.21581,
+    "2024": -0.18123,
+    "2025": 0.250781
+   },
+   "sentence": "$1 in Prologis grew to $2.71, against $3.03 in SPY. Its deepest fall was 43.3%, reached on Apr 8, 2025."
+  },
+  {
+   "ticker": "LIN",
+   "company": "Linde",
+   "sector": "Materials",
+   "volatility": 0.242157,
+   "annual_return": 0.171134,
+   "sharpe": 0.663457,
+   "max_drawdown": -0.32585,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 3.012201,
+   "by_year": {
+    "2019": 0.38016,
+    "2020": 0.258789,
+    "2021": 0.333907,
+    "2022": -0.043937,
+    "2023": 0.276569,
+    "2024": 0.031814,
+    "2025": 0.032152
+   },
+   "sentence": "$1 in Linde grew to $3.01, against $3.03 in SPY. Its deepest fall was 32.6%, reached on Mar 23, 2020."
+  },
+  {
+   "ticker": "SHW",
+   "company": "Sherwin-Williams",
+   "sector": "Materials",
+   "volatility": 0.281712,
+   "annual_return": 0.149119,
+   "sharpe": 0.540429,
+   "max_drawdown": -0.424586,
+   "max_drawdown_date": "2022-10-20",
+   "growth_of_1": 2.638493,
+   "by_year": {
+    "2019": 0.501669,
+    "2020": 0.270519,
+    "2021": 0.448954,
+    "2022": -0.319629,
+    "2023": 0.327256,
+    "2024": 0.099002,
+    "2025": -0.038283
+   },
+   "sentence": "$1 in Sherwin-Williams grew to $2.64, against $3.03 in SPY. Its deepest fall was 42.5%, reached on Oct 20, 2022."
+  },
+  {
+   "ticker": "SPY",
+   "company": "SPDR S&P 500 ETF (benchmark)",
+   "sector": "Benchmark",
+   "volatility": 0.197814,
+   "annual_return": 0.172168,
+   "sharpe": 0.767861,
+   "max_drawdown": -0.337173,
+   "max_drawdown_date": "2020-03-23",
+   "growth_of_1": 3.030818,
+   "by_year": {
+    "2019": 0.310874,
+    "2020": 0.183317,
+    "2021": 0.287287,
+    "2022": -0.181754,
+    "2023": 0.261758,
+    "2024": 0.248865,
+    "2025": 0.17719
+   },
+   "sentence": "$1 in SPDR S&P 500 ETF (benchmark) grew to $3.03. Its deepest fall was 33.7%, reached on Mar 23, 2020."
+  }
+ ],
+ "rates": {
+  "vix": {
+   "same": {
+    "bottom_third": 0.009753,
+    "top_third": -0.00394,
+    "gap": -0.013693,
+    "standard_error": 0.003637,
+    "bottom_weeks": 122,
+    "top_weeks": 121,
+    "bottom_ends_at": 16.03,
+    "top_starts_at": 20.95
+   },
+   "next": {
+    "bottom_third": 0.002584,
+    "top_third": 0.006459,
+    "gap": 0.003875,
+    "standard_error": 0.003604,
+    "bottom_weeks": 122,
+    "top_weeks": 121,
+    "bottom_ends_at": 16.04,
+    "top_starts_at": 20.95
+   }
+  },
+  "ten_year": {
+   "same": {
+    "bottom_third": 0.003382,
+    "top_third": 0.003446,
+    "gap": 6.4e-05,
+    "standard_error": 0.003418,
+    "bottom_weeks": 122,
+    "top_weeks": 121,
+    "bottom_ends_at": 1.8,
+    "top_starts_at": 3.96
+   },
+   "next": {
+    "bottom_third": 0.003818,
+    "top_third": 0.003933,
+    "gap": 0.000116,
+    "standard_error": 0.003482,
+    "bottom_weeks": 122,
+    "top_weeks": 121,
+    "bottom_ends_at": 1.8,
+    "top_starts_at": 3.96
+   }
+  },
+  "vix_peak": 66.04,
+  "vix_peak_date": "2020-03-20",
+  "ten_year_low": 0.55,
+  "ten_year_high": 4.93,
+  "fed_funds_low": 0.05,
+  "fed_funds_high": 5.33
+ },
+ "tie_out": {
+  "year": 2024,
+  "published": 0.2487,
+  "tolerance": 0.001,
+  "source": "SPDR S&P 500 ETF Trust prospectus, annual total return chart (net asset value)",
+  "filed": "2026-01-26",
+  "url": "https://www.sec.gov/Archives/edgar/data/884394/000119312526022316/d77353d485bpos.htm",
+  "spin_off": {
+   "record_date": "2020-11-13",
+   "distribution_date": "2020-11-16",
+   "source": "Viatris Form 8-K",
+   "filed": "2020-11-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792044/000119312520298226/d56774d8k.htm"
+  },
+  "ours": 0.248865,
+  "gap": 0.000165,
+  "rows": [
+   {
+    "year": 2020,
+    "ours": 0.183317,
+    "published": 0.1823,
+    "gap": 0.001017
+   },
+   {
+    "year": 2021,
+    "ours": 0.287287,
+    "published": 0.2852,
+    "gap": 0.002087
+   },
+   {
+    "year": 2022,
+    "ours": -0.181754,
+    "published": -0.1817,
+    "gap": 5.4e-05
+   },
+   {
+    "year": 2023,
+    "ours": 0.261758,
+    "published": 0.2612,
+    "gap": 0.000558
+   },
+   {
+    "year": 2024,
+    "ours": 0.248865,
+    "published": 0.2487,
+    "gap": 0.000165
+   },
+   {
+    "year": 2025,
+    "ours": 0.17719,
+    "published": 0.1773,
+    "gap": 0.00011
+   }
+  ],
+  "years_compared": 6,
+  "years_over": 2,
+  "largest_gap": 0.002087
+ },
+ "finding": "On average, yes, but not reliably: the riskier half of these 36 stocks returned a median 23.4% a year against 11.5% for the calmer half, yet 2 of the riskier 18 lost money."
+}

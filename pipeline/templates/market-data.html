@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the riskier stocks pay investors more? | Aaron Beaman</title>
+  <meta name="description" content="A case study in SQL, Python and data checks: risk and return for large US stocks, with interactive charts.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <script src="charts.js" defer></script>
+</head>
+<body class="no-script">
+  <header class="site-header">
+    <p class="site-name"><a href="index.html">Aaron Beaman</a></p>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="market-data.html" aria-current="page">Stock risk and return</a>
+    </nav>
+  </header>
+  <main class="case">
+    <section>
+      <h1>Did the riskier stocks pay investors more?</h1>
+      <p class="finding">{{finding}}</p>
+      <p>Read that with care. These are large companies that still exist today, so any that failed along the way are missing, which flatters the results. It's a small group, and past results don't predict future ones. This isn't investment advice.</p>
+      <ul class="cards" role="list">
+        <li><strong>{{summary:findings.riskier.median_return|pct1}}</strong> median yearly return, riskier half ({{summary:findings.calmer.median_return|pct1}} for the calmer half)</li>
+        <li><strong>{{summary:meta.stocks|count}}</strong> stocks, compared with SPY, a fund that tracks the S&amp;P 500</li>
+        <li><strong>{{summary:meta.years|count}}</strong> full years, {{summary:meta.first_year|year}} to {{summary:meta.last_year|year}}</li>
+        <li><strong>{{summary:meta.trading_days|count}}</strong> trading days for each stock</li>
+      </ul>
+      <p class="small">Data as of {{summary:meta.last_day|date}}. Returns include dividends.</p>
+    </section>
+
+    <section id="risk">
+      <h2>Risk and return, stock by stock</h2>
+      <p>{{link}} {{sharpe}}</p>
+      <p>{{benchmark}}</p>
+      <p class="hint">Point to or tap a marker for its numbers. Click it, or press Enter, to open that stock below. Arrow keys move between stocks, and the sector buttons highlight a group.</p>
+      {{legend}}
+      <figure class="chart" data-chart="scatter">
+        {{risk_chart}}
+        <figcaption class="small">{{scatter_summary}} Sector is shown for reference only: with so few stocks in each, no sector conclusion is drawn.</figcaption>
+      </figure>
+
+      <div class="panel {{chosen_css}}" id="stock-panel" data-ticker="{{chosen}}">
+        <p class="picker"><label>Choose a stock: <select>{{picker}}</select></label></p>
+        <h3 data-panel="company">{{summary:stocks.{{chosen}}.company|text}}</h3>
+        <p data-panel="sentence" aria-live="polite">{{summary:stocks.{{chosen}}.sentence|text}}</p>
+        <dl class="stats">
+          <div><dt>Return per year</dt><dd data-panel="annual_return">{{summary:stocks.{{chosen}}.annual_return|pct1}}</dd></div>
+          <div><dt>Volatility</dt><dd data-panel="volatility">{{summary:stocks.{{chosen}}.volatility|pct1}}</dd></div>
+          <div><dt>Sharpe ratio</dt><dd data-panel="sharpe">{{summary:stocks.{{chosen}}.sharpe|num2}}</dd></div>
+          <div><dt>Deepest fall</dt><dd data-panel="max_drawdown">{{summary:stocks.{{chosen}}.max_drawdown|pct1}}</dd></div>
+        </dl>
+        <ul class="legend" role="list">
+          <li class="key"><span class="swatch line-stock"></span><span data-panel="company">{{summary:stocks.{{chosen}}.company|text}}</span></li>
+          <li class="key"><span class="swatch line-spy"></span>SPY</li>
+        </ul>
+        <p class="readout hint" data-readout="panel">Point to, tap or use the arrow keys on either chart to read a week.</p>
+        <p class="chart-title">Growth of $1</p>
+        <figure class="chart">{{growth_chart}}
+          <figcaption class="small">The scale is logarithmic, so equal heights are equal percentage changes.</figcaption></figure>
+        <p class="chart-title">Fall from the last peak</p>
+        <figure class="chart">{{fall_chart}}
+          <figcaption class="small">Lines show weekly closes; statistics use daily data.</figcaption></figure>
+        <div data-panel="years">{{year_table}}</div>
+      </div>
+
+      <details>
+        <summary>See all the stocks in a table</summary>
+        {{stock_table}}
+      </details>
+    </section>
+
+    <section id="top">
+      <h2>Standouts</h2>
+      <div class="top-lists">
+        <div><h3>Best Sharpe ratio</h3>{{top_sharpe}}<p class="small">Return above the fed funds rate for each unit of risk.</p></div>
+        <div><h3>Deepest fall</h3>{{top_drawdown}}<p class="small">The largest drop from a peak, using daily data.</p></div>
+        <div><h3>Calmest stocks that beat SPY</h3>{{top_calm}}<p class="small">Figures are volatility. Each returned more per year than SPY.</p></div>
+      </div>
+    </section>
+
+    <section id="rates">
+      <h2>Rates and fear</h2>
+      <p>{{vix_sentence}} {{yield_sentence}}</p>
+      <p class="small">High and low mean the top and bottom thirds of weeks, by where VIX or the yield ended the week. VIX tends to jump when stocks fall, so the first comparison shows them moving together, not one causing the other. A difference is called only when it's more than twice its standard error.</p>
+      <ul class="legend" role="list">
+        <li class="key"><span class="swatch line-ten-year"></span>Ten-year Treasury yield</li>
+        <li class="key"><span class="swatch line-fed-funds"></span>Fed funds rate</li>
+        <li class="key"><span class="swatch line-vix"></span>VIX</li>
+      </ul>
+      <p class="readout hint" data-readout="rates">Point to, tap or use the arrow keys on either chart to read a week.</p>
+      <p class="chart-title">Interest rates, percent</p>
+      <figure class="chart">{{rates_chart}}</figure>
+      <p class="chart-title">VIX, the market's expected volatility</p>
+      <figure class="chart">{{vix_chart}}
+        <figcaption class="small">{{rates_summary}} Values are from the last trading day of each week.</figcaption></figure>
+    </section>
+
+    <section id="queries">
+      <h2>Query gallery</h2>
+      <p>Business questions, each with its SQL and result. The SQL runs in SQLite, and the pipeline checks the main figure in each result against a separate calculation in Python.</p>
+      {{gallery}}
+    </section>
+
+    <section id="quality">
+      <h2>Data quality</h2>
+      <p>The database holds {{quality:rows_total|count}} daily price rows, {{quality:rows_window|count}} of them in the study period. All {{quality:tickers|count}} tickers have the same {{quality:trading_days|count}} trading days, with {{quality:missing_prices|count}} missing prices and {{quality:duplicate_days|count}} duplicate days.</p>
+      <h3>Splits and dividends</h3>
+      <p>Returns use adjusted closes. Here is how the adjustment was confirmed. None of the {{quality:splits|count}} recorded splits leaves a jump in the price. And every daily move in the adjusted close matches the move worked out from the close and that day's dividend: the largest difference on any day is {{quality:largest_adjustment_gap|points3}} percentage points.</p>
+      <h3>Issues found, and what was done</h3>
+      <ul class="issues">
+        <li><strong>A price outside its day's range.</strong> {{quality:range_row_count|count}} row has an opening price outside that day's high and low: {{quality:range_rows.0.ticker|text}} on {{quality:range_rows.0.date|date}}, the day the data was downloaded. It falls after the study period, so nothing here uses it. A check stops the build if such a row ever appears inside the period.</li>
+        <li><strong>Pfizer's odd split.</strong> The data lists a {{quality:pfizer.ratio|ratio3}}-for-one split on {{quality:pfizer.date|date}}. It wasn't a split. Pfizer handed shareholders its stake in Viatris on {{summary:tie_out.spin_off.distribution_date|date}}, the trading day before, according to <a href="{{spin_off_url}}">Viatris's SEC filing</a>. The ratio treats {{quality:pfizer.value_removed_share|pct1}} of Pfizer's price as leaving with Viatris. That reading of the ratio is a judgment, based on the matching dates. The adjustment was kept, because without it the spin-off would look like a loss to shareholders.</li>
+        <li><strong>The first day.</strong> The data starts on {{summary:meta.first_day|date}}, so returns for {{summary:meta.first_year|year}} run from that day's close, not from the last close of the year before.</li>
+        <li><strong>Missing yields.</strong> The ten-year yield has no value on {{quality:ten_year_missing|count}} trading days. The last published value was carried forward. That affects {{quality:ten_year_missing_weekly|count}} point on the weekly chart.</li>
+      </ul>
+      <h3>Check against a published source</h3>
+      <p>{{tie_out}} The fund reports on net asset value, and this page uses market prices. That's the likely reason for the gaps, though it's a judgment. The figures come from the chart in <a href="{{prospectus_url}}">SPY's prospectus</a>, filed {{summary:tie_out.filed|date}}.</p>
+      {{tie_table}}
+      <details>
+        <summary>All {{quality:checks_total|count}} automatic checks</summary>
+        {{checks}}
+      </details>
+    </section>
+
+    <section id="method">
+      <h2>Method and sources</h2>
+      <ul class="issues">
+        <li><strong>Return per year.</strong> Growth over the whole period, including dividends, restated as a steady yearly rate using {{summary:meta.days_per_year|count}} trading days a year.</li>
+        <li><strong>Volatility.</strong> The standard deviation of daily returns, times the square root of {{summary:meta.days_per_year|count}}. It measures how widely a stock's returns swing.</li>
+        <li><strong>Deepest fall (maximum drawdown).</strong> The largest percentage drop from any earlier peak, using daily closes.</li>
+        <li><strong>Sharpe ratio.</strong> The average daily return above the previous day's fed funds rate (divided by {{summary:meta.days_per_year|count}}), over the standard deviation of that difference, times the square root of {{summary:meta.days_per_year|count}}.</li>
+        <li><strong>Riskier and calmer halves.</strong> The {{summary:meta.stocks|count}} stocks sorted by volatility and split evenly, {{summary:findings.riskier.count|count}} in each. SPY isn't in either.</li>
+      </ul>
+      <p>Statistics use daily data. Charts show the last trading day of each week, {{summary:meta.weeks|count}} weeks in all.</p>
+      <p>Prices: Yahoo Finance via yfinance. Raw prices aren't published here, only figures derived from them. Interest rates: Federal Reserve Bank of St. Louis (FRED), <a href="https://fred.stlouisfed.org/series/DGS10">ten-year Treasury yield</a> and <a href="https://fred.stlouisfed.org/series/DFF">effective fed funds rate</a>. CBOE Volatility Index: VIX [VIXCLS], retrieved from FRED, Federal Reserve Bank of St. Louis, {{summary:meta.retrieved|date}}, <a href="https://fred.stlouisfed.org/series/VIXCLS">series page</a>.</p>
+      <p class="small">Data as of {{summary:meta.last_day|date}}, downloaded {{summary:meta.retrieved|date}}. This page isn't refreshed automatically.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Aaron Beaman</p>
+  </footer>
+</body>
+</html>
