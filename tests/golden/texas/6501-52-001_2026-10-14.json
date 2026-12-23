@@ -1,0 +1,289 @@
+{
+ "contract": "6501-52-001",
+ "let_date": "2026-10-14",
+ "chosen_because": "the rank-1 bidder isn't the cheapest",
+ "confirmed_by_owner": null,
+ "source": "drafted from backfill-2026-12-18; not yet compared with TxDOT's official tabulation",
+ "bidders": [
+  {
+   "bidder": "GV LANDSCAPE AND CONSTRUCTION LLC",
+   "rank": 1,
+   "bid_total": "160931.0"
+  },
+  {
+   "bidder": "VM WEST, LLC",
+   "rank": 2,
+   "bid_total": "158714.27"
+  },
+  {
+   "bidder": "WESTERN CERTIFIED ARBORISTS",
+   "rank": 3,
+   "bid_total": "164369.0"
+  },
+  {
+   "bidder": "JACKSON EXCAVATION, LLC",
+   "rank": 4,
+   "bid_total": "168207.5"
+  },
+  {
+   "bidder": "LOOKS GREAT SERVICES OF MS, INC.",
+   "rank": 5,
+   "bid_total": "182004.5"
+  },
+  {
+   "bidder": "S FOWLER SERVICES LLC",
+   "rank": 6,
+   "bid_total": "266575.03"
+  },
+  {
+   "bidder": "MARLANE CONSTRUCTION, LLC",
+   "rank": 7,
+   "bid_total": "276290.0"
+  },
+  {
+   "bidder": "ABESCAPE LANDSCAPING, LLC",
+   "rank": 8,
+   "bid_total": "351277.0"
+  }
+ ],
+ "items": [
+  {
+   "item": 1,
+   "code": "500-7001",
+   "description": "MOBILIZATION",
+   "unit": "LS",
+   "quantity": "1.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "10000.0",
+    "VM WEST, LLC": "6128.32",
+    "WESTERN CERTIFIED ARBORISTS": "1000.0",
+    "JACKSON EXCAVATION, LLC": "1000.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "500.0",
+    "S FOWLER SERVICES LLC": "0.001",
+    "MARLANE CONSTRUCTION, LLC": "1000.0",
+    "ABESCAPE LANDSCAPING, LLC": "15000.0"
+   }
+  },
+  {
+   "item": 2,
+   "code": "502-7001",
+   "description": "BARRICADES, SIGNS AND TRAFFIC HANDLING",
+   "unit": "MO",
+   "quantity": "2.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "1500.0",
+    "VM WEST, LLC": "7419.64",
+    "WESTERN CERTIFIED ARBORISTS": "3500.0",
+    "JACKSON EXCAVATION, LLC": "10.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "2000.0",
+    "S FOWLER SERVICES LLC": "0.001",
+    "MARLANE CONSTRUCTION, LLC": "5000.0",
+    "ABESCAPE LANDSCAPING, LLC": "500.0"
+   }
+  },
+  {
+   "item": 3,
+   "code": "505-7001",
+   "description": "TMA (STATIONARY)",
+   "unit": "DAY",
+   "quantity": "34.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "150.0",
+    "VM WEST, LLC": "174.66",
+    "WESTERN CERTIFIED ARBORISTS": "800.0",
+    "JACKSON EXCAVATION, LLC": "10.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "195.0",
+    "S FOWLER SERVICES LLC": "0.001",
+    "MARLANE CONSTRUCTION, LLC": "500.0",
+    "ABESCAPE LANDSCAPING, LLC": "12.0"
+   }
+  },
+  {
+   "item": 4,
+   "code": "752-7001",
+   "description": "TREE TRIMMING / BRUSH REMOVAL",
+   "unit": "MI",
+   "quantity": "36.03",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "1700.0",
+    "VM WEST, LLC": "1561.58",
+    "WESTERN CERTIFIED ARBORISTS": "1300.0",
+    "JACKSON EXCAVATION, LLC": "2250.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "1650.0",
+    "S FOWLER SERVICES LLC": "2500.0",
+    "MARLANE CONSTRUCTION, LLC": "3000.0",
+    "ABESCAPE LANDSCAPING, LLC": "2300.0"
+   }
+  },
+  {
+   "item": 5,
+   "code": "752-7003",
+   "description": "TREE TRIMMING / BRUSH REMOVAL(CHANNELS)",
+   "unit": "AC",
+   "quantity": "34.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "1700.0",
+    "VM WEST, LLC": "1726.32",
+    "WESTERN CERTIFIED ARBORISTS": "1775.0",
+    "JACKSON EXCAVATION, LLC": "2250.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "2250.0",
+    "S FOWLER SERVICES LLC": "3000.0",
+    "MARLANE CONSTRUCTION, LLC": "3000.0",
+    "ABESCAPE LANDSCAPING, LLC": "2300.0"
+   }
+  },
+  {
+   "item": 6,
+   "code": "752-7005",
+   "description": "TREE REMOVAL (4\" - 12\" DIA)",
+   "unit": "EA",
+   "quantity": "71.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "120.0",
+    "VM WEST, LLC": "71.98",
+    "WESTERN CERTIFIED ARBORISTS": "100.0",
+    "JACKSON EXCAVATION, LLC": "40.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "75.0",
+    "S FOWLER SERVICES LLC": "500.0",
+    "MARLANE CONSTRUCTION, LLC": "200.0",
+    "ABESCAPE LANDSCAPING, LLC": "2056.0"
+   }
+  },
+  {
+   "item": 7,
+   "code": "752-7006",
+   "description": "TREE REMOVAL (12\" - 18\" DIA)",
+   "unit": "EA",
+   "quantity": "24.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "160.0",
+    "VM WEST, LLC": "152.99",
+    "WESTERN CERTIFIED ARBORISTS": "180.0",
+    "JACKSON EXCAVATION, LLC": "60.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "250.0",
+    "S FOWLER SERVICES LLC": "500.0",
+    "MARLANE CONSTRUCTION, LLC": "250.0",
+    "ABESCAPE LANDSCAPING, LLC": "123.0"
+   }
+  },
+  {
+   "item": 8,
+   "code": "752-7007",
+   "description": "TREE REMOVAL (18\" - 24\" DIA)",
+   "unit": "EA",
+   "quantity": "12.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "200.0",
+    "VM WEST, LLC": "193.81",
+    "WESTERN CERTIFIED ARBORISTS": "280.0",
+    "JACKSON EXCAVATION, LLC": "100.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "450.0",
+    "S FOWLER SERVICES LLC": "500.0",
+    "MARLANE CONSTRUCTION, LLC": "500.0",
+    "ABESCAPE LANDSCAPING, LLC": "800.0"
+   }
+  },
+  {
+   "item": 9,
+   "code": "752-7008",
+   "description": "TREE REMOVAL (24\" - 30\" DIA)",
+   "unit": "EA",
+   "quantity": "4.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "260.0",
+    "VM WEST, LLC": "277.63",
+    "WESTERN CERTIFIED ARBORISTS": "300.0",
+    "JACKSON EXCAVATION, LLC": "200.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "800.0",
+    "S FOWLER SERVICES LLC": "500.0",
+    "MARLANE CONSTRUCTION, LLC": "500.0",
+    "ABESCAPE LANDSCAPING, LLC": "900.0"
+   }
+  },
+  {
+   "item": 10,
+   "code": "752-7009",
+   "description": "TREE REMOVAL (30\" - 36\" DIA)",
+   "unit": "EA",
+   "quantity": "2.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "340.0",
+    "VM WEST, LLC": "381.91",
+    "WESTERN CERTIFIED ARBORISTS": "500.0",
+    "JACKSON EXCAVATION, LLC": "300.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "1500.0",
+    "S FOWLER SERVICES LLC": "500.0",
+    "MARLANE CONSTRUCTION, LLC": "1000.0",
+    "ABESCAPE LANDSCAPING, LLC": "900.0"
+   }
+  },
+  {
+   "item": 11,
+   "code": "752-7010",
+   "description": "TREE REMOVAL (36\" - 42\" DIA)",
+   "unit": "EA",
+   "quantity": "2.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "500.0",
+    "VM WEST, LLC": "425.53",
+    "WESTERN CERTIFIED ARBORISTS": "500.0",
+    "JACKSON EXCAVATION, LLC": "300.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "1500.0",
+    "S FOWLER SERVICES LLC": "1000.0",
+    "MARLANE CONSTRUCTION, LLC": "1000.0",
+    "ABESCAPE LANDSCAPING, LLC": "1234.0"
+   }
+  },
+  {
+   "item": 12,
+   "code": "752-7011",
+   "description": "TREE REMOVAL (42\" - 48\" DIA)",
+   "unit": "EA",
+   "quantity": "2.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "800.0",
+    "VM WEST, LLC": "475.63",
+    "WESTERN CERTIFIED ARBORISTS": "600.0",
+    "JACKSON EXCAVATION, LLC": "300.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "1500.0",
+    "S FOWLER SERVICES LLC": "1000.0",
+    "MARLANE CONSTRUCTION, LLC": "1000.0",
+    "ABESCAPE LANDSCAPING, LLC": "1234.0"
+   }
+  },
+  {
+   "item": 13,
+   "code": "752-7012",
+   "description": "TREE REMOVAL (48\" - 60\" DIA)",
+   "unit": "EA",
+   "quantity": "3.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "1000.0",
+    "VM WEST, LLC": "515.82",
+    "WESTERN CERTIFIED ARBORISTS": "700.0",
+    "JACKSON EXCAVATION, LLC": "300.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "1500.0",
+    "S FOWLER SERVICES LLC": "3000.0",
+    "MARLANE CONSTRUCTION, LLC": "1000.0",
+    "ABESCAPE LANDSCAPING, LLC": "1234.0"
+   }
+  },
+  {
+   "item": 14,
+   "code": "752-7013",
+   "description": "TREE REMOVAL (60\" - 72\" DIA)",
+   "unit": "EA",
+   "quantity": "1.0",
+   "unit_prices": {
+    "GV LANDSCAPE AND CONSTRUCTION LLC": "1700.0",
+    "VM WEST, LLC": "517.44",
+    "WESTERN CERTIFIED ARBORISTS": "700.0",
+    "JACKSON EXCAVATION, LLC": "300.0",
+    "LOOKS GREAT SERVICES OF MS, INC.": "1500.0",
+    "S FOWLER SERVICES LLC": "5000.0",
+    "MARLANE CONSTRUCTION, LLC": "1000.0",
+    "ABESCAPE LANDSCAPING, LLC": "1234.0"
+   }
+  }
+ ]
+}

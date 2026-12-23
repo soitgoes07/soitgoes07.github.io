@@ -10,7 +10,7 @@ This project is in progress. The site isn't published yet.
 2. **Parse and check.** Separate scripts turn the raw files into tables and test them. Data that fails a check is set aside, not published.
 3. **Publish.** The site's figures are generated from the checked tables, not typed in by hand. The few career figures on the home page come from `site/content/facts.json`, where each one has the date it was approved.
 
-So far, the home page, the stock-market case study and the fetch step for Texas are built.
+So far, the home page, the stock-market case study and the Texas download, parser and checks are built. No Texas results are published yet.
 
 ## Data sources
 
@@ -38,12 +38,16 @@ git config core.hooksPath tools/hooks
 python -m pytest
 python -m pipeline.build_home
 python -m pipeline.fetch_texas
+python -m pipeline.checks
+python -m pipeline.texas_golden
 python -m pipeline.build_market
 ```
 
 `build_home` writes `site/index.html` from `pipeline/templates/home.html` and the facts file, so edit those, not the page.
 
 `build_market` writes `site/market-data.html` from its template and the JSON files in `site/chart-data/market/`. Those files come from `python -m pipeline.market_data`, which reads a private database of Yahoo prices. The database isn't published, because Yahoo's data is for personal use, so that step and one test run only on the author's computer.
+
+`checks` parses the raw Texas download, runs every check and writes the clean tables to `data/clean/texas/` and the results to `data/checks/texas/`. Raw values are never changed: each fix is a new column with a flag, and every row keeps the raw file and line it came from. `texas_golden` drafts two bid openings and a 20-contract sheet to compare by hand with outside records.
 
 The download script needs an environment variable, `SEC_USER_AGENT`, holding your name and email. It's sent to the data site as a contact.
 
