@@ -41,8 +41,9 @@ RULES = {
         "new column", "limits_to uses capitals and single spaces; '.', '0' and '-' become blank.",
         "The same place is typed several ways.", f"{PLAN})"),
     "Vendor alias applied": (
-        "new column", "vendor uses the approved name for a company listed under two.",
-        "Only pairs Aaron approves; none so far.", f"{PLAN}, decision 9)"),
+        "new column", "vendor and bids.bidder use the company's latest name. TxDOT's name stays in vendor_name.",
+        "Six companies changed their name or its spelling. That's judged from names and dates, not a registry.",
+        "Aaron, Dec 23, 2026; only pairs he approves are used"),
     "Line amount rounded to the cent": (
         "new column", "For bids let from January 1, 2025, extension_rounded rounds each bidder line's quantity x price "
         "half up to the cent; bid totals are checked against the sum of these. The exact amount stays in extension.",
@@ -65,8 +66,7 @@ RULES = {
         "They're probably joint ventures. That's an inference: the feed has no such field.", f"{PLAN}, decision 8)"),
     "Districts joined": (
         "rows combined", "lettings shows every district when a bid opening's rows name more than one.",
-        "One row per bid opening can't hold two values otherwise.", "Claude, code review fix, Dec 23, 2026; "
-        "display only, not separately approved"),
+        "One row per bid opening can't hold two values otherwise.", "Aaron, Dec 23, 2026; display only"),
 }
 COLUMNS = ["rule", "action", "letting_id", "rows", "row_id", "raw_file", "raw_line", "txdot_column", "as_received",
            "our_column", "used", "now_in"]
@@ -149,7 +149,7 @@ def rules_table(log):
 
 COPIED = {
     "contract": "controlling_project_id_ccsj", "let_date": "the date part of project_actual_let_date",
-    "work": "project_type", "bidder": "vendor_name, joined with ' / ' for a joint bid",
+    "work": "project_type",
     "rank": "bid_rank_sequence_number", "low_bidder": "low_bidder_flag",
     "bid_total": "bid_total_amount; TxDOT leaves the A+B time cost out of it",
     "sealed_estimate": "sealed_engineer_s_estimate", "sealed": "sealed_engineer_s_estimate_1",
@@ -159,7 +159,7 @@ CALCULATED = {
     "raw_file": "the downloaded page the row came from", "raw_line": "its line in that page",
     "letting_id": "contract + let date", "bid_id": "letting + rank",
     "row_kind": "bidder, estimate or force account, from the rank and force-account fields",
-    "vendor": "vendor_name after approved aliases", "flag_alias": "an alias was applied",
+    "vendor": "vendor_name after approved aliases", "bidder": "vendor, joined with ' / ' for a joint bid", "flag_alias": "an alias was applied",
     "bridge_number": "nbi_number repaired", "bridge_number_fix": "what was repaired",
     "limits_from": "project_limits_from standardized", "limits_to": "project_limits_to standardized",
     "flag_placeholder_from": "project_limits_from is only '.', '0' or '-'",

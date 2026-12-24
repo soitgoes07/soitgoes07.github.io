@@ -336,8 +336,16 @@ def test_raw_values_are_never_changed():
     pt.pd.testing.assert_frame_equal(after, before[["raw_line"] + pt.SOURCE_COLUMNS])
 
 
-def test_the_alias_table_is_empty_until_the_owner_approves_pairs():
-    assert json.loads(pt.ALIASES.read_text()) == []
+def test_the_alias_table_holds_only_the_pairs_the_owner_approved():
+    table = json.loads(pt.ALIASES.read_text())
+    assert {(a["from"], a["to"]) for a in table} == {
+        ("AUSTIN TRAFFIC SIGNAL CONSTRUCTION CO., INC.", "AUSTIN TRAFFIC SIGNAL CONSTRUCTION CO., LLC"),
+        ("FERROVIAL CONSTRUCTION US CORP.", "FERROVIAL CONSTRUCTION US CORP"),
+        ("HORIZONE CONSTRUCTION I, LTD", "Horizone Construction I, Ltd"),
+        ("LUMIN8 TRANSPORTATION TECHNOLOGIES", "Lumin8 Transportation Technologies, LLC"),
+        ("SHORT-LINE CORPORATION", "SHORT-LINE, LLC"),
+        ("TISEO PAVING CO.", "TISEO PAVING COMPANY, LLC")}
+    assert len(table) == 6 and {a["approved"] for a in table} == {"2026-12-23"}
 
 
 def test_an_approved_alias_changes_the_name_column_and_flags_it():
