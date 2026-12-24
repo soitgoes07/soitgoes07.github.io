@@ -2,8 +2,15 @@
   "fiscal_year": 2024,
   "budget": "third_party",
   "published_percent": "77.52",
-  "source": "https://www.txdot.gov/data-maps/txdot-performance-results-summary.html",
+  "source": "https://tableau.txdot.gov/views/PerformanceDB-DelivertheRightProjects/OnBudget?:embed=y",
   "given_by": "Aaron, Dec 23, 2026",
-  "confirmed_on_txdot": null,
-  "note": "The page returned a 404 on Dec 23, 2026, so the figure hasn't been seen on TxDOT's site."
+  "confirmed_on_txdot": "Dec 24, 2026, as 77.5% of 774 contracts",
+  "note": "TxDOT's dashboard (data as of 10/2026) shows one decimal; of 774 contracts, only 600 rounds to 77.5%, and 600 is 77.52%. The two-decimal figure was on a page that now returns a 404: https://www.txdot.gov/data-maps/txdot-performance-results-summary.html",
+  "dashboard_by_year": {
+    "2023": {"contracts": 684, "third_party": "78.7", "all_changes": "94.7"},
+    "2024": {"contracts": 774, "third_party": "77.5", "all_changes": "94.3"},
+    "2025": {"contracts": 955, "third_party": "77.7", "all_changes": "94.9"},
+    "2026": {"contracts": 947, "third_party": "75.9", "all_changes": "92.8"}
+  },
+  "dashboard_compared_by": "Aaron, Dec 24, 2026: all four years match, in both versions"
 }

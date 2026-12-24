@@ -1,6 +1,6 @@
 {
-  "confirmed_by_owner": null,
-  "source": "drafted from TxDOT's Excel files; not yet compared by the owner",
+  "confirmed_by_owner": "2026-12-24",
+  "source": "drafted from TxDOT's Excel files; compared with those files by the owner",
   "contracts": [
     {
       "contract": "0005-05-102",
