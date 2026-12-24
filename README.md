@@ -39,6 +39,7 @@ python -m pytest
 python -m pipeline.build_home
 python -m pipeline.fetch_texas
 python -m pipeline.checks
+python -m pipeline.verify_texas
 python -m pipeline.texas_golden
 python -m pipeline.build_market
 ```
@@ -47,7 +48,7 @@ python -m pipeline.build_market
 
 `build_market` writes `site/market-data.html` from its template and the JSON files in `site/chart-data/market/`. Those files come from `python -m pipeline.market_data`, which reads a private database of Yahoo prices. The database isn't published, because Yahoo's data is for personal use, so that step and one test run only on the author's computer.
 
-`checks` parses the raw Texas download, runs every check and writes the clean tables to `data/clean/texas/` and the results to `data/checks/texas/`. Raw values are never changed: each fix is a new column with a flag, and every row keeps the raw file and line it came from. `texas_golden` drafts two bid openings and a 20-contract sheet to compare by hand with outside records.
+`checks` first saves the raw Texas download as one untouched, read-only table in `data/source/texas/`. Then it parses the download, runs every check, and writes the analysis tables to `data/clean/texas/`, the results to `data/checks/texas/`, and a log of every row moved and value standardized to `data/changes/texas/`. That folder also has a guide saying which columns are the state's and which are calculated. Raw values are never changed: each fix is a new column with a flag, and every row keeps the raw file and line it came from. `verify_texas` doesn't use the parser's results on trust: it compares every state field in the analysis tables with the untouched table, and for every bid opening it compares the row count, total quantity and total price on the state's server, in the raw files and in the clean tables, so a dropped or changed row shows up. `texas_golden` drafts two bid openings and a 20-contract sheet to compare by hand with outside records.
 
 The download script needs an environment variable, `SEC_USER_AGENT`, holding your name and email. It's sent to the data site as a contact.
 

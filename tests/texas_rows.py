@@ -46,8 +46,9 @@ def simple(contract="0001-01-001", day="2026-01-07", prices=((5, 10), (6, 11), (
     """Estimate plus one bidder per price pair, two items each (quantities 10 and 5)."""
     where = dict(controlling_project_id_ccsj=contract, control_section_job_csj=contract,
                  project_actual_let_date=f"{day}T13:00:00.000", **more)
-    groups = [estimate([item(1, "10.0", "5.0"), item(2, "5.0", "10.0")], **where)]
+    ee = [dict(engineer_s_estimate_unit="5.0"), dict(engineer_s_estimate_unit="10.0")]
+    groups = [estimate([item(1, "10.0", "5.0", **ee[0]), item(2, "5.0", "10.0", **ee[1])], **where)]
     for n, (a, b) in enumerate(prices, 1):
-        groups.append(bid(f"BIDDER {n}", n, [item(1, "10.0", f"{a}.0"), item(2, "5.0", f"{b}.0")],
+        groups.append(bid(f"BIDDER {n}", n, [item(1, "10.0", f"{a}.0", **ee[0]), item(2, "5.0", f"{b}.0", **ee[1])],
                           f"{10 * a + 5 * b}.0", **where))
     return [r for g in groups for r in g]

@@ -14,7 +14,7 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import ROUND_DOWN, ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -50,6 +50,7 @@ ROW_TABLES = ["bid_items", "estimate_items", "force_account", "removed_rows", "q
 
 TIME_UNIT = "$/D"                       # price-plus-time (A+B) lines; TxDOT leaves them out of the bid total
 CENT = Decimal("0.01")
+ROUNDS_FROM = "2025-01-01"              # bids let earlier have fractions of a cent cut off, not rounded
 TOTAL_TOLERANCE = CENT                  # a bid's lines may differ from its total by this much
 ESTIMATE_TOLERANCE = Decimal("1.00")    # estimate lines against the sealed estimate, per project
 QUARANTINE_OVER = Decimal("1.00")       # a miss larger than this quarantines the whole letting
@@ -183,7 +184,8 @@ def flag_bidder_items(items):
     quantity = [Decimal(q) for q in items.bid_item_quantity]
     items["flag_unselected_alternate"] = [p == 0 and q == 0 for p, q in zip(prices, quantity)]
     items["extension"] = [q * p for q, p in zip(quantity, prices)]
-    items["extension_rounded"] = [e.quantize(CENT, ROUND_HALF_UP) for e in items.extension]
+    items["extension_rounded"] = [e.quantize(CENT, ROUND_DOWN if day < ROUNDS_FROM else ROUND_HALF_UP)
+                                  for e, day in zip(items.extension, items.let_date)]
     lines = defaultdict(list)
     keys = item_keys(items)
     for key, price, unused in zip(keys, prices, items.flag_unselected_alternate):
@@ -269,7 +271,17 @@ def falls(amounts):
 
 
 def build_bids(items):
-    """One row per bid. Vendors sharing a rank and every item price count as one bid."""
+    """One row per bid. Vendors sharing a rank and every item price count as one bid.
+
+    TxDOT publishes two totals for a price-plus-time (A+B) contract. The download's leaves the $/D time
+    lines out (bid_total); its dashboard's adds them (bid_total_with_time). Elsewhere the two are equal.
+
+    Each line is rounded half up to the cent before adding (line_sum_rounded), which the owner approved on
+    Dec 23, 2026 after checking both golden files. Before 2025, fractions of a cent are cut off instead: the
+    methods differ on 40 of those 332 bids, and all 40 match TxDOT's total only that way. That's inferred from
+    the totals, not documented by TxDOT.
+    The unrounded line_sum stays beside it for comparison.
+    """
     lettings = defaultdict(dict)
     columns = ["letting_id", "vendor", "item_sequence", "bid_item_unit_price_amount", "extension",
                "extension_rounded", "flag_time_line", "bid_rank_sequence_number", "bid_total_amount",
@@ -303,9 +315,10 @@ def build_bids(items):
                     bid_total=b["bid_total"], items=len(b["prices"]), line_sum=b["line_sum"],
                     line_sum_rounded=b["line_sum_rounded"], total_diff=b["line_sum"] - b["bid_total"],
                     total_diff_rounded=b["line_sum_rounded"] - b["bid_total"], ab_amount=b["ab_amount"],
+                    bid_total_with_time=b["bid_total"] + b["ab_amount"],
                     flag_joint=joint, flag_shared_rank_not_joint=len(group) > 1 and not joint))
         by_total = falls([b["bid_total"] for b in found])
-        by_both = falls([b["bid_total"] + b["ab_amount"] for b in found])
+        by_both = falls([b["bid_total_with_time"] for b in found])
         for b in found:
             b |= dict(flag_out_of_order_total_only=by_total, flag_out_of_order=by_both,
                       flag_misses_total=abs(b["total_diff"]) > TOTAL_TOLERANCE,
@@ -316,7 +329,7 @@ def build_bids(items):
 
 BID_COLUMNS = ["bid_id", "letting_id", "contract", "let_date", "work", "bidder", "partners", "rank",
                "low_bidder", "bid_total", "items", "line_sum", "line_sum_rounded", "total_diff",
-               "total_diff_rounded", "ab_amount", "flag_joint", "flag_shared_rank_not_joint",
+               "total_diff_rounded", "ab_amount", "bid_total_with_time", "flag_joint", "flag_shared_rank_not_joint",
                "flag_out_of_order_total_only", "flag_out_of_order", "flag_misses_total", "flag_misses_total_rounded"]
 
 
@@ -434,9 +447,9 @@ def clean(raw, aliases=None):
     lettings["flag_estimate_sum_differs"] = lettings.letting_id.isin(projects.letting_id[projects.flag_differs])
     lettings["flag_estimate_quantity_differs"] = lettings.letting_id.isin(quantities.letting_id[quantities.differs])
 
-    over = bids[bids.total_diff.abs() > QUARANTINE_OVER]
+    over = bids[bids.total_diff_rounded.abs() > QUARANTINE_OVER]
     reasons = {k: f"{len(g)} of {(bids.letting_id == k).sum()} bids differ from their lines by more than "
-                  f"${QUARANTINE_OVER} (largest ${g.total_diff.abs().max().quantize(CENT):,})"
+                  f"${QUARANTINE_OVER} (largest ${g.total_diff_rounded.abs().max().quantize(CENT):,})"
                for k, g in over.groupby("letting_id")}
     held = lambda t: t.letting_id.isin(reasons)
     quarantine = fill_flags(pd.concat([t[held(t)] for t in (items, estimates, force)]))

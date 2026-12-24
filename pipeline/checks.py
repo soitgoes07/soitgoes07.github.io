@@ -2,7 +2,8 @@
 
 Run from the repository root:  python -m pipeline.checks
 
-It parses the raw download, runs every check, and writes the clean tables with the results. Statuses:
+It preserves the download as one untouched table (preserve_texas.py), parses it, runs every check, and writes
+the clean tables, the results and the log of every change (texas_log.py). Statuses:
   PASS       nothing wrong
   FIXED      found, and repaired by a rule the owner approved; the count is reported
   FAIL       doesn't pass; the detail says how many and which
@@ -14,12 +15,14 @@ import json
 import sys
 from collections import Counter
 from dataclasses import asdict, dataclass
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
 import pandera.pandas as pa
 
 from pipeline import parse_texas as pt
+from pipeline import preserve_texas, texas_log
 
 OUT = Path("data/checks/texas")
 WORK = ["Construction", "Maintenance"]
@@ -41,9 +44,10 @@ FILLED = pa.Check.str_length(min_value=1)
 # Checks that fail on this backfill for reasons the owner knows about. They leave a load provisional. A
 # failure in any other check stops it: the clean tables aren't written.
 OPEN_QUESTIONS = {
-    "Lines add up to the bid total, unrounded", "Lines add up to the bid total, each line rounded",
+    "Lines add up to the bid total, each line rounded",
     "Ranks follow price", "No doubled estimate lines are left", "Estimate lines match a bidder line",
-    "Every bidder line has an estimate line", "Estimate quantities match the bidders'",
+    "Every bidder line has an estimate line", "Engineer's price matches the estimate line",
+    "Estimate quantities match the bidders'",
     "Estimate lines add up to the sealed estimate", "Sealed estimates agree, contract and projects"}
 OUT_OF_STATE = "likely out-of-state bidder rule, not confirmed"
 
@@ -94,6 +98,18 @@ def reconcile(raw, t):
             verdict("Every row points at its raw file and line",
                     any((t[n].raw_file == "").any() or t[n].raw_line.isna().any() for n in pt.ROW_TABLES),
                     "every row in every table", "some rows have no raw file or line")]
+
+
+def unchanged(raw, t):
+    """Every TxDOT field in the tables still equals the download, row for row."""
+    where, fields = ["raw_file", "raw_line"], pt.SYSTEM_COLUMNS + pt.SOURCE_COLUMNS
+    ours = pd.concat([t[n][where + fields] for n in pt.ROW_TABLES]).sort_values(where)
+    theirs = raw[where + fields].sort_values(where)
+    changed = [c for c in where + fields if len(ours) != len(theirs) or (
+        ours[c].astype(object).to_numpy() != theirs[c].astype(object).to_numpy()).any()]
+    return verdict("TxDOT's own values are unchanged", changed,
+                   f"all {len(fields)} columns of all {len(raw):,} rows equal the download",
+                   f"rows are missing or these columns differ: {', '.join(changed[:12])}")
 
 
 def with_quarantined(t, table, kind):
@@ -192,17 +208,14 @@ def bid_checks(t):
                        f"same item numbers, codes, units and quantities in all {len(whole):,} lettings",
                        f"{len(bad)} lettings differ: {listed(bad)}"))
 
-    for name, flag in (("Lines add up to the bid total, unrounded", "flag_misses_total"),
-                       ("Lines add up to the bid total, each line rounded", "flag_misses_total_rounded")):
-        miss = bids[bids[flag]]
-        kept = miss[~miss.letting_id.isin(t["quarantined_bids"].letting_id)]
-        column = "total_diff" if flag == "flag_misses_total" else "total_diff_rounded"
-        out.append(Check(
-            name, "FAIL" if len(miss) else "PASS",
-            f"within 1 cent: {by_work(~bids[flag], bids.work)}. " + (
-                f"{len(miss)} bids in {miss.letting_id.nunique()} lettings miss; {len(kept)} of them are flagged but not "
-                f"quarantined (largest ${kept[column].abs().max() if len(kept) else 0}). " if len(miss) else "") +
-            "Rounding isn't adopted yet; both ways are shown until a golden file settles it"))
+    miss = bids[bids.flag_misses_total_rounded]
+    kept = miss[~miss.letting_id.isin(t["quarantined_bids"].letting_id)]
+    out.append(Check(
+        "Lines add up to the bid total, each line rounded", "FAIL" if len(miss) else "PASS",
+        f"within 1 cent: {by_work(~bids.flag_misses_total_rounded, bids.work)}. " + (
+            f"{len(miss)} bids in {miss.letting_id.nunique()} lettings miss; {len(kept)} of them are flagged but not "
+            f"quarantined (largest ${kept.total_diff_rounded.abs().max() if len(kept) else 0}). " if len(miss) else "") +
+        f"Bids let before 2025 have fractions of a cent cut off instead. For comparison, without rounding: {share(int((~bids.flag_misses_total).sum()), len(bids))}"))
     held = set(t["quarantined_bids"].letting_id)
     out.append(verdict("Quarantined lettings are the ones the owner approved", held - APPROVED_QUARANTINE,
                        f"{len(held)} quarantined: {listed(held) or 'none'}",
@@ -254,6 +267,22 @@ def estimate_checks(t):
     out.append(verdict("Every bidder line has an estimate line", len(alone), f"all {len(lines):,} lines",
                        f"{len(alone):,} of {len(lines):,} lines, in {alone.letting_id.nunique()} lettings, have no "
                        f"estimate line with the same sequence number, code and unit"))
+    # TxDOT puts the engineer's unit price on every bidder's row, so it has to agree across all of them.
+    prices = items.groupby(["letting_id", "item_sequence"]).engineer_s_estimate_unit.nunique()
+    varies = prices[prices > 1]
+    out.append(verdict("Engineer's price is the same for every bidder", len(varies),
+                       f"all {len(prices):,} items, for every contractor who bid",
+                       f"{len(varies):,} of {len(prices):,} items differ, in "
+                       f"{varies.index.get_level_values(0).nunique()} lettings"))
+    listed = {}
+    for key, price in zip(pt.item_keys(est), est.bid_item_unit_price_amount):
+        listed.setdefault(key, set()).add(Decimal(price))
+    both = lines[lines.key.isin(set(listed))]
+    off = both[[Decimal(p) not in listed[k] for k, p in zip(both.key, both.engineer_s_estimate_unit)]]
+    out.append(verdict("Engineer's price matches the estimate line", len(off), f"all {len(both):,} matched items",
+                       f"{len(off):,} of {len(both):,} matched items differ: " + "; ".join(
+                           f"{r.letting_id} item {r.item_sequence} (bidders' rows ${r.engineer_s_estimate_unit}, estimate "
+                           f"${', $'.join(map(str, sorted(listed[r.key])))})" for r in list(off.itertuples())[:12])))
     out.append(verdict("Estimate quantities match the bidders'", len(quantity),
                        "every item, by item code",
                        f"{quantity.letting_id.nunique()} lettings differ on {len(quantity):,} items; flagged"))
@@ -369,7 +398,7 @@ def flag_counts(t):
 
 
 def run_checks(raw, t, previous=None):
-    return [*reconcile(raw, t), schema(t), agreement(raw), work_type(raw), *bid_checks(t), *estimate_checks(t),
+    return [*reconcile(raw, t), unchanged(raw, t), schema(t), agreement(raw), work_type(raw), *bid_checks(t), *estimate_checks(t),
             feed_size(len(raw), previous), new_codes(set(raw.bid_code) - {""}, previous),
             month_bands(month_table(raw))]
 
@@ -398,6 +427,7 @@ def load_status(results):
 
 def main():
     try:
+        print(f"TxDOT's rows preserved untouched in {preserve_texas.preserve()}\n")
         raw = pt.read_raw()
         t = pt.clean(raw)
     except pt.ParseError as e:
@@ -434,6 +464,9 @@ def main():
     if status == "stopped":
         sys.exit(f"clean tables not written; unexpected failures: {sorted(set(failed) - OPEN_QUESTIONS)}")
     pt.write_tables(t)
+    print(f"\nChanges logged in {texas_log.OUT}/:")
+    for r in texas_log.write(t, source, status).itertuples():
+        print(f"  {r.rows_affected:>9,} rows  {r.rule}")
     history.write_text(json.dumps(save_pull(saved, baseline_of(raw, source))) + "\n")
 
 

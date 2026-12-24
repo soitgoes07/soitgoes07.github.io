@@ -87,7 +87,7 @@ def test_only_exact_duplicate_bidder_rows_are_removed():
 
 def test_flags_that_dont_apply_to_a_removed_row_are_false():
     rows = simple()
-    t = pt.clean(raw(rows, rows[2:3], estimate([item(1, "10.0", "5.0")])))
+    t = pt.clean(raw(rows, rows[2:3], rows[:1]))
     assert len(t["removed_rows"]) == 2
     assert not t["removed_rows"].flag_unselected_alternate.any()
     assert t["removed_rows"].flag_quantity_differs.dtype == bool
@@ -187,16 +187,28 @@ def test_time_lines_stay_out_of_the_total_and_count_toward_rank():
     b = t["bids"]
     assert b.line_sum.tolist() == [Decimal("110.0"), Decimal("100.0")]
     assert b.ab_amount.tolist() == [Decimal("10.0"), Decimal("90.0")]
+    assert b.bid_total.tolist() == [Decimal("110.0"), Decimal("100.0")]              # as in the download
+    assert b.bid_total_with_time.tolist() == [Decimal("120.0"), Decimal("190.0")]    # as on the dashboard
     assert not b.flag_misses_total.any() and not b.flag_out_of_order.any()
     assert t["bid_items"].flag_time_line.sum() == 2
 
 
-def test_rounding_each_line_is_reported_beside_the_unrounded_sum():
+def test_each_line_is_rounded_and_the_unrounded_sum_is_kept_beside_it():
     # 3 lines of 0.005 exactly: 0.015 unrounded, 0.03 when each rounds half up
     lines = [item(n, "0.5", "0.01") for n in (1, 2, 3)]
     b = pt.clean(raw(estimate(lines), bid("A", 1, lines, "0.03")))["bids"].iloc[0]
     assert (b.line_sum, b.line_sum_rounded) == (Decimal("0.015"), Decimal("0.03"))
     assert b.total_diff == Decimal("-0.015") and b.flag_misses_total and not b.flag_misses_total_rounded
+
+
+@pytest.mark.parametrize("day, used", [("2024-12-31", "0.00"), ("2025-01-01", "0.01")])
+def test_fractions_of_a_cent_are_cut_off_before_2025_and_rounded_after(day, used):
+    lines = [item(1, "0.9", "0.01")]
+    rows = estimate(lines) + bid("A", 1, lines, used)
+    t = pt.clean(raw([r | {"project_actual_let_date": f"{day}T00:00:00.000"} for r in rows]))
+    assert t["bid_items"].extension_rounded.tolist() == [Decimal(used)]
+    assert not t["bids"].flag_misses_total_rounded.any()
+    assert t["bid_items"].extension.tolist() == [Decimal("0.009")]      # the exact amount stays
 
 
 def test_money_is_exact():

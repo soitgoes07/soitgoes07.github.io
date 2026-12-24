@@ -2,8 +2,8 @@
  "contract": "0527-03-025",
  "let_date": "2026-01-07",
  "chosen_because": "price-plus-time (A+B) contract",
- "confirmed_by_owner": null,
- "source": "drafted from backfill-2026-12-18; not yet compared with TxDOT's official tabulation",
+ "confirmed_by_owner": "2026-12-23",
+ "source": "drafted from backfill-2026-12-18; the owner compared it with TxDOT's Bid Tabulations dashboard on Dec 23, 2026. The dashboard's totals include the A+B time cost (item 47); these don't",
  "bidders": [
   {
    "bidder": "HUNTER INDUSTRIES, LTD.",

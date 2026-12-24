@@ -1,4 +1,6 @@
 """The Texas checks: each one must pass on good data and catch the error it's there for."""
+from decimal import Decimal
+
 import pandas as pd
 import pytest
 
@@ -50,7 +52,7 @@ def renamed_copy(rows, rank):
 
 @pytest.mark.parametrize("rows,check", [
     (simple()[:3] + simple()[4:], "Every bidder has the same items"),
-    (simple()[:3] + simple()[4:], "Lines add up to the bid total, unrounded"),
+    (simple()[:3] + simple()[4:], "Lines add up to the bid total, each line rounded"),
     (simple()[2:], "Every bidder line has an estimate line"),
     (simple()[1:], "Every bidder line has an estimate line"),
     (simple(sealed_engineer_s_estimate="999.0"), "Sealed estimates agree, contract and projects"),
@@ -58,7 +60,6 @@ def renamed_copy(rows, rank):
     (change(simple(), 3, bid_rank_sequence_number="3"), "Values that should agree across rows do"),
     (change(simple(), 3, low_bidder_flag="false"), "Values that should agree across rows do"),
     (change(simple(), 0, sealed_engineer_s_estimate="7.0"), "Values that should agree across rows do"),
-    (change(simple(), 3, bid_item_unit_price_amount="10.05"), "Lines add up to the bid total, unrounded"),
     (change(simple(), 3, bid_item_unit_price_amount="10.05"), "Lines add up to the bid total, each line rounded"),
     (simple() + simple()[2:4], "No duplicate bidder rows in the raw file"),
     (simple() + renamed_copy(simple(), "1"), "Shared ranks have been reviewed"),
@@ -67,6 +68,8 @@ def renamed_copy(rows, rank):
     (change(simple(), 0, bid_item_quantity="11.0"), "Estimate lines add up to the sealed estimate"),
     (change(simple(), 0, bid_item_quantity="11.0"), "Estimate quantities match the bidders'"),
     (change(simple(), 0, bid_code="999-7001"), "Estimate lines match a bidder line"),
+    (change(simple(), 4, engineer_s_estimate_unit="6.0"), "Engineer's price is the same for every bidder"),
+    (change(simple(), 0, bid_item_unit_price_amount="6.0"), "Engineer's price matches the estimate line"),
     (change(simple(), 2, measurement_unit="FURLONG"), "Schema"),
     (change(simple(), 2, bid_item_unit_price_amount="-1.0"), "Schema"),
     (change(simple(), 2, bid_rank_sequence_number="9"), "Schema"),
@@ -203,3 +206,17 @@ def test_injected_errors_are_caught_on_real_lettings(real_raw, contract):
     copied = pd.concat([rows, rows.loc[bids].assign(raw_line=range(10**6, 10**6 + len(bids)))], ignore_index=True)
     assert "No duplicate bidder rows in the raw file" in caught(copied)
     assert len(pt.clean(copied)["bids"]) == len(pt.clean(rows)["bids"])
+
+
+def fractions(total):
+    """One bid of three half-cent lines: 0.015 unrounded, 0.03 with each line rounded."""
+    lines = [item(n, "0.5", "0.01") for n in (1, 2, 3)]
+    return raw(estimate(lines), bid("A", 1, lines, total))
+
+
+def test_the_bid_total_check_rounds_each_line_and_still_reports_the_unrounded_rate():
+    name = "Lines add up to the bid total, each line rounded"
+    good, bad = results(fractions("0.03"))[name], results(fractions("0.0"))[name]
+    assert (good.status, bad.status) == ("PASS", "FAIL")
+    assert "without rounding" in good.detail and "0 of 1" in good.detail
+    assert pt.TOTAL_TOLERANCE == Decimal("0.01")      # rounding is a definition, not a wider tolerance

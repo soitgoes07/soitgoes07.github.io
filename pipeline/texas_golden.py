@@ -10,12 +10,13 @@ overwritten, so a confirmation can't be lost.
 import csv
 import hashlib
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
 
 from pipeline.parse_texas import OUT as CLEAN
-from pipeline.parse_texas import RAW
+from pipeline.parse_texas import RAW, TIME_UNIT
 
 GOLDEN = Path("tests/golden/texas")
 CHECKS = Path("data/checks")
@@ -64,6 +65,11 @@ def write_sheet(golden, folder):
         w.writerow(["item", "code", "description", "unit", "quantity"] + names)
         w.writerow(["", "", "RANK", "", ""] + [b["rank"] for b in golden["bidders"]])
         w.writerow(["", "", "BID TOTAL", "", ""] + [b["bid_total"] for b in golden["bidders"]])
+        time = [i for i in golden["items"] if i["unit"] == TIME_UNIT]
+        if time:                # the dashboard's totals include the time cost; the download's don't
+            w.writerow(["", "", "TOTAL WITH TIME COST (our calculation)", "", ""] + [
+                Decimal(b["bid_total"]) + sum(Decimal(i["quantity"]) * Decimal(i["unit_prices"][b["bidder"]])
+                                              for i in time) for b in golden["bidders"]])
         for i in golden["items"]:
             w.writerow([i["item"], i["code"], i["description"], i["unit"], i["quantity"]]
                        + [i["unit_prices"][n] for n in names])

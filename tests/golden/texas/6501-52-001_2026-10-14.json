@@ -2,8 +2,8 @@
  "contract": "6501-52-001",
  "let_date": "2026-10-14",
  "chosen_because": "the rank-1 bidder isn't the cheapest",
- "confirmed_by_owner": null,
- "source": "drafted from backfill-2026-12-18; not yet compared with TxDOT's official tabulation",
+ "confirmed_by_owner": "2026-12-23",
+ "source": "drafted from backfill-2026-12-18; compared by the owner with TxDOT's Bid Tabulations dashboard, which rounds S Fowler's three $0.001 prices to $0.00",
  "bidders": [
   {
    "bidder": "GV LANDSCAPE AND CONSTRUCTION LLC",
