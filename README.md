@@ -10,13 +10,14 @@ This project is in progress. The site isn't published yet.
 2. **Parse and check.** Separate scripts turn the raw files into tables and test them. Data that fails a check is set aside, not published.
 3. **Publish.** The site's figures are generated from the checked tables, not typed in by hand. The few career figures on the home page come from `site/content/facts.json`, where each one has the date it was approved.
 
-So far, the home page, the stock-market case study and the Texas download, parser and checks are built. No Texas results are published yet.
+So far, the home page, the stock-market case study, and the Texas bid and completed-project downloads, parsers and checks are built. No Texas results are published yet.
 
 ## Data sources
 
 | Source | Used for |
 | --- | --- |
 | [Texas Department of Transportation bid tabulations](https://data.texas.gov/d/de7b-7dna) | Item prices by bidder |
+| [TxDOT completed highway projects](https://www.txdot.gov/business/resources/highway/construction-reports/completed-highway-projects.html) | Award, net change orders and amount paid per contract |
 | Oregon Department of Transportation bid data | Item prices by bidder (planned) |
 | Tennessee Department of Transportation lettings | Item prices, totals and awards (planned) |
 | FHWA National Highway Construction Cost Index, FRED producer prices | Cost benchmarks (planned) |
@@ -41,6 +42,10 @@ python -m pipeline.fetch_texas
 python -m pipeline.checks
 python -m pipeline.verify_texas
 python -m pipeline.texas_golden
+python -m pipeline.fetch_completed
+python -m pipeline.checks_completed
+python -m pipeline.completed_golden
+python -m pipeline.low_bid_test
 python -m pipeline.build_market
 ```
 
@@ -50,7 +55,9 @@ python -m pipeline.build_market
 
 `checks` first saves the raw Texas download as one untouched, read-only table in `data/source/texas/`. Then it parses the download, runs every check, and writes the analysis tables to `data/clean/texas/`, the results to `data/checks/texas/`, and a log of every row moved and value standardized to `data/changes/texas/`. That folder also has a guide saying which columns are the state's and which are calculated. Raw values are never changed: each fix is a new column with a flag, and every row keeps the raw file and line it came from. `verify_texas` doesn't use the parser's results on trust: it compares every state field in the analysis tables with the untouched table, and for every bid opening it compares the row count, total quantity and total price on the state's server, in the raw files and in the clean tables, so a dropped or changed row shows up. `texas_golden` drafts two bid openings and a 20-contract sheet to compare by hand with outside records.
 
-The download script needs an environment variable, `SEC_USER_AGENT`, holding your name and email. It's sent to the data site as a contact.
+`checks_completed` does the same for TxDOT's completed-project Excel files. It keeps every cell of every sheet in a read-only table, uses one row per contract (the latest), recalculates the budget results, and compares each award with the winning bid. `low_bid_test` runs one test of whether contracts won by a wide margin cost more by the end. Its method was fixed in `pipeline/low_bid_test.json` before it was run.
+
+The download scripts need an environment variable, `SEC_USER_AGENT`, holding your name and email. It's sent to the data sites as a contact.
 
 ## Folders
 

@@ -1,0 +1,1332 @@
+[
+ {
+  "run": "exploratory",
+  "newest_file": "txdot_completed/sunset-completed-projects-030126.xlsx",
+  "results": [
+   {
+    "version": "all contracts",
+    "contracts": 185,
+    "correlation": 0.0718,
+    "low": -0.0724,
+    "high": 0.2111,
+    "p": 0.2764,
+    "reading": "inconclusive"
+   },
+   {
+    "version": "without 0916-00-267 (its ranks don't follow price)",
+    "contracts": 184,
+    "correlation": 0.0737,
+    "low": -0.0718,
+    "high": 0.2181,
+    "p": 0.2662,
+    "reading": "inconclusive"
+   },
+   {
+    "version": "without 0912-72-748 (its second-lowest bid misses its published total by $0.30)",
+    "contracts": 184,
+    "correlation": 0.0803,
+    "low": -0.0646,
+    "high": 0.2237,
+    "p": 0.2346,
+    "reading": "inconclusive"
+   }
+  ],
+  "inputs": [
+   {
+    "contract": "0621-01-118",
+    "winning_bid": "19151.0",
+    "lowest_other_bid": "38126.0",
+    "award": "19151.00",
+    "paid": "21917.49"
+   },
+   {
+    "contract": "0182-01-022",
+    "winning_bid": "41785.0",
+    "lowest_other_bid": "59307.0",
+    "award": "41785.00",
+    "paid": "41660.00"
+   },
+   {
+    "contract": "0910-34-041",
+    "winning_bid": "53625.18",
+    "lowest_other_bid": "55874.0",
+    "award": "53625.18",
+    "paid": "52340.17"
+   },
+   {
+    "contract": "0917-29-148",
+    "winning_bid": "89847.71",
+    "lowest_other_bid": "129882.94",
+    "award": "89847.71",
+    "paid": "88237.33"
+   },
+   {
+    "contract": "2057-01-014",
+    "winning_bid": "119767.0",
+    "lowest_other_bid": "146653.0",
+    "award": "119767.00",
+    "paid": "132897.54"
+   },
+   {
+    "contract": "0919-00-097",
+    "winning_bid": "131208.57",
+    "lowest_other_bid": "136879.05",
+    "award": "131208.57",
+    "paid": "126686.15"
+   },
+   {
+    "contract": "0915-12-690",
+    "winning_bid": "141123.05",
+    "lowest_other_bid": "159805.0",
+    "award": "141123.05",
+    "paid": "144359.75"
+   },
+   {
+    "contract": "0902-20-236",
+    "winning_bid": "149400.0",
+    "lowest_other_bid": "164750.0",
+    "award": "149400.00",
+    "paid": "138300.00"
+   },
+   {
+    "contract": "0271-17-179",
+    "winning_bid": "152861.16",
+    "lowest_other_bid": "157786.94",
+    "award": "152861.16",
+    "paid": "51547.76"
+   },
+   {
+    "contract": "2686-01-015",
+    "winning_bid": "180204.0",
+    "lowest_other_bid": "182924.0",
+    "award": "180204.00",
+    "paid": "211778.60"
+   },
+   {
+    "contract": "0292-07-021",
+    "winning_bid": "185433.75",
+    "lowest_other_bid": "275807.3",
+    "award": "185433.75",
+    "paid": "180751.49"
+   },
+   {
+    "contract": "0042-07-072",
+    "winning_bid": "238960.0",
+    "lowest_other_bid": "336430.0",
+    "award": "238960.00",
+    "paid": "240293.39"
+   },
+   {
+    "contract": "0919-20-033",
+    "winning_bid": "246934.93",
+    "lowest_other_bid": "397457.0",
+    "award": "246934.93",
+    "paid": "248155.19"
+   },
+   {
+    "contract": "0297-05-023",
+    "winning_bid": "249241.0",
+    "lowest_other_bid": "252185.0",
+    "award": "249241.00",
+    "paid": "249601.00"
+   },
+   {
+    "contract": "0907-00-232",
+    "winning_bid": "274353.0",
+    "lowest_other_bid": "274477.0",
+    "award": "274353.00",
+    "paid": "282603.00"
+   },
+   {
+    "contract": "2121-04-129",
+    "winning_bid": "276338.0",
+    "lowest_other_bid": "345620.35",
+    "award": "276338.00",
+    "paid": "265388.00"
+   },
+   {
+    "contract": "0337-02-053",
+    "winning_bid": "279317.0",
+    "lowest_other_bid": "442714.0",
+    "award": "279317.00",
+    "paid": "260498.28"
+   },
+   {
+    "contract": "0243-03-070",
+    "winning_bid": "279605.0",
+    "lowest_other_bid": "300030.0",
+    "award": "279605.00",
+    "paid": "274955.00"
+   },
+   {
+    "contract": "1785-01-043",
+    "winning_bid": "288012.0",
+    "lowest_other_bid": "357950.0",
+    "award": "288012.00",
+    "paid": "287911.00"
+   },
+   {
+    "contract": "0114-03-108",
+    "winning_bid": "304980.0",
+    "lowest_other_bid": "306528.0",
+    "award": "304980.00",
+    "paid": "303481.90"
+   },
+   {
+    "contract": "0047-14-094",
+    "winning_bid": "336918.67",
+    "lowest_other_bid": "363501.24",
+    "award": "336918.67",
+    "paid": "331239.08"
+   },
+   {
+    "contract": "0010-02-107",
+    "winning_bid": "339000.0",
+    "lowest_other_bid": "417075.0",
+    "award": "339000.00",
+    "paid": "420493.74"
+   },
+   {
+    "contract": "0164-03-056",
+    "winning_bid": "341595.15",
+    "lowest_other_bid": "546586.75",
+    "award": "341595.15",
+    "paid": "362020.90"
+   },
+   {
+    "contract": "2061-02-034",
+    "winning_bid": "378726.35",
+    "lowest_other_bid": "513955.31",
+    "award": "378726.35",
+    "paid": "355596.50"
+   },
+   {
+    "contract": "0105-05-036",
+    "winning_bid": "384545.39",
+    "lowest_other_bid": "386179.57",
+    "award": "384545.39",
+    "paid": "368473.07"
+   },
+   {
+    "contract": "3256-01-129",
+    "winning_bid": "405810.67",
+    "lowest_other_bid": "459161.14",
+    "award": "405810.67",
+    "paid": "438251.89"
+   },
+   {
+    "contract": "0610-07-123",
+    "winning_bid": "414401.0",
+    "lowest_other_bid": "475167.4",
+    "award": "414401.00",
+    "paid": "410506.90"
+   },
+   {
+    "contract": "0914-00-485",
+    "winning_bid": "425581.21",
+    "lowest_other_bid": "427713.19",
+    "award": "425581.21",
+    "paid": "516949.51"
+   },
+   {
+    "contract": "0015-01-257",
+    "winning_bid": "446495.85",
+    "lowest_other_bid": "447503.84",
+    "award": "446495.85",
+    "paid": "411285.25"
+   },
+   {
+    "contract": "0077-09-013",
+    "winning_bid": "454793.58",
+    "lowest_other_bid": "469949.43",
+    "award": "454793.58",
+    "paid": "444386.99"
+   },
+   {
+    "contract": "0454-02-055",
+    "winning_bid": "480047.7",
+    "lowest_other_bid": "657677.88",
+    "award": "480047.70",
+    "paid": "471134.60"
+   },
+   {
+    "contract": "2887-01-013",
+    "winning_bid": "484908.43",
+    "lowest_other_bid": "529904.7",
+    "award": "484908.43",
+    "paid": "442548.94"
+   },
+   {
+    "contract": "0033-06-120",
+    "winning_bid": "493190.2",
+    "lowest_other_bid": "734197.0",
+    "award": "493190.20",
+    "paid": "591824.40"
+   },
+   {
+    "contract": "1534-01-021",
+    "winning_bid": "507632.56",
+    "lowest_other_bid": "537271.1",
+    "award": "507632.56",
+    "paid": "697290.30"
+   },
+   {
+    "contract": "0914-00-547",
+    "winning_bid": "546003.23",
+    "lowest_other_bid": "593725.02",
+    "award": "546003.23",
+    "paid": "597015.18"
+   },
+   {
+    "contract": "0914-00-528",
+    "winning_bid": "581040.0",
+    "lowest_other_bid": "684200.0",
+    "award": "581040.00",
+    "paid": "581040.00"
+   },
+   {
+    "contract": "0683-03-047",
+    "winning_bid": "581998.75",
+    "lowest_other_bid": "585422.43",
+    "award": "581998.75",
+    "paid": "695076.28"
+   },
+   {
+    "contract": "0101-03-127",
+    "winning_bid": "584654.0",
+    "lowest_other_bid": "625227.85",
+    "award": "584654.00",
+    "paid": "521401.84"
+   },
+   {
+    "contract": "3223-01-010",
+    "winning_bid": "585949.45",
+    "lowest_other_bid": "589897.06",
+    "award": "585949.45",
+    "paid": "635009.89"
+   },
+   {
+    "contract": "0917-00-069",
+    "winning_bid": "590567.0",
+    "lowest_other_bid": "728665.0",
+    "award": "590567.00",
+    "paid": "665945.97"
+   },
+   {
+    "contract": "0113-05-051",
+    "winning_bid": "610125.0",
+    "lowest_other_bid": "689260.29",
+    "award": "610125.00",
+    "paid": "571777.85"
+   },
+   {
+    "contract": "1499-01-032",
+    "winning_bid": "614053.88",
+    "lowest_other_bid": "699310.5",
+    "award": "614053.88",
+    "paid": "693423.24"
+   },
+   {
+    "contract": "0910-07-087",
+    "winning_bid": "620186.45",
+    "lowest_other_bid": "706597.45",
+    "award": "620186.45",
+    "paid": "623002.12"
+   },
+   {
+    "contract": "2744-01-037",
+    "winning_bid": "636099.25",
+    "lowest_other_bid": "642269.97",
+    "award": "636099.25",
+    "paid": "617446.47"
+   },
+   {
+    "contract": "0095-14-034",
+    "winning_bid": "645552.38",
+    "lowest_other_bid": "811016.65",
+    "award": "645552.38",
+    "paid": "732146.08"
+   },
+   {
+    "contract": "0904-00-209",
+    "winning_bid": "652371.94",
+    "lowest_other_bid": "899999.54",
+    "award": "652371.94",
+    "paid": "616530.02"
+   },
+   {
+    "contract": "0006-03-149",
+    "winning_bid": "664504.0",
+    "lowest_other_bid": "699318.5",
+    "award": "664504.00",
+    "paid": "755504.15"
+   },
+   {
+    "contract": "0051-02-111",
+    "winning_bid": "677610.33",
+    "lowest_other_bid": "846762.1",
+    "award": "677610.33",
+    "paid": "677610.33"
+   },
+   {
+    "contract": "0500-01-155",
+    "winning_bid": "709916.95",
+    "lowest_other_bid": "776200.0",
+    "award": "709916.99",
+    "paid": "690696.28"
+   },
+   {
+    "contract": "3136-01-207",
+    "winning_bid": "720110.11",
+    "lowest_other_bid": "728419.3",
+    "award": "720110.11",
+    "paid": "681576.24"
+   },
+   {
+    "contract": "0905-00-150",
+    "winning_bid": "751868.0",
+    "lowest_other_bid": "799453.75",
+    "award": "751868.00",
+    "paid": "787077.50"
+   },
+   {
+    "contract": "0920-00-162",
+    "winning_bid": "797582.25",
+    "lowest_other_bid": "849004.51",
+    "award": "797582.25",
+    "paid": "831182.94"
+   },
+   {
+    "contract": "0911-00-115",
+    "winning_bid": "821221.0",
+    "lowest_other_bid": "821374.2",
+    "award": "821221.00",
+    "paid": "1256782.60"
+   },
+   {
+    "contract": "0919-03-067",
+    "winning_bid": "829830.19",
+    "lowest_other_bid": "964568.0",
+    "award": "829830.19",
+    "paid": "775164.50"
+   },
+   {
+    "contract": "1556-01-029",
+    "winning_bid": "846575.84",
+    "lowest_other_bid": "895502.05",
+    "award": "846575.84",
+    "paid": "935265.81"
+   },
+   {
+    "contract": "0924-35-021",
+    "winning_bid": "894199.5",
+    "lowest_other_bid": "966052.55",
+    "award": "894199.50",
+    "paid": "894199.50"
+   },
+   {
+    "contract": "0902-90-329",
+    "winning_bid": "896115.5",
+    "lowest_other_bid": "984150.1",
+    "award": "896115.50",
+    "paid": "1030453.00"
+   },
+   {
+    "contract": "0205-01-046",
+    "winning_bid": "897290.15",
+    "lowest_other_bid": "905552.42",
+    "award": "897290.15",
+    "paid": "905268.97"
+   },
+   {
+    "contract": "0915-15-101",
+    "winning_bid": "908186.1",
+    "lowest_other_bid": "995652.0",
+    "award": "908186.10",
+    "paid": "742314.90"
+   },
+   {
+    "contract": "0063-06-101",
+    "winning_bid": "909248.28",
+    "lowest_other_bid": "1113550.54",
+    "award": "909248.28",
+    "paid": "903370.42"
+   },
+   {
+    "contract": "0151-05-123",
+    "winning_bid": "922697.0",
+    "lowest_other_bid": "937603.72",
+    "award": "922697.00",
+    "paid": "1189563.80"
+   },
+   {
+    "contract": "0271-07-352",
+    "winning_bid": "926322.2",
+    "lowest_other_bid": "1143050.0",
+    "award": "926322.20",
+    "paid": "937307.05"
+   },
+   {
+    "contract": "0209-06-043",
+    "winning_bid": "926962.24",
+    "lowest_other_bid": "948680.6",
+    "award": "926962.24",
+    "paid": "870817.92"
+   },
+   {
+    "contract": "0500-03-638",
+    "winning_bid": "936472.55",
+    "lowest_other_bid": "939806.28",
+    "award": "936472.55",
+    "paid": "1055362.65"
+   },
+   {
+    "contract": "0911-00-152",
+    "winning_bid": "938603.0",
+    "lowest_other_bid": "947026.72",
+    "award": "938603.00",
+    "paid": "943012.65"
+   },
+   {
+    "contract": "0914-00-546",
+    "winning_bid": "951282.97",
+    "lowest_other_bid": "1009994.45",
+    "award": "951282.97",
+    "paid": "1087735.98"
+   },
+   {
+    "contract": "0925-10-037",
+    "winning_bid": "954735.0",
+    "lowest_other_bid": "967863.97",
+    "award": "954735.00",
+    "paid": "962367.90"
+   },
+   {
+    "contract": "0110-04-224",
+    "winning_bid": "964353.03",
+    "lowest_other_bid": "987877.8",
+    "award": "964353.03",
+    "paid": "493065.20"
+   },
+   {
+    "contract": "0909-22-214",
+    "winning_bid": "995057.79",
+    "lowest_other_bid": "1096957.02",
+    "award": "995057.79",
+    "paid": "1096171.11"
+   },
+   {
+    "contract": "1434-02-005",
+    "winning_bid": "1001033.48",
+    "lowest_other_bid": "1292450.6",
+    "award": "1001033.48",
+    "paid": "1031276.05"
+   },
+   {
+    "contract": "0912-72-783",
+    "winning_bid": "1025684.2",
+    "lowest_other_bid": "1149648.07",
+    "award": "1025684.20",
+    "paid": "1029474.05"
+   },
+   {
+    "contract": "1494-03-004",
+    "winning_bid": "1036224.7",
+    "lowest_other_bid": "1051734.0",
+    "award": "1036224.70",
+    "paid": "1129791.38"
+   },
+   {
+    "contract": "0543-02-081",
+    "winning_bid": "1043187.46",
+    "lowest_other_bid": "1222222.0",
+    "award": "1043187.46",
+    "paid": "1053858.34"
+   },
+   {
+    "contract": "0720-05-007",
+    "winning_bid": "1063539.21",
+    "lowest_other_bid": "1090280.35",
+    "award": "1063539.21",
+    "paid": "1051338.64"
+   },
+   {
+    "contract": "0251-06-041",
+    "winning_bid": "1066349.58",
+    "lowest_other_bid": "1255467.04",
+    "award": "1066349.58",
+    "paid": "1049055.82"
+   },
+   {
+    "contract": "2633-01-014",
+    "winning_bid": "1067872.27",
+    "lowest_other_bid": "1169016.39",
+    "award": "1067872.27",
+    "paid": "1061850.63"
+   },
+   {
+    "contract": "0918-46-355",
+    "winning_bid": "1152494.02",
+    "lowest_other_bid": "1345235.9",
+    "award": "1152494.02",
+    "paid": "1677935.73"
+   },
+   {
+    "contract": "0910-12-143",
+    "winning_bid": "1162543.0",
+    "lowest_other_bid": "1190684.9",
+    "award": "1162543.00",
+    "paid": "1166393.60"
+   },
+   {
+    "contract": "0913-28-091",
+    "winning_bid": "1169874.33",
+    "lowest_other_bid": "1210696.9",
+    "award": "1169874.33",
+    "paid": "1135666.57"
+   },
+   {
+    "contract": "0151-09-149",
+    "winning_bid": "1181539.25",
+    "lowest_other_bid": "1201194.94",
+    "award": "1181539.25",
+    "paid": "1934540.96"
+   },
+   {
+    "contract": "0904-00-240",
+    "winning_bid": "1182257.12",
+    "lowest_other_bid": "1509844.0",
+    "award": "1182257.12",
+    "paid": "1329670.52"
+   },
+   {
+    "contract": "1068-03-024",
+    "winning_bid": "1214768.05",
+    "lowest_other_bid": "1241018.37",
+    "award": "1214768.05",
+    "paid": "1113898.45"
+   },
+   {
+    "contract": "0906-32-064",
+    "winning_bid": "1295425.35",
+    "lowest_other_bid": "1482631.91",
+    "award": "1295425.35",
+    "paid": "1233849.07"
+   },
+   {
+    "contract": "1986-01-072",
+    "winning_bid": "1308619.25",
+    "lowest_other_bid": "1326076.11",
+    "award": "1308619.25",
+    "paid": "1331021.08"
+   },
+   {
+    "contract": "1017-02-014",
+    "winning_bid": "1317483.82",
+    "lowest_other_bid": "1439051.76",
+    "award": "1317483.82",
+    "paid": "1451869.82"
+   },
+   {
+    "contract": "0912-72-743",
+    "winning_bid": "1317621.6",
+    "lowest_other_bid": "1435172.0",
+    "award": "1317621.60",
+    "paid": "1228604.43"
+   },
+   {
+    "contract": "1216-01-010",
+    "winning_bid": "1327253.73",
+    "lowest_other_bid": "1537134.2",
+    "award": "1327253.73",
+    "paid": "1428546.69"
+   },
+   {
+    "contract": "0546-01-040",
+    "winning_bid": "1331902.88",
+    "lowest_other_bid": "1411903.0",
+    "award": "1331902.88",
+    "paid": "1329012.04"
+   },
+   {
+    "contract": "0210-02-029",
+    "winning_bid": "1382358.1",
+    "lowest_other_bid": "1396088.15",
+    "award": "1382358.10",
+    "paid": "1540077.45"
+   },
+   {
+    "contract": "0150-03-021",
+    "winning_bid": "1386822.5",
+    "lowest_other_bid": "1567173.23",
+    "award": "1386822.50",
+    "paid": "1466999.24"
+   },
+   {
+    "contract": "0905-00-124",
+    "winning_bid": "1393453.53",
+    "lowest_other_bid": "1470537.6",
+    "award": "1393453.53",
+    "paid": "1509422.07"
+   },
+   {
+    "contract": "2485-02-013",
+    "winning_bid": "1400124.62",
+    "lowest_other_bid": "1460752.0",
+    "award": "1400124.62",
+    "paid": "1331624.29"
+   },
+   {
+    "contract": "0902-49-076",
+    "winning_bid": "1421219.75",
+    "lowest_other_bid": "1470271.8",
+    "award": "1421219.75",
+    "paid": "1339008.36"
+   },
+   {
+    "contract": "1016-02-023",
+    "winning_bid": "1429321.6",
+    "lowest_other_bid": "1471330.31",
+    "award": "1429321.60",
+    "paid": "1394255.25"
+   },
+   {
+    "contract": "0911-00-153",
+    "winning_bid": "1439937.0",
+    "lowest_other_bid": "1482942.21",
+    "award": "1439937.00",
+    "paid": "1398526.28"
+   },
+   {
+    "contract": "0922-00-088",
+    "winning_bid": "1443018.84",
+    "lowest_other_bid": "1539904.04",
+    "award": "1443018.84",
+    "paid": "1330694.05"
+   },
+   {
+    "contract": "0038-06-051",
+    "winning_bid": "1458980.1",
+    "lowest_other_bid": "1478530.0",
+    "award": "1458980.10",
+    "paid": "1313304.55"
+   },
+   {
+    "contract": "0901-19-209",
+    "winning_bid": "1472289.0",
+    "lowest_other_bid": "1692529.0",
+    "award": "1472289.00",
+    "paid": "1656523.10"
+   },
+   {
+    "contract": "0114-12-017",
+    "winning_bid": "1523997.55",
+    "lowest_other_bid": "1557772.0",
+    "award": "1523997.55",
+    "paid": "1585405.68"
+   },
+   {
+    "contract": "0700-03-150",
+    "winning_bid": "1629167.54",
+    "lowest_other_bid": "1674810.9",
+    "award": "1629167.54",
+    "paid": "1617615.92"
+   },
+   {
+    "contract": "0989-01-043",
+    "winning_bid": "1711943.1",
+    "lowest_other_bid": "1984982.05",
+    "award": "1711943.10",
+    "paid": "1813619.05"
+   },
+   {
+    "contract": "0141-18-008",
+    "winning_bid": "1716913.57",
+    "lowest_other_bid": "1943198.05",
+    "award": "1716913.57",
+    "paid": "2746260.55"
+   },
+   {
+    "contract": "0925-00-082",
+    "winning_bid": "1744885.36",
+    "lowest_other_bid": "1855058.67",
+    "award": "1744885.36",
+    "paid": "1843241.32"
+   },
+   {
+    "contract": "1070-02-010",
+    "winning_bid": "1784682.4",
+    "lowest_other_bid": "2156894.4",
+    "award": "1784682.40",
+    "paid": "1961068.15"
+   },
+   {
+    "contract": "0925-00-081",
+    "winning_bid": "1788474.59",
+    "lowest_other_bid": "2236433.98",
+    "award": "1788474.59",
+    "paid": "1812791.10"
+   },
+   {
+    "contract": "0920-00-166",
+    "winning_bid": "1798959.01",
+    "lowest_other_bid": "1886148.05",
+    "award": "1798959.01",
+    "paid": "1304843.81"
+   },
+   {
+    "contract": "0916-00-267",
+    "winning_bid": "1821967.0",
+    "lowest_other_bid": "1846162.48",
+    "award": "1821967.00",
+    "paid": "1861098.15"
+   },
+   {
+    "contract": "1685-03-105",
+    "winning_bid": "1835597.33",
+    "lowest_other_bid": "1943959.8",
+    "award": "1835597.33",
+    "paid": "2301780.77"
+   },
+   {
+    "contract": "0912-72-748",
+    "winning_bid": "1851563.0",
+    "lowest_other_bid": "1860650.3",
+    "award": "1851563.00",
+    "paid": "2033066.13"
+   },
+   {
+    "contract": "2681-01-029",
+    "winning_bid": "1920304.66",
+    "lowest_other_bid": "2287200.12",
+    "award": "1920304.66",
+    "paid": "2037012.70"
+   },
+   {
+    "contract": "0051-03-124",
+    "winning_bid": "1983177.1",
+    "lowest_other_bid": "2058610.0",
+    "award": "1983177.10",
+    "paid": "1879280.62"
+   },
+   {
+    "contract": "0290-01-050",
+    "winning_bid": "2089129.1",
+    "lowest_other_bid": "2263825.95",
+    "award": "2089129.10",
+    "paid": "1996283.92"
+   },
+   {
+    "contract": "0905-06-128",
+    "winning_bid": "2186698.96",
+    "lowest_other_bid": "2590964.72",
+    "award": "2186698.96",
+    "paid": "2690880.91"
+   },
+   {
+    "contract": "0914-00-514",
+    "winning_bid": "2265740.8",
+    "lowest_other_bid": "2399451.38",
+    "award": "2265740.80",
+    "paid": "2888658.81"
+   },
+   {
+    "contract": "0909-00-098",
+    "winning_bid": "2298505.22",
+    "lowest_other_bid": "2370208.61",
+    "award": "2298505.22",
+    "paid": "2234061.03"
+   },
+   {
+    "contract": "0667-01-128",
+    "winning_bid": "2363295.38",
+    "lowest_other_bid": "2516552.7",
+    "award": "2363295.38",
+    "paid": "2481565.27"
+   },
+   {
+    "contract": "0218-01-108",
+    "winning_bid": "2402680.34",
+    "lowest_other_bid": "2438635.2",
+    "award": "2402680.34",
+    "paid": "2580695.90"
+   },
+   {
+    "contract": "1098-02-016",
+    "winning_bid": "2429826.66",
+    "lowest_other_bid": "2447588.07",
+    "award": "2429826.66",
+    "paid": "2029303.70"
+   },
+   {
+    "contract": "0050-09-098",
+    "winning_bid": "2447344.0",
+    "lowest_other_bid": "2462130.4",
+    "award": "2447344.00",
+    "paid": "2619117.00"
+   },
+   {
+    "contract": "0912-72-747",
+    "winning_bid": "2588189.34",
+    "lowest_other_bid": "2814792.25",
+    "award": "2588189.34",
+    "paid": "2730677.19"
+   },
+   {
+    "contract": "0354-01-056",
+    "winning_bid": "2658948.35",
+    "lowest_other_bid": "2972490.25",
+    "award": "2658948.35",
+    "paid": "2461379.24"
+   },
+   {
+    "contract": "0901-00-064",
+    "winning_bid": "2803366.99",
+    "lowest_other_bid": "2939941.98",
+    "award": "2803366.99",
+    "paid": "2638092.01"
+   },
+   {
+    "contract": "1533-01-022",
+    "winning_bid": "2843419.14",
+    "lowest_other_bid": "2953420.64",
+    "award": "2843419.14",
+    "paid": "3525932.66"
+   },
+   {
+    "contract": "0906-00-249",
+    "winning_bid": "2898156.92",
+    "lowest_other_bid": "2984413.32",
+    "award": "2898156.92",
+    "paid": "2627151.36"
+   },
+   {
+    "contract": "3148-01-011",
+    "winning_bid": "3015283.42",
+    "lowest_other_bid": "3395000.0",
+    "award": "3015283.42",
+    "paid": "2451427.17"
+   },
+   {
+    "contract": "0735-05-023",
+    "winning_bid": "3075739.84",
+    "lowest_other_bid": "3097970.65",
+    "award": "3075739.84",
+    "paid": "3041722.99"
+   },
+   {
+    "contract": "0739-02-183",
+    "winning_bid": "3084194.45",
+    "lowest_other_bid": "3358647.25",
+    "award": "3084194.45",
+    "paid": "3326784.80"
+   },
+   {
+    "contract": "0104-09-034",
+    "winning_bid": "3181974.2",
+    "lowest_other_bid": "4555691.75",
+    "award": "3181974.20",
+    "paid": "3114503.99"
+   },
+   {
+    "contract": "0156-06-065",
+    "winning_bid": "3193077.84",
+    "lowest_other_bid": "3640699.23",
+    "award": "3193077.84",
+    "paid": "3344240.67"
+   },
+   {
+    "contract": "0017-01-025",
+    "winning_bid": "3232998.95",
+    "lowest_other_bid": "3724579.01",
+    "award": "3232998.95",
+    "paid": "3329523.21"
+   },
+   {
+    "contract": "0110-03-084",
+    "winning_bid": "3303124.11",
+    "lowest_other_bid": "3596899.1",
+    "award": "3303124.11",
+    "paid": "3431596.02"
+   },
+   {
+    "contract": "0508-01-399",
+    "winning_bid": "3413666.65",
+    "lowest_other_bid": "3734803.98",
+    "award": "3413666.65",
+    "paid": "3889025.23"
+   },
+   {
+    "contract": "0096-04-074",
+    "winning_bid": "3427402.2",
+    "lowest_other_bid": "3488041.35",
+    "award": "3427402.20",
+    "paid": "3453429.03"
+   },
+   {
+    "contract": "0320-03-102",
+    "winning_bid": "3483607.75",
+    "lowest_other_bid": "3745792.55",
+    "award": "3483607.75",
+    "paid": "3521907.03"
+   },
+   {
+    "contract": "0095-03-110",
+    "winning_bid": "3495000.0",
+    "lowest_other_bid": "3518597.0",
+    "award": "3495000.00",
+    "paid": "3606664.88"
+   },
+   {
+    "contract": "0919-00-090",
+    "winning_bid": "3631142.74",
+    "lowest_other_bid": "3771507.99",
+    "award": "3631142.74",
+    "paid": "3631022.13"
+   },
+   {
+    "contract": "0094-05-068",
+    "winning_bid": "3831814.93",
+    "lowest_other_bid": "3924555.95",
+    "award": "3831814.93",
+    "paid": "3688254.97"
+   },
+   {
+    "contract": "0911-00-085",
+    "winning_bid": "3846146.06",
+    "lowest_other_bid": "3877177.94",
+    "award": "3846146.06",
+    "paid": "3747584.40"
+   },
+   {
+    "contract": "1566-02-028",
+    "winning_bid": "3853029.88",
+    "lowest_other_bid": "4565623.7",
+    "award": "3853029.88",
+    "paid": "3883271.69"
+   },
+   {
+    "contract": "0049-13-010",
+    "winning_bid": "3949757.01",
+    "lowest_other_bid": "4117508.52",
+    "award": "3949757.01",
+    "paid": "3729407.32"
+   },
+   {
+    "contract": "0271-15-099",
+    "winning_bid": "3950379.3",
+    "lowest_other_bid": "3954794.17",
+    "award": "3950379.30",
+    "paid": "4008421.39"
+   },
+   {
+    "contract": "0902-00-382",
+    "winning_bid": "4012954.18",
+    "lowest_other_bid": "4165474.7",
+    "award": "4012954.18",
+    "paid": "3741664.49"
+   },
+   {
+    "contract": "2325-01-017",
+    "winning_bid": "4090556.76",
+    "lowest_other_bid": "4397565.48",
+    "award": "4090556.76",
+    "paid": "4239762.17"
+   },
+   {
+    "contract": "0362-01-055",
+    "winning_bid": "4148316.71",
+    "lowest_other_bid": "4853657.06",
+    "award": "4148316.71",
+    "paid": "4455383.85"
+   },
+   {
+    "contract": "0024-07-074",
+    "winning_bid": "4223266.29",
+    "lowest_other_bid": "4624464.3",
+    "award": "4223266.29",
+    "paid": "4738190.64"
+   },
+   {
+    "contract": "0206-05-033",
+    "winning_bid": "4258941.26",
+    "lowest_other_bid": "4266345.17",
+    "award": "4258941.26",
+    "paid": "4077911.64"
+   },
+   {
+    "contract": "0114-04-078",
+    "winning_bid": "4270054.63",
+    "lowest_other_bid": "4415262.96",
+    "award": "4270054.63",
+    "paid": "3810839.67"
+   },
+   {
+    "contract": "0029-03-055",
+    "winning_bid": "4315552.2",
+    "lowest_other_bid": "4371611.83",
+    "award": "4315552.20",
+    "paid": "4249672.74"
+   },
+   {
+    "contract": "1742-01-030",
+    "winning_bid": "4423799.33",
+    "lowest_other_bid": "4582869.91",
+    "award": "4423799.33",
+    "paid": "4908537.16"
+   },
+   {
+    "contract": "0581-01-183",
+    "winning_bid": "4443436.65",
+    "lowest_other_bid": "6021719.0",
+    "award": "4443436.65",
+    "paid": "4346470.42"
+   },
+   {
+    "contract": "0098-05-036",
+    "winning_bid": "4478135.7",
+    "lowest_other_bid": "4492177.74",
+    "award": "4478135.70",
+    "paid": "4768050.52"
+   },
+   {
+    "contract": "0319-04-091",
+    "winning_bid": "4633047.72",
+    "lowest_other_bid": "5242332.6",
+    "award": "4633047.72",
+    "paid": "4213146.82"
+   },
+   {
+    "contract": "0836-02-079",
+    "winning_bid": "4930555.11",
+    "lowest_other_bid": "5448263.57",
+    "award": "4930555.11",
+    "paid": "4809326.24"
+   },
+   {
+    "contract": "0816-02-089",
+    "winning_bid": "5118707.9",
+    "lowest_other_bid": "5551684.84",
+    "award": "5118707.90",
+    "paid": "5403263.59"
+   },
+   {
+    "contract": "0156-14-029",
+    "winning_bid": "5165558.03",
+    "lowest_other_bid": "5183782.65",
+    "award": "5165558.03",
+    "paid": "4673495.65"
+   },
+   {
+    "contract": "1685-06-042",
+    "winning_bid": "5168419.02",
+    "lowest_other_bid": "5174407.07",
+    "award": "5168419.02",
+    "paid": "5896761.46"
+   },
+   {
+    "contract": "1195-01-034",
+    "winning_bid": "5239176.28",
+    "lowest_other_bid": "6178859.89",
+    "award": "5239176.28",
+    "paid": "5939046.16"
+   },
+   {
+    "contract": "0066-04-084",
+    "winning_bid": "5565020.45",
+    "lowest_other_bid": "6104866.75",
+    "award": "5565020.45",
+    "paid": "5761157.72"
+   },
+   {
+    "contract": "0011-04-029",
+    "winning_bid": "5659269.0",
+    "lowest_other_bid": "5728328.85",
+    "award": "5659269.00",
+    "paid": "6029940.24"
+   },
+   {
+    "contract": "0156-06-066",
+    "winning_bid": "5952851.12",
+    "lowest_other_bid": "6034394.65",
+    "award": "5952851.12",
+    "paid": "7106919.69"
+   },
+   {
+    "contract": "0693-02-016",
+    "winning_bid": "5996861.4",
+    "lowest_other_bid": "6997696.5",
+    "award": "5996861.40",
+    "paid": "6192423.63"
+   },
+   {
+    "contract": "0312-01-083",
+    "winning_bid": "6010839.85",
+    "lowest_other_bid": "6376539.56",
+    "award": "6010839.85",
+    "paid": "6499035.69"
+   },
+   {
+    "contract": "0021-01-059",
+    "winning_bid": "6055674.71",
+    "lowest_other_bid": "6090234.8",
+    "award": "6055674.71",
+    "paid": "6342061.49"
+   },
+   {
+    "contract": "0113-13-195",
+    "winning_bid": "6242242.0",
+    "lowest_other_bid": "7395331.92",
+    "award": "6242242.00",
+    "paid": "6334798.53"
+   },
+   {
+    "contract": "0250-03-051",
+    "winning_bid": "6375558.15",
+    "lowest_other_bid": "6428717.26",
+    "award": "6375558.15",
+    "paid": "6873718.19"
+   },
+   {
+    "contract": "0013-13-007",
+    "winning_bid": "6806246.03",
+    "lowest_other_bid": "7318983.3",
+    "award": "6806246.03",
+    "paid": "6078341.77"
+   },
+   {
+    "contract": "0072-12-201",
+    "winning_bid": "6824351.4",
+    "lowest_other_bid": "7024779.7",
+    "award": "6824351.40",
+    "paid": "7337675.51"
+   },
+   {
+    "contract": "0905-00-123",
+    "winning_bid": "7105937.8",
+    "lowest_other_bid": "7158384.6",
+    "award": "7105937.80",
+    "paid": "7376044.54"
+   },
+   {
+    "contract": "0164-04-165",
+    "winning_bid": "7385032.83",
+    "lowest_other_bid": "7450760.2",
+    "award": "7385032.83",
+    "paid": "7422453.15"
+   },
+   {
+    "contract": "0134-09-069",
+    "winning_bid": "7632633.6",
+    "lowest_other_bid": "8391095.25",
+    "award": "7632633.60",
+    "paid": "8132364.33"
+   },
+   {
+    "contract": "0247-01-058",
+    "winning_bid": "8013112.06",
+    "lowest_other_bid": "9156269.94",
+    "award": "8013112.06",
+    "paid": "8548536.88"
+   },
+   {
+    "contract": "0164-01-078",
+    "winning_bid": "8087241.2",
+    "lowest_other_bid": "8677775.01",
+    "award": "8087241.20",
+    "paid": "7774832.98"
+   },
+   {
+    "contract": "1062-03-053",
+    "winning_bid": "8172669.33",
+    "lowest_other_bid": "8749305.28",
+    "award": "8172669.33",
+    "paid": "7000092.93"
+   },
+   {
+    "contract": "1417-01-034",
+    "winning_bid": "8353735.85",
+    "lowest_other_bid": "8800195.63",
+    "award": "8353735.85",
+    "paid": "9312584.57"
+   },
+   {
+    "contract": "0053-08-079",
+    "winning_bid": "8390975.64",
+    "lowest_other_bid": "9104135.4",
+    "award": "8390975.64",
+    "paid": "8485573.29"
+   },
+   {
+    "contract": "0069-02-031",
+    "winning_bid": "8400199.25",
+    "lowest_other_bid": "9004387.7",
+    "award": "8400199.25",
+    "paid": "9482732.30"
+   },
+   {
+    "contract": "0418-01-035",
+    "winning_bid": "8760907.35",
+    "lowest_other_bid": "9849158.21",
+    "award": "8760907.35",
+    "paid": "9157889.59"
+   },
+   {
+    "contract": "0337-01-051",
+    "winning_bid": "9163864.84",
+    "lowest_other_bid": "10506602.88",
+    "award": "9163864.84",
+    "paid": "10940441.38"
+   },
+   {
+    "contract": "0271-16-164",
+    "winning_bid": "9418777.4",
+    "lowest_other_bid": "9461122.92",
+    "award": "9418777.40",
+    "paid": "7703389.42"
+   },
+   {
+    "contract": "0365-02-032",
+    "winning_bid": "9721843.05",
+    "lowest_other_bid": "10887003.08",
+    "award": "9721843.05",
+    "paid": "9620903.61"
+   },
+   {
+    "contract": "0139-03-053",
+    "winning_bid": "10373162.11",
+    "lowest_other_bid": "10994154.85",
+    "award": "10373162.11",
+    "paid": "10364755.57"
+   },
+   {
+    "contract": "0035-05-062",
+    "winning_bid": "11252313.93",
+    "lowest_other_bid": "11493223.6",
+    "award": "11252313.93",
+    "paid": "11644838.60"
+   },
+   {
+    "contract": "0912-00-699",
+    "winning_bid": "12243838.0",
+    "lowest_other_bid": "15075724.0",
+    "award": "12243838.00",
+    "paid": "14095986.70"
+   },
+   {
+    "contract": "2858-02-011",
+    "winning_bid": "14844600.55",
+    "lowest_other_bid": "15491645.23",
+    "award": "14844600.55",
+    "paid": "14856036.86"
+   },
+   {
+    "contract": "0191-03-089",
+    "winning_bid": "24103695.6",
+    "lowest_other_bid": "24248174.67",
+    "award": "24103695.60",
+    "paid": "22776403.56"
+   }
+  ]
+ }
+]

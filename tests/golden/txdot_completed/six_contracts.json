@@ -1,0 +1,102 @@
+{
+  "confirmed_by_owner": null,
+  "source": "drafted from TxDOT's Excel files; not yet compared by the owner",
+  "contracts": [
+    {
+      "contract": "0005-05-102",
+      "file": "sunset-completed-projects-030117.xlsx",
+      "row": 6,
+      "final_date": "2017-08-03",
+      "award": "18434933.56",
+      "change_orders": "455691.25",
+      "third_party": null,
+      "paid": "18626251.80",
+      "percent_over": {
+        "award": "1.04",
+        "award + third-party changes": null,
+        "award + all changes": "-1.40"
+      },
+      "chosen_because": "first layout; the ID is stored as 505102"
+    },
+    {
+      "contract": "0005-05-109",
+      "file": "sunset-completed-projects-030119.xlsx",
+      "row": 7,
+      "final_date": "2019-06-21",
+      "award": "6798902.47",
+      "change_orders": "1168455.77",
+      "third_party": null,
+      "paid": "7980514.92",
+      "percent_over": {
+        "award": "17.38",
+        "award + third-party changes": null,
+        "award + all changes": "0.17"
+      },
+      "chosen_because": "the columns start one to the right; the file's budget column has its sign reversed"
+    },
+    {
+      "contract": "0016-02-160",
+      "file": "sunset-completed-projects-030120.xlsx",
+      "row": 5,
+      "final_date": "2020-03-03",
+      "award": "3187981.52",
+      "change_orders": "120390.05",
+      "third_party": null,
+      "paid": "3191448.39",
+      "percent_over": {
+        "award": "0.11",
+        "award + third-party changes": null,
+        "award + all changes": "-3.53"
+      },
+      "chosen_because": "a file with hidden sheets and extra columns"
+    },
+    {
+      "contract": "2211-01-026",
+      "file": "sunset-completed-projects-030124.xlsx",
+      "row": 181,
+      "final_date": "2023-12-01",
+      "award": "7570067.83",
+      "change_orders": "440441.82",
+      "third_party": "0.00",
+      "paid": "8134925.60",
+      "percent_over": {
+        "award": "7.46",
+        "award + third-party changes": "7.46",
+        "award + all changes": "1.55"
+      },
+      "chosen_because": "on a hidden row, with newer change orders than the first-half file"
+    },
+    {
+      "contract": "0500-01-155",
+      "file": "sunset-completed-projects-030126.xlsx",
+      "row": 862,
+      "final_date": "2026-07-28",
+      "award": "709916.99",
+      "change_orders": "44264.08",
+      "third_party": "0.00",
+      "paid": "690696.28",
+      "percent_over": {
+        "award": "-2.71",
+        "award + third-party changes": "-2.71",
+        "award + all changes": "-8.42"
+      },
+      "chosen_because": "the award that differs from its bid by $0.04"
+    },
+    {
+      "contract": "0096-07-054",
+      "file": "sunset-completed-projects-030126.xlsx",
+      "row": 4,
+      "final_date": "2025-09-02",
+      "award": "6333886.66",
+      "change_orders": "18215.90",
+      "third_party": "0.00",
+      "paid": "6557384.77",
+      "percent_over": {
+        "award": "3.53",
+        "award + third-party changes": "3.53",
+        "award + all changes": "3.23"
+      },
+      "chosen_because": "the newest file"
+    }
+  ]
+}

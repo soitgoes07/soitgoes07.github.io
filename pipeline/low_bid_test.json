@@ -1,0 +1,28 @@
+{
+  "question": "Do contracts won by a wider margin grow more between award and final payment?",
+  "locked_on": "2026-12-23",
+  "approved_by": "Aaron, Dec 23, 2026, before it was run",
+  "contracts": "In both TxDOT sources, outside quarantine, latest bid opening, two or more bids",
+  "gap": "(lowest other bid - winning bid) / winning bid, by price rather than rank",
+  "growth": "(amount paid - award) / award",
+  "statistic": "Spearman rank correlation, two-sided",
+  "interval_percent": 95,
+  "resamples": 10000,
+  "shuffles": 10000,
+  "shuffle_within": "thirds by award size",
+  "p_value": "twice the smaller tail, counting the observed result once",
+  "seed": 20261223,
+  "link_if": "p is below 0.05 and the interval excludes zero; otherwise inconclusive",
+  "p_below": "0.05",
+  "also_without": {
+    "0916-00-267": "its ranks don't follow price",
+    "0912-72-748": "its second-lowest bid misses its published total by $0.30"
+  },
+  "limits": [
+    "185 contracts can only reliably detect a correlation of about 0.2 or more (80% power).",
+    "Only the quicker jobs have finished.",
+    "These 185 contracts were already explored, so this result is exploratory.",
+    "The award is part of both measures, which could create some link by itself."
+  ],
+  "next": "Run unchanged on contracts that finish in the next TxDOT file, leaving out the explored ones"
+}
