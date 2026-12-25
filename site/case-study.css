@@ -6,7 +6,8 @@
 .case { --accent: var(--data); }
 
 .case h3 {
-  margin: 2rem 0 0.5rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
 }
 
 .finding {
@@ -174,7 +175,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.375rem;
-  margin: 0 0 0.75rem;
+  margin-top: 0;
+  margin-bottom: 0.75rem;
   padding: 0;
   list-style: none;
   font-size: 0.875rem;
@@ -244,10 +246,90 @@
 }
 
 .chart-title {
-  margin: 1rem 0 0;
+  margin-top: 1rem;
+  margin-bottom: 0;
   font-size: 1rem;
   font-weight: 600;
 }
+
+/* --- change-order page: bar charts and the fiscal-year picker --- */
+.case-fpa { --accent: var(--fpa); }
+
+.bars .rule { stroke: var(--rule); }
+.bars .under { fill: var(--under); }
+.bars .near { fill: var(--near); }
+.bars .over { fill: var(--over); }
+.bars .step { fill: var(--fpa); }
+.bars .total { fill: var(--muted); }
+.bars .hit { outline: none; }
+.bars .hit rect { fill: transparent; }
+
+.live .bars .hit { cursor: pointer; }
+
+.bars .hit:focus-visible .bar,
+.bars .hit.on .bar {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.chart svg.bars .name,
+.chart svg.bars .value {
+  stroke: var(--background);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 14px;
+}
+
+.chart svg.bars .value {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.key .box {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.box.under { background: var(--under); }
+.box.near { background: var(--near); }
+.box.over { background: var(--over); }
+
+.years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.years button {
+  min-height: 2.75rem;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.375rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.years button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+}
+
+.years button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+[data-year-block] > p { max-width: var(--text-width); }
+
+.no-script .years { display: none; }
 
 /* --- stock panel --- */
 .panel {

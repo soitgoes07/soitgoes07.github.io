@@ -23,14 +23,16 @@ def rows(html):
             row = (unescape(shown), "content/facts.json", ref, facts[ref]["figure"])
         else:
             name, path, _ = re.fullmatch(r"(\w+):(.+)\|(\w+)", unescape(ref)).groups()
-            row = (unescape(shown), f"chart-data/market/{slots.FILES[name]}", path,
-                   slots.lookup(outputs, name, path))
+            stored = slots.lookup(outputs, name, path)
+            if isinstance(stored, dict):            # a label, such as a year, that names a whole block
+                stored = path.split(".")[-1]
+            row = (unescape(shown), f"chart-data/{slots.FILES[name]}", path, stored)
         seen[row] = seen.get(row, 0) + 1
     return [(*row, times) for row, times in seen.items()]
 
 
 if __name__ == "__main__":
-    for page in ("index.html", "market-data.html"):
+    for page in ("index.html", "market-data.html", "change-orders.html"):
         table = rows((SITE / page).read_text())
         path = CHECKS / f"numbers_{page.removesuffix('.html')}.csv"
         with open(path, "w", newline="") as f:

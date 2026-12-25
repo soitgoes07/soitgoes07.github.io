@@ -1,6 +1,8 @@
 [
   {"id": "pricing", "heading": "Pricing", "on": false, "page": "", "summary": "", "link_text": ""},
-  {"id": "fpa", "heading": "FP&A", "on": false, "page": "", "summary": "", "link_text": ""},
+  {"id": "fpa", "heading": "FP&A", "on": true, "page": "change-orders.html",
+   "summary": "On budget, compared with what? {{changes:finding|text}}",
+   "link_text": "See the charts, the budgets and the data checks"},
   {"id": "data", "heading": "Data", "on": true, "page": "market-data.html",
    "summary": "Did the riskier stocks pay investors more? {{summary:finding|text}}",
    "link_text": "See the charts, the SQL and the data checks"}

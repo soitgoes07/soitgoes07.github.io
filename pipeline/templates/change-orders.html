@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On budget, compared with what? | Aaron Beaman</title>
+  <meta name="description" content="A budget-to-actual case study: completed Texas highway contracts scored against different budgets, with interactive charts and data checks.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <script src="change-orders.js" defer></script>
+</head>
+<body class="no-script">
+  <header class="site-header">
+    <p class="site-name"><a href="index.html">Aaron Beaman</a></p>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="market-data.html">Stock risk and return</a>
+      <a href="change-orders.html" aria-current="page">Highway budgets</a>
+    </nav>
+  </header>
+  <main class="case case-fpa">
+    <section>
+      <h1>On budget, compared with what?</h1>
+      <p class="finding">{{finding}}</p>
+      <p><strong>The decision it supports:</strong> which budget to report against, and whether to plan a cushion above the award.</p>
+      <p><strong>The skill it shows:</strong> budget-to-actual variance analysis, on data that needed cleaning first.</p>
+      <ul class="cards" role="list">
+        <li><strong>{{changes:years.all.budgets.award.ok_rate|pct1}}</strong> no more than {{changes:meta.limit|pct0}} over the award ({{latest}})</li>
+        <li><strong>{{changes:years.all.budgets.all_changes.ok_rate|pct1}}</strong> no more than {{changes:meta.limit|pct0}} over once all change orders are added</li>
+        <li><strong>{{changes:years.all.growth_rate|plus_pct1}}</strong> paid compared with the awards, all contracts together</li>
+        <li><strong>{{changes:years.all.contracts|count}}</strong> contracts finished in fiscal {{changes:meta.first_year|year}} to {{changes:meta.last_year|year}}</li>
+      </ul>
+      <p class="small">Contracts finished {{changes:meta.first_day|date}} to {{changes:meta.last_day|date}}. Data downloaded {{changes:meta.retrieved|date}}. Texas's fiscal year runs from September to August.</p>
+    </section>
+
+    <section id="budgets">
+      <h2>The same contracts, against each budget</h2>
+      <p>The final payments never change here. Only the budget they're compared with does. {{third_party}} {{moves}} {{every_year}}</p>
+      <p class="hint">Pick a fiscal year to update both charts. Point to, tap or tab to a bar for its numbers.</p>
+      {{picker}}
+      <ul class="legend" role="list">
+        <li class="key"><span class="box under"></span>More than {{changes:meta.under_limit|pct0}} under</li>
+        <li class="key"><span class="box near"></span>From {{changes:meta.under_limit|pct0}} under to {{changes:meta.limit|pct0}} over</li>
+        <li class="key"><span class="box over"></span>More than {{changes:meta.limit|pct0}} over</li>
+      </ul>
+      {{budget_blocks}}
+      <details>
+        <summary>Compare the fiscal years</summary>
+        {{year_table}}
+      </details>
+    </section>
+
+    <section id="bridge">
+      <h2>Where the extra money came from</h2>
+      {{bridge_blocks}}
+      <p class="small">The chart starts at the original awards, so it shows changes and not total spending. Rounded steps may not add up exactly to the rounded total. Change orders are net: additions and deductions on a contract cancel out.</p>
+      <p class="small">"Everything else" is the part of the amount paid that neither the award nor the change orders explain. TxDOT's files don't say what it is. Differences in quantities are a likely part of it, since <a href="https://www.txdot.gov/manuals/cst/cah/changes_to_the_contract/change_orders-ceghciif.html">TxDOT's manual</a> lets smaller ones change the cost without a change order. That's a judgment. The files also give no reasons for change orders, so this page doesn't say why costs grew.</p>
+    </section>
+
+    <section id="cleaning">
+      <h2>Data problems that would have changed the answer</h2>
+      <h3>Files that repeat each other</h3>
+      <p>TxDOT publishes a file every half year. In recent years the March file covers the whole fiscal year, so it repeats every contract in the file before it, although its title says otherwise. I found it by looking for contract IDs that appear more than once.</p>
+      <p>{{repeats}} The page keeps each contract's latest row. The {{changes:meta.superseded|count}} older rows are stored as history.</p>
+      <h3>A budget column that changed meaning</h3>
+      <p>Each file has a ready-made under/over budget column, and it's tempting to use it. I recomputed it on every row and found that its definition changes between files. A trend built on it would compare different things. The page never uses it, and works from the award, change orders and amount paid instead.</p>
+      {{column_table}}
+      <h3>An estimate stored as a bidder</h3>
+      <p>This problem is in TxDOT's separate bid data, used below. The state's own cost estimate sits in the list of bidders. Left there, no contract would ever show a single bidder. With it moved to its own table, {{changes:single_bids.construction.single|count}} of {{changes:single_bids.construction.openings|count}} construction openings and {{changes:single_bids.maintenance.single|count}} of {{changes:single_bids.maintenance.openings|count}} maintenance openings had only a single bidder.</p>
+      <p class="small">Bid openings from {{changes:single_bids.first_day|date}} to {{changes:single_bids.last_day|date}}, counting those that drew a bid. {{changes:single_bids.held_out|count}} openings with unresolved data problems are left out.</p>
+    </section>
+
+    <section id="low-bids">
+      <h2>Do low bidders make it back later?</h2>
+      <p>A common theory in construction says a contractor can bid low to win, then recover the money through changes. If so, contracts won by a wider margin should grow more. I fixed the test before running it, so the result couldn't shape the method.</p>
+      <p>{{low_bid}}</p>
+      <p>That isn't proof there's no link. A sample this size could miss a weak link, and the bid data is recent, so only the quicker jobs have finished. {{sample}} I had also explored these contracts before fixing the test, so I treat the result as exploratory. The same test will run on newly finished contracts when TxDOT's next file arrives.</p>
+    </section>
+
+    <section id="checks">
+      <h2>How I checked this</h2>
+      <h3>Against TxDOT's own dashboard</h3>
+      <p>{{dashboard}} I compared them with <a href="{{dashboard_url}}">TxDOT's dashboard</a> on {{changes:dashboard.seen|text}}. The dashboard shows the result with third-party change orders only, and with all of them. A match shows that I count the files the way TxDOT does. It doesn't show that its records are right.</p>
+      {{dashboard_table}}
+      <p class="small">These yearly files add up to {{changes:dashboard.contracts|count}} contracts. The rest of this page uses {{changes:years.all.contracts|count}}, because later files move or revise some contracts and each is counted once, in its latest version.</p>
+      <h3>Against the winning bids</h3>
+      <p>{{award_match}}</p>
+      <h3>Every row accounted for</h3>
+      <p>The {{changes:meta.files|count}} files hold {{changes:meta.rows|count}} rows: {{changes:meta.all_contracts|count}} contracts finished since {{changes:meta.all_first_day|date}}, {{changes:meta.superseded|count}} older versions of them, and {{changes:meta.held_out|count}} held back as unreadable. This page uses the contracts from fiscal {{changes:meta.first_year|year}} on, because earlier files don't list third-party change orders. I also checked a small sample of contracts by hand against the Excel files.</p>
+      <h3>Known failures</h3>
+      <p>I report failed checks instead of loosening them. {{failures}} Many of the bid-data checks concern the state's estimate, which this page doesn't use in any result. The failures on bid totals and ranks could affect the low-bidder test through the contracts it was also run without.</p>
+      <details>
+        <summary>All checks on the completed contracts</summary>
+        {{completed_checks}}
+      </details>
+      <details>
+        <summary>All checks on the bid data</summary>
+        {{bid_checks}}
+      </details>
+    </section>
+
+    <section id="method">
+      <h2>Method and sources</h2>
+      <ul class="issues">
+        <li><strong>On budget.</strong> The amount paid is no more than {{changes:meta.limit|pct0}} over the budget, the limit TxDOT uses. There's no lower limit, so contracts well under budget count as on budget.</li>
+        <li><strong>The budgets.</strong> The original award; the award plus third-party change orders; and the award plus all change orders.</li>
+        <li><strong>Fiscal year.</strong> The year the final payment was made, not when the work was bid or done.</li>
+        <li><strong>Not covered.</strong> The files don't list the contractor, the type of work or the reasons for changes. Amounts aren't adjusted for inflation.</li>
+      </ul>
+      <p>Sources, both from the Texas Department of Transportation: <a href="https://www.txdot.gov/business/resources/highway/construction-reports/completed-highway-projects.html">completed highway construction projects</a> and <a href="https://data.texas.gov/d/de7b-7dna">bid tabulations</a>. The analysis is mine, not TxDOT's.</p>
+      <p class="small">Data as of {{changes:meta.last_day|date}}, downloaded {{changes:meta.retrieved|date}}. This page isn't refreshed automatically.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Aaron Beaman</p>
+  </footer>
+</body>
+</html>

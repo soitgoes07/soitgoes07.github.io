@@ -1,0 +1,633 @@
+{
+ "meta": {
+  "limit": 0.1,
+  "under_limit": 0.1,
+  "first_year": 2023,
+  "last_year": 2026,
+  "first_day": "2022-09-01",
+  "last_day": "2026-08-31",
+  "retrieved": "2026-12-23",
+  "files": 19,
+  "rows": 9768,
+  "all_contracts": 7550,
+  "all_first_day": "2017-03-02",
+  "superseded": 2218,
+  "held_out": 0
+ },
+ "years": {
+  "all": {
+   "contracts": 3354,
+   "award": 24739079883.09,
+   "paid": 26491301212.18,
+   "growth": 1752221329.09,
+   "growth_rate": 0.07082807191579113,
+   "change_order_share": 0.8245912481275285,
+   "steps": {
+    "third_party": {
+     "amount": 40129624.4,
+     "rate": 0.0016221146699732336
+    },
+    "other_change_orders": {
+     "amount": 1404736748.35,
+     "rate": 0.05678209355353532
+    },
+    "everything_else": {
+     "amount": 307354956.34,
+     "rate": 0.01242386369228257
+    }
+   },
+   "budgets": {
+    "award": {
+     "ok": 2581,
+     "over": 773,
+     "under": 184,
+     "near": 2397,
+     "ok_rate": 0.7695289206917114,
+     "over_rate": 0.2304710793082886,
+     "under_rate": 0.054859868813357186,
+     "near_rate": 0.7146690518783542
+    },
+    "third_party": {
+     "ok": 2595,
+     "over": 759,
+     "under": 186,
+     "near": 2409,
+     "ok_rate": 0.7737030411449016,
+     "over_rate": 0.2262969588550984,
+     "under_rate": 0.055456171735241505,
+     "near_rate": 0.7182468694096601
+    },
+    "all_changes": {
+     "ok": 3157,
+     "over": 197,
+     "under": 143,
+     "near": 3014,
+     "ok_rate": 0.9412641621943948,
+     "over_rate": 0.05873583780560525,
+     "under_rate": 0.04263565891472868,
+     "near_rate": 0.898628503279666
+    }
+   }
+  },
+  "2023": {
+   "contracts": 678,
+   "award": 4663280458.57,
+   "paid": 5037833247.99,
+   "growth": 374552789.42,
+   "growth_rate": 0.08031959320217619,
+   "change_order_share": 0.863168404941364,
+   "steps": {
+    "third_party": {
+     "amount": 7484455.08,
+     "rate": 0.0016049763994454489
+    },
+    "other_change_orders": {
+     "amount": 315817678.73,
+     "rate": 0.06772435875041619
+    },
+    "everything_else": {
+     "amount": 51250655.61,
+     "rate": 0.010990258052314544
+    }
+   },
+   "budgets": {
+    "award": {
+     "ok": 531,
+     "over": 147,
+     "under": 43,
+     "near": 488,
+     "ok_rate": 0.7831858407079646,
+     "over_rate": 0.2168141592920354,
+     "under_rate": 0.06342182890855458,
+     "near_rate": 0.7197640117994101
+    },
+    "third_party": {
+     "ok": 534,
+     "over": 144,
+     "under": 44,
+     "near": 490,
+     "ok_rate": 0.7876106194690266,
+     "over_rate": 0.21238938053097345,
+     "under_rate": 0.06489675516224189,
+     "near_rate": 0.7227138643067846
+    },
+    "all_changes": {
+     "ok": 642,
+     "over": 36,
+     "under": 32,
+     "near": 610,
+     "ok_rate": 0.9469026548672567,
+     "over_rate": 0.05309734513274336,
+     "under_rate": 0.0471976401179941,
+     "near_rate": 0.8997050147492626
+    }
+   }
+  },
+  "2024": {
+   "contracts": 774,
+   "award": 4890498493.58,
+   "paid": 5175682422.0,
+   "growth": 285183928.42,
+   "growth_rate": 0.05831387716290581,
+   "change_order_share": 0.8180191011550693,
+   "steps": {
+    "third_party": {
+     "amount": 15033105.98,
+     "rate": 0.00307394143965788
+    },
+    "other_change_orders": {
+     "amount": 218252794.81,
+     "rate": 0.04462792394200944
+    },
+    "everything_else": {
+     "amount": 51898027.63,
+     "rate": 0.01061201178123848
+    }
+   },
+   "budgets": {
+    "award": {
+     "ok": 597,
+     "over": 177,
+     "under": 43,
+     "near": 554,
+     "ok_rate": 0.7713178294573644,
+     "over_rate": 0.22868217054263565,
+     "under_rate": 0.05555555555555555,
+     "near_rate": 0.7157622739018088
+    },
+    "third_party": {
+     "ok": 600,
+     "over": 174,
+     "under": 43,
+     "near": 557,
+     "ok_rate": 0.7751937984496124,
+     "over_rate": 0.2248062015503876,
+     "under_rate": 0.05555555555555555,
+     "near_rate": 0.7196382428940569
+    },
+    "all_changes": {
+     "ok": 730,
+     "over": 44,
+     "under": 35,
+     "near": 695,
+     "ok_rate": 0.9431524547803618,
+     "over_rate": 0.056847545219638244,
+     "under_rate": 0.04521963824289406,
+     "near_rate": 0.8979328165374677
+    }
+   }
+  },
+  "2025": {
+   "contracts": 955,
+   "award": 6850383878.66,
+   "paid": 7273550374.97,
+   "growth": 423166496.31,
+   "growth_rate": 0.06177266906577729,
+   "change_order_share": 0.8008021206663567,
+   "steps": {
+    "third_party": {
+     "amount": 7646233.48,
+     "rate": 0.001116175912976088
+    },
+    "other_change_orders": {
+     "amount": 331226394.16,
+     "rate": 0.04835150847411941
+    },
+    "everything_else": {
+     "amount": 84293868.67,
+     "rate": 0.012304984678681786
+    }
+   },
+   "budgets": {
+    "award": {
+     "ok": 741,
+     "over": 214,
+     "under": 45,
+     "near": 696,
+     "ok_rate": 0.7759162303664922,
+     "over_rate": 0.22408376963350785,
+     "under_rate": 0.04712041884816754,
+     "near_rate": 0.7287958115183246
+    },
+    "third_party": {
+     "ok": 742,
+     "over": 213,
+     "under": 46,
+     "near": 696,
+     "ok_rate": 0.7769633507853403,
+     "over_rate": 0.22303664921465968,
+     "under_rate": 0.048167539267015703,
+     "near_rate": 0.7287958115183246
+    },
+    "all_changes": {
+     "ok": 906,
+     "over": 49,
+     "under": 31,
+     "near": 875,
+     "ok_rate": 0.9486910994764398,
+     "over_rate": 0.05130890052356021,
+     "under_rate": 0.032460732984293195,
+     "near_rate": 0.9162303664921466
+    }
+   }
+  },
+  "2026": {
+   "contracts": 947,
+   "award": 8334917052.28,
+   "paid": 9004235167.22,
+   "growth": 669318114.94,
+   "growth_rate": 0.08030291252351568,
+   "change_order_share": 0.8208439279418736,
+   "steps": {
+    "third_party": {
+     "amount": 9965829.86,
+     "rate": 0.001195672350125412
+    },
+    "other_change_orders": {
+     "amount": 539439880.65,
+     "rate": 0.06472048579084987
+    },
+    "everything_else": {
+     "amount": 119912404.43,
+     "rate": 0.0143867543825404
+    }
+   },
+   "budgets": {
+    "award": {
+     "ok": 712,
+     "over": 235,
+     "under": 53,
+     "near": 659,
+     "ok_rate": 0.7518479408658922,
+     "over_rate": 0.2481520591341077,
+     "under_rate": 0.0559662090813094,
+     "near_rate": 0.6958817317845829
+    },
+    "third_party": {
+     "ok": 719,
+     "over": 228,
+     "under": 53,
+     "near": 666,
+     "ok_rate": 0.7592397043294614,
+     "over_rate": 0.24076029567053855,
+     "under_rate": 0.0559662090813094,
+     "near_rate": 0.7032734952481521
+    },
+    "all_changes": {
+     "ok": 879,
+     "over": 68,
+     "under": 45,
+     "near": 834,
+     "ok_rate": 0.928194297782471,
+     "over_rate": 0.07180570221752904,
+     "under_rate": 0.04751847940865892,
+     "near_rate": 0.880675818373812
+    }
+   }
+  }
+ },
+ "moves": {
+  "to_ok": 604,
+  "to_over": 28
+ },
+ "repeats": {
+  "awards_once": 47338302170.72,
+  "awards_repeated": 63587304245.92
+ },
+ "budget_column": [
+  {
+   "from": "2017-03-01",
+   "to": "2019-02-28",
+   "definition": "Paid, minus the award and all change orders",
+   "rows": 1743,
+   "matching": 1743
+  },
+  {
+   "from": "2019-03-01",
+   "to": "2019-08-31",
+   "definition": "The award minus paid, so the sign is reversed",
+   "rows": 322,
+   "matching": 304
+  },
+  {
+   "from": "2019-09-01",
+   "to": "2026-08-31",
+   "definition": "Paid, minus the award and third-party change orders",
+   "rows": 7703,
+   "matching": 7562
+  }
+ ],
+ "single_bids": {
+  "first_day": "2024-09-06",
+  "last_day": "2026-12-17",
+  "held_out": 2,
+  "construction": {
+   "openings": 1561,
+   "single": 24,
+   "single_rate": 0.015374759769378604
+  },
+  "maintenance": {
+   "openings": 2617,
+   "single": 315,
+   "single_rate": 0.1203668322506687
+  }
+ },
+ "low_bid": {
+  "main": {
+   "contracts": 185,
+   "correlation": 0.0718,
+   "range_from": -0.0724,
+   "range_to": 0.2111,
+   "p": 0.2764,
+   "reading": "inconclusive"
+  },
+  "without": [
+   {
+    "contracts": 184,
+    "correlation": 0.0737,
+    "range_from": -0.0718,
+    "range_to": 0.2181,
+    "p": 0.2662,
+    "reading": "inconclusive"
+   },
+   {
+    "contracts": 184,
+    "correlation": 0.0803,
+    "range_from": -0.0646,
+    "range_to": 0.2237,
+    "p": 0.2346,
+    "reading": "inconclusive"
+   }
+  ],
+  "confidence": 0.95,
+  "growth_rate": 0.02705919989191923
+ },
+ "dashboard": {
+  "years": [
+   {
+    "year": 2023,
+    "contracts": 684,
+    "their_contracts": 684,
+    "third_party": 0.7865497076023392,
+    "third_party_rounded": 0.787,
+    "their_third_party": 0.787,
+    "all_changes": 0.9473684210526315,
+    "all_changes_rounded": 0.947,
+    "their_all_changes": 0.947,
+    "match": true
+   },
+   {
+    "year": 2024,
+    "contracts": 774,
+    "their_contracts": 774,
+    "third_party": 0.7751937984496124,
+    "third_party_rounded": 0.775,
+    "their_third_party": 0.775,
+    "all_changes": 0.9431524547803618,
+    "all_changes_rounded": 0.943,
+    "their_all_changes": 0.943,
+    "match": true
+   },
+   {
+    "year": 2025,
+    "contracts": 955,
+    "their_contracts": 955,
+    "third_party": 0.7769633507853403,
+    "third_party_rounded": 0.777,
+    "their_third_party": 0.777,
+    "all_changes": 0.9486910994764398,
+    "all_changes_rounded": 0.949,
+    "their_all_changes": 0.949,
+    "match": true
+   },
+   {
+    "year": 2026,
+    "contracts": 947,
+    "their_contracts": 947,
+    "third_party": 0.7592397043294614,
+    "third_party_rounded": 0.759,
+    "their_third_party": 0.759,
+    "all_changes": 0.928194297782471,
+    "all_changes_rounded": 0.928,
+    "their_all_changes": 0.928,
+    "match": true
+   }
+  ],
+  "contracts": 3360,
+  "matching": 4,
+  "url": "https://tableau.txdot.gov/views/PerformanceDB-DelivertheRightProjects/OnBudget?:embed=y",
+  "seen": "Dec 24, 2026"
+ },
+ "award_match": {
+  "contracts": 185,
+  "matching": 184,
+  "largest_gap": 0.04
+ },
+ "completed": {
+  "load": "provisional",
+  "total": 13,
+  "passed": 11,
+  "failed": 1,
+  "checks": [
+   {
+    "name": "A second Excel reader finds the same cells",
+    "status": "PASS",
+    "detail": "all 167,148 cells in 19 files"
+   },
+   {
+    "name": "Every row is used, superseded or quarantined",
+    "status": "PASS",
+    "detail": "9,768 rows received = 7,550 used + 2,218 superseded + 0 quarantined"
+   },
+   {
+    "name": "TxDOT's own values are unchanged",
+    "status": "PASS",
+    "detail": "all 26 columns of all 9,768 rows equal the untouched tables"
+   },
+   {
+    "name": "Schema: types, IDs, districts, amounts, one row per contract",
+    "status": "PASS",
+    "detail": "7,550 contracts, each once, in 25 districts"
+   },
+   {
+    "name": "No file lists a contract twice",
+    "status": "PASS",
+    "detail": "all 19 files"
+   },
+   {
+    "name": "Each file has a usual number of rows",
+    "status": "PASS",
+    "detail": "all 19 files"
+   },
+   {
+    "name": "Final dates fall in the period each file covers",
+    "status": "PASS",
+    "detail": "all 9,768 rows"
+   },
+   {
+    "name": "Full-year files repeat every first-half contract",
+    "status": "PASS",
+    "detail": "all 2,049"
+   },
+   {
+    "name": "Third-party amounts exist only from September 2022",
+    "status": "PASS",
+    "detail": "blank on every earlier row and present on every later one"
+   },
+   {
+    "name": "Award plus every step equals amount paid",
+    "status": "PASS",
+    "detail": "to the cent on all 7,550 contracts, with the third-party step on 3,354"
+   },
+   {
+    "name": "Fiscal 2024 on-budget result matches TxDOT's",
+    "status": "PASS",
+    "detail": "600 of 774 = 77.52% against 77.52%; seen on TxDOT's site Dec 24, 2026, as 77.5% of 774 contracts"
+   },
+   {
+    "name": "Award equals the rank-1 bid",
+    "status": "FAIL",
+    "detail": "184 of 185 to the cent; 0500-01-155: $709,916.99 awarded, $709,916.95 bid"
+   },
+   {
+    "name": "Row count is close to the previous load",
+    "status": "NOT YET",
+    "detail": "needs a second load; this one has 9,768 rows"
+   }
+  ]
+ },
+ "bids": {
+  "load": "provisional",
+  "total": 25,
+  "passed": 12,
+  "failed": 9,
+  "checks": [
+   {
+    "name": "Every raw row is in exactly one table",
+    "status": "PASS",
+    "detail": "1,042,836 raw = 810,097 bid items + 225,307 estimate items + 5,096 force account + 1,370 removed rows + 966 quarantine"
+   },
+   {
+    "name": "Every row points at its raw file and line",
+    "status": "PASS",
+    "detail": "every row in every table"
+   },
+   {
+    "name": "TxDOT's own values are unchanged",
+    "status": "PASS",
+    "detail": "all 46 columns of all 1,042,836 rows equal the download"
+   },
+   {
+    "name": "Schema",
+    "status": "PASS",
+    "detail": "types, ranges, required values, units and the unique key all hold"
+   },
+   {
+    "name": "Values that should agree across rows do",
+    "status": "PASS",
+    "detail": "total, rank and low-bidder flag within every bid; sealed estimate, spec book and days within every letting"
+   },
+   {
+    "name": "project_type splits construction from maintenance",
+    "status": "PASS",
+    "detail": "two values, one per letting (1,562 construction, 3,329 maintenance); every maintenance contract ID starts with 6 and no construction ID does; each of 45 classifications has one type"
+   },
+   {
+    "name": "No duplicate bidder rows in the raw file",
+    "status": "FIXED",
+    "detail": "274 exact copies removed from 7 bids in 2 lettings"
+   },
+   {
+    "name": "Every bidder has the same items",
+    "status": "PASS",
+    "detail": "same item numbers, codes, units and quantities in all 4,180 lettings"
+   },
+   {
+    "name": "Lines add up to the bid total, each line rounded",
+    "status": "FAIL",
+    "detail": "within 1 cent: 19,010 of 19,028 (99.91%); construction 9,353 of 9,365 (99.87%); maintenance 9,657 of 9,663 (99.94%). 18 bids in 15 lettings miss; 13 of them are flagged but not quarantined (largest $0.50). Bids let before 2025 have fractions of a cent cut off instead. For comparison, without rounding: 18,711 of 19,028 (98.33%)"
+   },
+   {
+    "name": "Quarantined lettings are the ones the owner approved",
+    "status": "PASS",
+    "detail": "2 quarantined: 0521-04-293_2025-03-05, 6461-78-001_2025-03-04"
+   },
+   {
+    "name": "Quantity x price = extension",
+    "status": "CAN'T RUN",
+    "detail": "can't be run, Texas publishes no extension column"
+   },
+   {
+    "name": "One low bidder per letting, at rank 1",
+    "status": "PASS",
+    "detail": "all 4,180 lettings with bidders"
+   },
+   {
+    "name": "Ranks follow price",
+    "status": "FAIL",
+    "detail": "9 lettings out of order once A+B time is added (18 on the total alone): 0024-01-113_2025-02-06, 0903-00-128_2025-02-07, 0916-00-267_2025-04-03, 6411-85-001_2025-02-20, 6461-70-001_2025-02-06, 6464-66-001_2025-06-05, 6473-81-001_2025-04-16, 6477-58-001_2025-07-01, 6501-52-001_2026-10-14; likely out-of-state bidder rule, not confirmed"
+   },
+   {
+    "name": "Shared ranks have been reviewed",
+    "status": "PASS",
+    "detail": "7 shared ranks in 6 lettings, all counted as one bid each"
+   },
+   {
+    "name": "No doubled estimate lines are left",
+    "status": "FAIL",
+    "detail": "1,096 copies removed; 461 items in 11 lettings are still at twice the bidders' quantity by item code. Their lines aren't matched on sequence number, code and unit, or aren't identical copies, so the approved rule leaves them"
+   },
+   {
+    "name": "Estimate lines match a bidder line",
+    "status": "FAIL",
+    "detail": "218,008 match on sequence number, code and unit; 761 in 59 lettings don't (381 code or unit differs, 319 no sequence number, 61 no bidder line)"
+   },
+   {
+    "name": "Every bidder line has an estimate line",
+    "status": "FAIL",
+    "detail": "258 of 151,009 lines, in 46 lettings, have no estimate line with the same sequence number, code and unit"
+   },
+   {
+    "name": "Engineer's price is the same for every bidder",
+    "status": "PASS",
+    "detail": "all 151,009 items, for every contractor who bid"
+   },
+   {
+    "name": "Engineer's price matches the estimate line",
+    "status": "FAIL",
+    "detail": "3 of 150,751 matched items differ: 0922-48-004_2026-04-07 item 70 (bidders' rows $1250.0, estimate $1300.0); 0922-48-004_2026-04-07 item 67 (bidders' rows $160.0, estimate $254.2); 0905-06-096_2026-04-08 item 140 (bidders' rows $4.0, estimate $4.75)"
+   },
+   {
+    "name": "Estimate quantities match the bidders'",
+    "status": "FAIL",
+    "detail": "41 lettings differ on 518 items; flagged"
+   },
+   {
+    "name": "Estimate lines add up to the sealed estimate",
+    "status": "FAIL",
+    "detail": "projects within $1: 7,698 of 7,848 (98.09%); construction 4,405 of 4,519 (97.48%); maintenance 3,293 of 3,329 (98.92%); the other 150 are flagged, and in 136 of them the lines do match the estimate's own total"
+   },
+   {
+    "name": "Sealed estimates agree, contract and projects",
+    "status": "FAIL",
+    "detail": "3 of 4,891 lettings differ: 0921-02-527_2026-10-07 (contract $621,188.51, projects $123,310.5), 0912-00-739_2026-01-07 (contract $589,049.25, projects $505,745.3), 0920-00-142_2026-01-07 (contract $695,032.0, projects $586,032.0)"
+   },
+   {
+    "name": "Feed size within 20% of the previous pull",
+    "status": "NOT YET",
+    "detail": "this is the first pull; 1,042,836 rows recorded as the baseline"
+   },
+   {
+    "name": "No new item codes",
+    "status": "NOT YET",
+    "detail": "first pull; 12,196 codes recorded as the baseline"
+   },
+   {
+    "name": "Monthly rows and lettings are in their usual range",
+    "status": "PASS",
+    "detail": "23 complete months, all within 24,630 to 83,965 rows and 122 to 366 lettings"
+   }
+  ]
+ },
+ "finding": "It depends on the budget: 77.0% of 3,354 Texas highway contracts finished no more than 10% over the original award, but 94.1% did once all change orders were added to it."
+}

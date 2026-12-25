@@ -10,14 +10,16 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "site" / "chart-data" / "market"
-FILES = {"summary": "summary.json", "quality": "quality.json", "queries": "queries.json"}
+CHART_DATA = Path(__file__).resolve().parent.parent / "site" / "chart-data"
+DATA = CHART_DATA / "market"
+FILES = {"summary": "market/summary.json", "quality": "market/quality.json", "queries": "market/queries.json",
+         "changes": "change-orders/summary.json"}
 SLOT = re.compile(r"\{\{(\w+):([^|{}]+)\|(\w+)\}\}")
 MINUS = "\u2212"
 
 
 def load():
-    return {name: json.loads((DATA / file).read_text()) for name, file in FILES.items()}
+    return {name: json.loads((CHART_DATA / file).read_text()) for name, file in FILES.items()}
 
 
 def lookup(outputs, name, path):
@@ -41,6 +43,11 @@ def long_date(value):
     return f"{d:%b} {d.day}, {d.year}"
 
 
+def money(value, digits, unit="", scale=1, plus=False):
+    sign = MINUS if value < 0 else "+" if plus else ""
+    return f"{sign}${abs(value) / scale:,.{digits}f}{unit}"
+
+
 FORMATS = {
     "pct0": lambda v: signed(f"{100 * v:.0f}%"),
     "pct1": lambda v: signed(f"{100 * v:.1f}%"),
@@ -56,6 +63,11 @@ FORMATS = {
     "year": str,
     "raw": lambda v: signed(str(v)) if isinstance(v, (int, float)) else str(v),
     "dollars2": lambda v: f"${v:.2f}",
+    "billion1": lambda v: money(v, 1, " billion", 1e9),
+    "billion2": lambda v: money(v, 2, " billion", 1e9),
+    "million0": lambda v: money(v, 0, " million", 1e6),
+    "plus_million": lambda v: money(v, 0, "M", 1e6, plus=True),
+    "plus_pct1": lambda v: ("+" if v > 0 else "") + signed(f"{100 * v:.1f}%"),
     "date": long_date,
     "text": str,
 }

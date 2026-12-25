@@ -21,6 +21,10 @@
   --materials: #0c758a;
   --real-estate: #952bbd;
   --utilities: #009b8d;
+  /* Contracts under, near and over budget. */
+  --under: #2a6fbb;
+  --near: #c9d1d9;
+  --over: #b8560b;
   --page-width: 60rem;
   --text-width: 40rem;
   --gutter: 1.25rem;
@@ -46,6 +50,9 @@
     --materials: #2ecbed;
     --real-estate: #af48d8;
     --utilities: #1d9386;
+    --under: #4a8fe0;
+    --near: #46525f;
+    --over: #d07a2a;
   }
 }
 
