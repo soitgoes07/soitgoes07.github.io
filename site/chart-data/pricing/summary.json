@@ -1,0 +1,2184 @@
+{
+ "meta": {
+  "raise": 0.03,
+  "margin": 0.08,
+  "step": 0.005,
+  "top": 0.15,
+  "min_jobs": 100,
+  "min_item_jobs": 30,
+  "many": 8,
+  "reference": 3,
+  "top_items": 3,
+  "draws": 200,
+  "confidence": 0.95,
+  "jobs": 5231,
+  "first_day": "2016-01-13",
+  "last_day": "2026-12-17"
+ },
+ "states": {
+  "tx": {
+   "name": "Texas",
+   "agency": "Texas Department of Transportation",
+   "first_day": "2024-09-06",
+   "last_day": "2026-12-17",
+   "since": "2000-01-01",
+   "why_since": "",
+   "leave_out": [],
+   "estimates": 4177,
+   "bids": 19018,
+   "rejected": 0,
+   "all_rejected": 0,
+   "point_out": [],
+   "downloaded": "2026-12-19",
+   "load": "provisional",
+   "total": 25,
+   "failed": 9,
+   "checks": [
+    {
+     "name": "Every raw row is in exactly one table",
+     "status": "PASS",
+     "detail": "1,042,836 raw = 810,097 bid items + 225,307 estimate items + 5,096 force account + 1,370 removed rows + 966 quarantine"
+    },
+    {
+     "name": "Every row points at its raw file and line",
+     "status": "PASS",
+     "detail": "every row in every table"
+    },
+    {
+     "name": "TxDOT's own values are unchanged",
+     "status": "PASS",
+     "detail": "all 46 columns of all 1,042,836 rows equal the download"
+    },
+    {
+     "name": "Schema",
+     "status": "PASS",
+     "detail": "types, ranges, required values, units and the unique key all hold"
+    },
+    {
+     "name": "Values that should agree across rows do",
+     "status": "PASS",
+     "detail": "total, rank and low-bidder flag within every bid; sealed estimate, spec book and days within every letting"
+    },
+    {
+     "name": "project_type splits construction from maintenance",
+     "status": "PASS",
+     "detail": "two values, one per letting (1,562 construction, 3,329 maintenance); every maintenance contract ID starts with 6 and no construction ID does; each of 45 classifications has one type"
+    },
+    {
+     "name": "No duplicate bidder rows in the raw file",
+     "status": "FIXED",
+     "detail": "274 exact copies removed from 7 bids in 2 lettings"
+    },
+    {
+     "name": "Every bidder has the same items",
+     "status": "PASS",
+     "detail": "same item numbers, codes, units and quantities in all 4,180 lettings"
+    },
+    {
+     "name": "Lines add up to the bid total, each line rounded",
+     "status": "FAIL",
+     "detail": "within 1 cent: 19,010 of 19,028 (99.91%); construction 9,353 of 9,365 (99.87%); maintenance 9,657 of 9,663 (99.94%). 18 bids in 15 lettings miss; 13 of them are flagged but not quarantined (largest $0.50). Bids let before 2025 have fractions of a cent cut off instead. For comparison, without rounding: 18,711 of 19,028 (98.33%)"
+    },
+    {
+     "name": "Quarantined lettings are the ones the owner approved",
+     "status": "PASS",
+     "detail": "2 quarantined: 0521-04-293_2025-03-05, 6461-78-001_2025-03-04"
+    },
+    {
+     "name": "Quantity x price = extension",
+     "status": "CAN'T RUN",
+     "detail": "can't be run, Texas publishes no extension column"
+    },
+    {
+     "name": "One low bidder per letting, at rank 1",
+     "status": "PASS",
+     "detail": "all 4,180 lettings with bidders"
+    },
+    {
+     "name": "Ranks follow price",
+     "status": "FAIL",
+     "detail": "9 lettings out of order once A+B time is added (18 on the total alone): 0024-01-113_2025-02-06, 0903-00-128_2025-02-07, 0916-00-267_2025-04-03, 6411-85-001_2025-02-20, 6461-70-001_2025-02-06, 6464-66-001_2025-06-05, 6473-81-001_2025-04-16, 6477-58-001_2025-07-01, 6501-52-001_2026-10-14; likely out-of-state bidder rule, not confirmed"
+    },
+    {
+     "name": "Shared ranks have been reviewed",
+     "status": "PASS",
+     "detail": "7 shared ranks in 6 lettings, all counted as one bid each"
+    },
+    {
+     "name": "No doubled estimate lines are left",
+     "status": "FAIL",
+     "detail": "1,096 copies removed; 461 items in 11 lettings are still at twice the bidders' quantity by item code. Their lines aren't matched on sequence number, code and unit, or aren't identical copies, so the approved rule leaves them"
+    },
+    {
+     "name": "Estimate lines match a bidder line",
+     "status": "FAIL",
+     "detail": "218,008 match on sequence number, code and unit; 761 in 59 lettings don't (381 code or unit differs, 319 no sequence number, 61 no bidder line)"
+    },
+    {
+     "name": "Every bidder line has an estimate line",
+     "status": "FAIL",
+     "detail": "258 of 151,009 lines, in 46 lettings, have no estimate line with the same sequence number, code and unit"
+    },
+    {
+     "name": "Engineer's price is the same for every bidder",
+     "status": "PASS",
+     "detail": "all 151,009 items, for every contractor who bid"
+    },
+    {
+     "name": "Engineer's price matches the estimate line",
+     "status": "FAIL",
+     "detail": "3 of 150,751 matched items differ: 0922-48-004_2026-04-07 item 70 (bidders' rows $1250.0, estimate $1300.0); 0922-48-004_2026-04-07 item 67 (bidders' rows $160.0, estimate $254.2); 0905-06-096_2026-04-08 item 140 (bidders' rows $4.0, estimate $4.75)"
+    },
+    {
+     "name": "Estimate quantities match the bidders'",
+     "status": "FAIL",
+     "detail": "41 lettings differ on 518 items; flagged"
+    },
+    {
+     "name": "Estimate lines add up to the sealed estimate",
+     "status": "FAIL",
+     "detail": "projects within $1: 7,698 of 7,848 (98.09%); construction 4,405 of 4,519 (97.48%); maintenance 3,293 of 3,329 (98.92%); the other 150 are flagged, and in 136 of them the lines do match the estimate's own total"
+    },
+    {
+     "name": "Sealed estimates agree, contract and projects",
+     "status": "FAIL",
+     "detail": "3 of 4,891 lettings differ: 0921-02-527_2026-10-07 (contract $621,188.51, projects $123,310.5), 0912-00-739_2026-01-07 (contract $589,049.25, projects $505,745.3), 0920-00-142_2026-01-07 (contract $695,032.0, projects $586,032.0)"
+    },
+    {
+     "name": "Feed size within 20% of the previous pull",
+     "status": "NOT YET",
+     "detail": "this is the first pull; 1,042,836 rows recorded as the baseline"
+    },
+    {
+     "name": "No new item codes",
+     "status": "NOT YET",
+     "detail": "first pull; 12,196 codes recorded as the baseline"
+    },
+    {
+     "name": "Monthly rows and lettings are in their usual range",
+     "status": "PASS",
+     "detail": "23 complete months, all within 24,630 to 83,965 rows and 122 to 366 lettings"
+    }
+   ]
+  },
+  "or": {
+   "name": "Oregon",
+   "agency": "Oregon Department of Transportation",
+   "first_day": "2021-01-07",
+   "last_day": "2026-12-17",
+   "since": "2021-01-01",
+   "why_since": "the years I could also compare with ODOT's yearly spreadsheets",
+   "leave_out": [
+    {
+     "contract": "15536",
+     "why": "its items are the proposer's own design units, and its opening date differs between ODOT's records"
+    }
+   ],
+   "estimates": 0,
+   "bids": 1740,
+   "rejected": 0,
+   "all_rejected": 0,
+   "point_out": [],
+   "downloaded": "2026-12-26",
+   "load": "provisional",
+   "total": 20,
+   "failed": 2,
+   "checks": [
+    {
+     "name": "Every listed contract is used, quarantined or has no file",
+     "status": "PASS",
+     "detail": "848 listed = 800 used + 13 quarantined + 34 with no link + 1 whose link leads nowhere"
+    },
+    {
+     "name": "The PDF can be read",
+     "status": "HELD",
+     "detail": "801 of 813 contracts; quarantined: 15292, 15345, 15509, 15633, 15659, 15666, 15682, 15701, 15702, 15711, 15720, 15722"
+    },
+    {
+     "name": "It's the contract ODOT's list says it is",
+     "status": "PASS",
+     "detail": "801 of 801 contracts"
+    },
+    {
+     "name": "No unread lines",
+     "status": "PASS",
+     "detail": "801 of 801 contracts"
+    },
+    {
+     "name": "Every bidder is priced on every item",
+     "status": "PASS",
+     "detail": "801 of 801 contracts"
+    },
+    {
+     "name": "Quantity x unit price = amount, within $0.01",
+     "status": "PASS",
+     "detail": "801 of 801 contracts"
+    },
+    {
+     "name": "Items add up to each section total",
+     "status": "PASS",
+     "detail": "801 of 801 contracts"
+    },
+    {
+     "name": "Items add up to each bidder's printed total",
+     "status": "HELD",
+     "detail": "800 of 801 contracts; quarantined: 14868"
+    },
+    {
+     "name": "Ranks run from the lowest total up",
+     "status": "HELD",
+     "detail": "800 of 801 contracts; quarantined: 14868"
+    },
+    {
+     "name": "A second PDF reader finds the same numbers",
+     "status": "PASS",
+     "detail": "801 of 801 contracts"
+    },
+    {
+     "name": "From 2021, the spreadsheet's ranked rows match the PDF",
+     "status": "PASS",
+     "detail": "415 of 415 contracts, all 140,487 rows; spreadsheet + left-out items = official total for every bidder"
+    },
+    {
+     "name": "The spreadsheets leave out only the five known items",
+     "status": "PASS",
+     "detail": "mobilization in 415; temporary traffic protection in 413; construction survey work in 394; erosion control in 380; deleted item in 56 contracts"
+    },
+    {
+     "name": "Every contract since 2021 is in both the PDFs and the spreadsheets",
+     "status": "FAIL",
+     "detail": "424 in both; 11 opened after the newest spreadsheet ends (2026-11-19) and not compared; no spreadsheet rows: 15345, 15536; no PDF: 15276, 15400, 15608"
+    },
+    {
+     "name": "ODOT's printed numbers are unchanged",
+     "status": "PASS",
+     "detail": "all 836,409 equal the untouched tables, and no printed unit price is missing"
+    },
+    {
+     "name": "Contract + rank + section + line is unique",
+     "status": "PASS",
+     "detail": "287,271 rows, 0 repeated; 0 repeated without the section; 0 bidder IDs twice in one contract; 1,059 bidders have no ID (2016 to 2018)"
+    },
+    {
+     "name": "Required values are present and in range",
+     "status": "PASS",
+     "detail": "287,271 item rows, 3,392 bids"
+    },
+    {
+     "name": "No PDF is posted under two contracts",
+     "status": "PASS",
+     "detail": "all 813 files differ"
+    },
+    {
+     "name": "Bid opening dates agree with ODOT's list",
+     "status": "FAIL",
+     "detail": "1 differ, as contract: PDF / list: 15536: 2024-07-16 / 2025-03-19"
+    },
+    {
+     "name": "Drift alarm: a year far outside the others, or a new unit",
+     "status": "NOT YET",
+     "detail": "needs the owner's OK on these bands: contracts a year 44 to 112; bids per contract 2.6 to 6.3; item rows per bid 55.6 to 112.3; units ACRE, CUFT, CUYD, DAY, EACH, FBM, FOOT, GAL, HOUR, LB, LS, LUMP, MFBM, MGAL, MILE, SQFT, SQYD, TON"
+    },
+    {
+     "name": "Two contracts match the owner's hand check",
+     "status": "PASS",
+     "detail": "both confirmed"
+    }
+   ]
+  },
+  "wa": {
+   "name": "Washington",
+   "agency": "Washington State Department of Transportation",
+   "first_day": "2016-01-13",
+   "last_day": "2026-12-16",
+   "since": "2000-01-01",
+   "why_since": "",
+   "leave_out": [
+    {
+     "contract": "8888",
+     "why": "WSDOT's records don't give its opening date"
+    },
+    {
+     "contract": "9661",
+     "why": "WSDOT's records don't give its opening date"
+    },
+    {
+     "contract": "17Z028",
+     "why": "WSDOT's records don't give its opening date"
+    }
+   ],
+   "estimates": 1096,
+   "bids": 4073,
+   "rejected": 526,
+   "all_rejected": 53,
+   "point_out": [
+    {
+     "text": "skip an item number in WSDOT's file. Every total still adds up without it, so I use them.",
+     "jobs": 6
+    },
+    {
+     "text": "have a bid whose total differs between WSDOT's tabulation and its bid history. I use the tabulation, because its items add up to its total.",
+     "jobs": 43
+    },
+    {
+     "text": "have a bid that WSDOT's tabulation and bid history don't both mark as rejected. I treat it as rejected.",
+     "jobs": 4
+    },
+    {
+     "text": "have fewer pages than WSDOT's report says it has. Their items add up to every total.",
+     "jobs": 71
+    }
+   ],
+   "downloaded": "2026-12-26",
+   "load": "provisional",
+   "total": 24,
+   "failed": 7,
+   "checks": [
+    {
+     "name": "Every listed tabulation is used, quarantined or has no file",
+     "status": "PASS",
+     "detail": "1,187 listed = 1,152 used + 35 quarantined + 0 whose link leads nowhere"
+    },
+    {
+     "name": "The PDF can be read",
+     "status": "HELD",
+     "detail": "1,175 of 1,187 files; quarantined: , 8933, 9220, 9362, XE3678, XE3696, XE3704, XE3705, XE3706, XE3709, XE3716, XE3750"
+    },
+    {
+     "name": "It's the contract WSDOT's list says it is",
+     "status": "HELD",
+     "detail": "1,173 of 1,175 files; quarantined: 9742, XE3677"
+    },
+    {
+     "name": "No unread lines",
+     "status": "HELD",
+     "detail": "1,162 of 1,175 files; quarantined: 8975, 8977, 9163, 9186, 9338, 9416, 9469, 9502, 9518, 9760, 9786, 9900, MS9468"
+    },
+    {
+     "name": "The estimate and every bidder are priced on every item",
+     "status": "HELD",
+     "detail": "1,174 of 1,175 files; quarantined: 9082"
+    },
+    {
+     "name": "Quantity x unit price = amount, within $0.01",
+     "status": "HELD",
+     "detail": "1,172 of 1,175 files; quarantined: 9082, XE3690, XE3772"
+    },
+    {
+     "name": "Each bid minus the estimate = the printed difference",
+     "status": "PASS",
+     "detail": "1,175 of 1,175 files"
+    },
+    {
+     "name": "Items add up to each printed total, estimate included",
+     "status": "HELD",
+     "detail": "1,162 of 1,175 files; quarantined: 8977, 9186, 9244, 9338, 9416, 9469, 9502, 9518, 9760, 9900, MS9468, XE3516, XE3636"
+    },
+    {
+     "name": "No bidder is missing",
+     "status": "PASS",
+     "detail": "1,175 of 1,175 files"
+    },
+    {
+     "name": "A second PDF reader finds the same numbers",
+     "status": "HELD",
+     "detail": "1,169 of 1,175 files; quarantined: 9082, 9338, 9416, 9469, 9502, 9900"
+    },
+    {
+     "name": "Where a bid history covers it, every bidder and total agrees",
+     "status": "HELD",
+     "detail": "1,049 of 1,051 contracts found in the histories; 25 of them, flagged, have a bid a cent or two off; 43, flagged, have a bigger difference the owner approved; 103 used contracts aren't in them; quarantined: 9403, 9803"
+    },
+    {
+     "name": "Only one tabulation per contract is used",
+     "status": "PASS",
+     "detail": "1,152 contracts used once each"
+    },
+    {
+     "name": "No total is more than $0.02 from the sum of its lines",
+     "status": "PASS",
+     "detail": "10,331 of 10,471 printed totals equal it exactly; 140 totals in 64 contracts, all flagged, match when only the total is rounded; largest $0.02, all added together $1.48"
+    },
+    {
+     "name": "Item numbers run without a gap",
+     "status": "FAIL",
+     "detail": "6 of 1,152 differ, all flagged: 8894, 8900, 9044, 9267, 9422, 9672"
+    },
+    {
+     "name": "The estimate agrees with the bid history",
+     "status": "FAIL",
+     "detail": "11 of 1,049 differ, all flagged: 8830, 8976, 9231, 9256, 9286, 9429, 9670, 9674, 9902, 9933, 9937"
+    },
+    {
+     "name": "Both documents reject the same bids",
+     "status": "FAIL",
+     "detail": "4 of 1,049 differ, all flagged: 9368, 9487, XE3400, XE3620"
+    },
+    {
+     "name": "Bidders are listed from the lowest total up",
+     "status": "FAIL",
+     "detail": "5 of 1,152 differ, all flagged: XE3670, XE3673, XE3742, XE3747, XE3757"
+    },
+    {
+     "name": "WSDOT posted every page its report counts",
+     "status": "FAIL",
+     "detail": "71 of 1,152 differ, all flagged: XE3662, XE3666, XE3668, XE3670, XE3671, XE3672, XE3673, XE3675, XE3677, XE3685, XE3689, XE3692, XE3693, XE3694, XE3695, XE3697, XE3700, XE3701, XE3702, XE3703, XE3707, XE3708, XE3710, XE3713, XE3714, XE3715, XE3717, XE3722, XE3723, XE3725, XE3726, XE3727, XE3728, XE3729, XE3730, XE3731, XE3732, XE3733, XE3737, XE3738 and 31 more"
+    },
+    {
+     "name": "WSDOT's two sets of bid histories agree with each other",
+     "status": "FAIL",
+     "detail": "1 contracts differ, and the later printing is used: TEST"
+    },
+    {
+     "name": "WSDOT's printed numbers are unchanged",
+     "status": "PASS",
+     "detail": "all 519,545 equal the untouched tables"
+    },
+    {
+     "name": "Contract + bid + line is unique",
+     "status": "PASS",
+     "detail": "229,013 bid lines and 57,641 estimate lines, 0 repeated; 0 of 4,083 bids have no contractor number; same number twice in one contract: none"
+    },
+    {
+     "name": "Required values are present and in range",
+     "status": "FAIL",
+     "detail": "negative unit price outside a whole-line price: 1; no opening date: 3"
+    },
+    {
+     "name": "Drift alarm: a year far outside the others, or a new unit",
+     "status": "PASS",
+     "detail": "Ranges: files 42 to 176; bids per contract 2.4 to 4.7; rows per bid 35.0 to 70.6; 27 known units"
+    },
+    {
+     "name": "Two contracts match the owner's hand check",
+     "status": "PASS",
+     "detail": "both confirmed"
+    }
+   ]
+  }
+ },
+ "groups": {
+  "tx_construction": {
+   "label": "Texas construction",
+   "state": "tx",
+   "dashed": false,
+   "openings": 1561,
+   "jobs": 1537,
+   "one_bid": 24,
+   "first_day": "2024-09-06",
+   "last_day": "2026-12-02",
+   "curve": [
+    {
+     "increase": 0.0,
+     "kept": 1.0,
+     "lost": 0.0,
+     "from": 1.0,
+     "to": 1.0,
+     "break_even": null
+    },
+    {
+     "increase": 0.005,
+     "kept": 0.946649,
+     "lost": 0.053351,
+     "from": 0.93426,
+     "to": 0.956812,
+     "break_even": 0.08872
+    },
+    {
+     "increase": 0.01,
+     "kept": 0.880937,
+     "lost": 0.119063,
+     "from": 0.863789,
+     "to": 0.896186,
+     "break_even": 0.073989
+    },
+    {
+     "increase": 0.015,
+     "kept": 0.827586,
+     "lost": 0.172414,
+     "from": 0.807891,
+     "to": 0.845648,
+     "break_even": 0.072
+    },
+    {
+     "increase": 0.02,
+     "kept": 0.77879,
+     "lost": 0.22121,
+     "from": 0.757359,
+     "to": 0.798831,
+     "break_even": 0.070412
+    },
+    {
+     "increase": 0.025,
+     "kept": 0.739753,
+     "lost": 0.260247,
+     "from": 0.717239,
+     "to": 0.761071,
+     "break_even": 0.071062
+    },
+    {
+     "increase": 0.03,
+     "kept": 0.696812,
+     "lost": 0.303188,
+     "from": 0.673366,
+     "to": 0.719277,
+     "break_even": 0.068948
+    },
+    {
+     "increase": 0.035,
+     "kept": 0.66298,
+     "lost": 0.33702,
+     "from": 0.638968,
+     "to": 0.686179,
+     "break_even": 0.068851
+    },
+    {
+     "increase": 0.04,
+     "kept": 0.62134,
+     "lost": 0.37866,
+     "from": 0.596817,
+     "to": 0.645259,
+     "break_even": 0.065636
+    },
+    {
+     "increase": 0.045,
+     "kept": 0.586207,
+     "lost": 0.413793,
+     "from": 0.561399,
+     "to": 0.610584,
+     "break_even": 0.06375
+    },
+    {
+     "increase": 0.05,
+     "kept": 0.546519,
+     "lost": 0.453481,
+     "from": 0.521546,
+     "to": 0.571261,
+     "break_even": 0.060258
+    },
+    {
+     "increase": 0.055,
+     "kept": 0.520494,
+     "lost": 0.479506,
+     "from": 0.495499,
+     "to": 0.545388,
+     "break_even": 0.059701
+    },
+    {
+     "increase": 0.06,
+     "kept": 0.488614,
+     "lost": 0.511386,
+     "from": 0.463684,
+     "to": 0.513602,
+     "break_even": 0.057328
+    },
+    {
+     "increase": 0.065,
+     "kept": 0.455433,
+     "lost": 0.544567,
+     "from": 0.430677,
+     "to": 0.48041,
+     "break_even": 0.054361
+    },
+    {
+     "increase": 0.07,
+     "kept": 0.426155,
+     "lost": 0.573845,
+     "from": 0.401647,
+     "to": 0.451031,
+     "break_even": 0.051984
+    },
+    {
+     "increase": 0.075,
+     "kept": 0.392323,
+     "lost": 0.607677,
+     "from": 0.36821,
+     "to": 0.416972,
+     "break_even": 0.048421
+    },
+    {
+     "increase": 0.08,
+     "kept": 0.36825,
+     "lost": 0.63175,
+     "from": 0.344493,
+     "to": 0.392664,
+     "break_even": 0.046632
+    },
+    {
+     "increase": 0.085,
+     "kept": 0.346129,
+     "lost": 0.653871,
+     "from": 0.322755,
+     "to": 0.370269,
+     "break_even": 0.044995
+    },
+    {
+     "increase": 0.09,
+     "kept": 0.322056,
+     "lost": 0.677944,
+     "from": 0.299164,
+     "to": 0.345835,
+     "break_even": 0.042754
+    },
+    {
+     "increase": 0.095,
+     "kept": 0.30514,
+     "lost": 0.69486,
+     "from": 0.282629,
+     "to": 0.328622,
+     "break_even": 0.041718
+    },
+    {
+     "increase": 0.1,
+     "kept": 0.287573,
+     "lost": 0.712427,
+     "from": 0.265496,
+     "to": 0.310709,
+     "break_even": 0.040365
+    },
+    {
+     "increase": 0.105,
+     "kept": 0.27326,
+     "lost": 0.72674,
+     "from": 0.251567,
+     "to": 0.296083,
+     "break_even": 0.039481
+    },
+    {
+     "increase": 0.11,
+     "kept": 0.260898,
+     "lost": 0.739102,
+     "from": 0.23956,
+     "to": 0.283428,
+     "break_even": 0.038829
+    },
+    {
+     "increase": 0.115,
+     "kept": 0.243982,
+     "lost": 0.756018,
+     "from": 0.223166,
+     "to": 0.266074,
+     "break_even": 0.037113
+    },
+    {
+     "increase": 0.12,
+     "kept": 0.227066,
+     "lost": 0.772934,
+     "from": 0.206817,
+     "to": 0.248675,
+     "break_even": 0.035253
+    },
+    {
+     "increase": 0.125,
+     "kept": 0.218608,
+     "lost": 0.781392,
+     "from": 0.198661,
+     "to": 0.239958,
+     "break_even": 0.034971
+    },
+    {
+     "increase": 0.13,
+     "kept": 0.205595,
+     "lost": 0.794405,
+     "from": 0.186137,
+     "to": 0.226521,
+     "break_even": 0.033645
+    },
+    {
+     "increase": 0.135,
+     "kept": 0.194535,
+     "lost": 0.805465,
+     "from": 0.175517,
+     "to": 0.215076,
+     "break_even": 0.032605
+    },
+    {
+     "increase": 0.14,
+     "kept": 0.188029,
+     "lost": 0.811971,
+     "from": 0.169281,
+     "to": 0.208332,
+     "break_even": 0.03242
+    },
+    {
+     "increase": 0.145,
+     "kept": 0.179571,
+     "lost": 0.820429,
+     "from": 0.161188,
+     "to": 0.199551,
+     "break_even": 0.031737
+    },
+    {
+     "increase": 0.15,
+     "kept": 0.162655,
+     "lost": 0.837345,
+     "from": 0.145049,
+     "to": 0.181942,
+     "break_even": 0.029138
+    }
+   ],
+   "slices": {
+    "size": {
+     "smallest": {
+      "jobs": 513,
+      "kept": 0.750487
+     },
+     "middle": {
+      "jobs": 512,
+      "kept": 0.6875
+     },
+     "largest": {
+      "jobs": 512,
+      "kept": 0.652344
+     }
+    },
+    "years": {
+     "2025": {
+      "jobs": 755,
+      "kept": 0.700662
+     },
+     "2026": {
+      "jobs": 741,
+      "kept": 0.692308
+     }
+    }
+   },
+   "example": -0.041884,
+   "ties": 0,
+   "without_doubtful": {
+    "left_out": 31,
+    "kept": 0.697875,
+    "gap": 0.058168
+   },
+   "gap": {
+    "from": 0.023592,
+    "median": 0.058287,
+    "to": 0.113386,
+    "dollars": 1126095309.45,
+    "won": 15747591377.18,
+    "rate": 0.071509
+   }
+  },
+  "tx_maintenance": {
+   "label": "Texas maintenance",
+   "state": "tx",
+   "dashed": true,
+   "openings": 2617,
+   "jobs": 2302,
+   "one_bid": 315,
+   "first_day": "2024-11-13",
+   "last_day": "2026-12-17",
+   "curve": [
+    {
+     "increase": 0.0,
+     "kept": 1.0,
+     "lost": 0.0,
+     "from": 1.0,
+     "to": 1.0,
+     "break_even": null
+    },
+    {
+     "increase": 0.005,
+     "kept": 0.957428,
+     "lost": 0.042572,
+     "from": 0.948391,
+     "to": 0.964942,
+     "break_even": 0.112449
+    },
+    {
+     "increase": 0.01,
+     "kept": 0.917897,
+     "lost": 0.082103,
+     "from": 0.905975,
+     "to": 0.928428,
+     "break_even": 0.111799
+    },
+    {
+     "increase": 0.015,
+     "kept": 0.889227,
+     "lost": 0.110773,
+     "from": 0.875752,
+     "to": 0.901405,
+     "break_even": 0.120412
+    },
+    {
+     "increase": 0.02,
+     "kept": 0.857515,
+     "lost": 0.142485,
+     "from": 0.84264,
+     "to": 0.871199,
+     "break_even": 0.120366
+    },
+    {
+     "increase": 0.025,
+     "kept": 0.824935,
+     "lost": 0.175065,
+     "from": 0.808873,
+     "to": 0.839914,
+     "break_even": 0.117804
+    },
+    {
+     "increase": 0.03,
+     "kept": 0.788445,
+     "lost": 0.211555,
+     "from": 0.771288,
+     "to": 0.804641,
+     "break_even": 0.111807
+    },
+    {
+     "increase": 0.035,
+     "kept": 0.752824,
+     "lost": 0.247176,
+     "from": 0.73479,
+     "to": 0.770014,
+     "break_even": 0.106599
+    },
+    {
+     "increase": 0.04,
+     "kept": 0.72285,
+     "lost": 0.27715,
+     "from": 0.704206,
+     "to": 0.740751,
+     "break_even": 0.104326
+    },
+    {
+     "increase": 0.045,
+     "kept": 0.699392,
+     "lost": 0.300608,
+     "from": 0.680342,
+     "to": 0.717778,
+     "break_even": 0.104697
+    },
+    {
+     "increase": 0.05,
+     "kept": 0.676368,
+     "lost": 0.323632,
+     "from": 0.656976,
+     "to": 0.695173,
+     "break_even": 0.104497
+    },
+    {
+     "increase": 0.055,
+     "kept": 0.650304,
+     "lost": 0.349696,
+     "from": 0.630588,
+     "to": 0.66952,
+     "break_even": 0.10228
+    },
+    {
+     "increase": 0.06,
+     "kept": 0.623371,
+     "lost": 0.376629,
+     "from": 0.603387,
+     "to": 0.642944,
+     "break_even": 0.099308
+    },
+    {
+     "increase": 0.065,
+     "kept": 0.60556,
+     "lost": 0.39444,
+     "from": 0.585436,
+     "to": 0.625333,
+     "break_even": 0.099791
+    },
+    {
+     "increase": 0.07,
+     "kept": 0.592094,
+     "lost": 0.407906,
+     "from": 0.571881,
+     "to": 0.612,
+     "break_even": 0.101608
+    },
+    {
+     "increase": 0.075,
+     "kept": 0.576455,
+     "lost": 0.423545,
+     "from": 0.556159,
+     "to": 0.596496,
+     "break_even": 0.102077
+    },
+    {
+     "increase": 0.08,
+     "kept": 0.555604,
+     "lost": 0.444396,
+     "from": 0.535229,
+     "to": 0.575793,
+     "break_even": 0.10002
+    },
+    {
+     "increase": 0.085,
+     "kept": 0.537359,
+     "lost": 0.462641,
+     "from": 0.516945,
+     "to": 0.557648,
+     "break_even": 0.098728
+    },
+    {
+     "increase": 0.09,
+     "kept": 0.521286,
+     "lost": 0.478714,
+     "from": 0.500861,
+     "to": 0.54164,
+     "break_even": 0.098004
+    },
+    {
+     "increase": 0.095,
+     "kept": 0.506516,
+     "lost": 0.493484,
+     "from": 0.486099,
+     "to": 0.526912,
+     "break_even": 0.097509
+    },
+    {
+     "increase": 0.1,
+     "kept": 0.492615,
+     "lost": 0.507385,
+     "from": 0.472222,
+     "to": 0.513033,
+     "break_even": 0.097089
+    },
+    {
+     "increase": 0.105,
+     "kept": 0.477845,
+     "lost": 0.522155,
+     "from": 0.457494,
+     "to": 0.49827,
+     "break_even": 0.09609
+    },
+    {
+     "increase": 0.11,
+     "kept": 0.4596,
+     "lost": 0.5404,
+     "from": 0.439326,
+     "to": 0.480009,
+     "break_even": 0.093553
+    },
+    {
+     "increase": 0.115,
+     "kept": 0.444396,
+     "lost": 0.555604,
+     "from": 0.424207,
+     "to": 0.464771,
+     "break_even": 0.091982
+    },
+    {
+     "increase": 0.12,
+     "kept": 0.428758,
+     "lost": 0.571242,
+     "from": 0.408676,
+     "to": 0.449077,
+     "break_even": 0.090068
+    },
+    {
+     "increase": 0.125,
+     "kept": 0.411381,
+     "lost": 0.588619,
+     "from": 0.391443,
+     "to": 0.431615,
+     "break_even": 0.087362
+    },
+    {
+     "increase": 0.13,
+     "kept": 0.400521,
+     "lost": 0.599479,
+     "from": 0.380686,
+     "to": 0.420688,
+     "break_even": 0.086855
+    },
+    {
+     "increase": 0.135,
+     "kept": 0.384883,
+     "lost": 0.615117,
+     "from": 0.365214,
+     "to": 0.404935,
+     "break_even": 0.08447
+    },
+    {
+     "increase": 0.14,
+     "kept": 0.374023,
+     "lost": 0.625977,
+     "from": 0.354482,
+     "to": 0.393983,
+     "break_even": 0.08365
+    },
+    {
+     "increase": 0.145,
+     "kept": 0.364031,
+     "lost": 0.635969,
+     "from": 0.344617,
+     "to": 0.383898,
+     "break_even": 0.082999
+    },
+    {
+     "increase": 0.15,
+     "kept": 0.352302,
+     "lost": 0.647698,
+     "from": 0.333049,
+     "to": 0.372047,
+     "break_even": 0.08159
+    }
+   ],
+   "slices": {
+    "size": {
+     "smallest": {
+      "jobs": 768,
+      "kept": 0.824219
+     },
+     "middle": {
+      "jobs": 767,
+      "kept": 0.788787
+     },
+     "largest": {
+      "jobs": 767,
+      "kept": 0.752282
+     }
+    },
+    "years": {
+     "2025": {
+      "jobs": 1159,
+      "kept": 0.774806
+     },
+     "2026": {
+      "jobs": 1121,
+      "kept": 0.801963
+     }
+    }
+   },
+   "example": 0.084112,
+   "ties": 5,
+   "without_doubtful": {
+    "left_out": 21,
+    "kept": 0.788689,
+    "gap": 0.097693
+   },
+   "gap": {
+    "from": 0.03534,
+    "median": 0.097938,
+    "to": 0.210764,
+    "dollars": 254200520.67,
+    "won": 1637361116.41,
+    "rate": 0.15525
+   }
+  },
+  "or_all": {
+   "label": "Oregon",
+   "state": "or",
+   "dashed": false,
+   "openings": 424,
+   "jobs": 403,
+   "one_bid": 21,
+   "first_day": "2021-01-07",
+   "last_day": "2026-12-17",
+   "curve": [
+    {
+     "increase": 0.0,
+     "kept": 1.0,
+     "lost": 0.0,
+     "from": 1.0,
+     "to": 1.0,
+     "break_even": null
+    },
+    {
+     "increase": 0.005,
+     "kept": 0.942928,
+     "lost": 0.057072,
+     "from": 0.915819,
+     "to": 0.961672,
+     "break_even": 0.082609
+    },
+    {
+     "increase": 0.01,
+     "kept": 0.908189,
+     "lost": 0.091811,
+     "from": 0.876012,
+     "to": 0.932657,
+     "break_even": 0.098919
+    },
+    {
+     "increase": 0.015,
+     "kept": 0.873449,
+     "lost": 0.126551,
+     "from": 0.837425,
+     "to": 0.902421,
+     "break_even": 0.103529
+    },
+    {
+     "increase": 0.02,
+     "kept": 0.808933,
+     "lost": 0.191067,
+     "from": 0.767703,
+     "to": 0.844329,
+     "break_even": 0.084675
+    },
+    {
+     "increase": 0.025,
+     "kept": 0.764268,
+     "lost": 0.235732,
+     "from": 0.720453,
+     "to": 0.803093,
+     "break_even": 0.081053
+    },
+    {
+     "increase": 0.03,
+     "kept": 0.717122,
+     "lost": 0.282878,
+     "from": 0.671258,
+     "to": 0.758885,
+     "break_even": 0.076053
+    },
+    {
+     "increase": 0.035,
+     "kept": 0.677419,
+     "lost": 0.322581,
+     "from": 0.630289,
+     "to": 0.721199,
+     "break_even": 0.0735
+    },
+    {
+     "increase": 0.04,
+     "kept": 0.647643,
+     "lost": 0.352357,
+     "from": 0.599809,
+     "to": 0.692688,
+     "break_even": 0.073521
+    },
+    {
+     "increase": 0.045,
+     "kept": 0.60794,
+     "lost": 0.39206,
+     "from": 0.559471,
+     "to": 0.654372,
+     "break_even": 0.069778
+    },
+    {
+     "increase": 0.05,
+     "kept": 0.590571,
+     "lost": 0.409429,
+     "from": 0.541926,
+     "to": 0.637505,
+     "break_even": 0.072121
+    },
+    {
+     "increase": 0.055,
+     "kept": 0.57072,
+     "lost": 0.42928,
+     "from": 0.52195,
+     "to": 0.618153,
+     "break_even": 0.073121
+    },
+    {
+     "increase": 0.06,
+     "kept": 0.55335,
+     "lost": 0.44665,
+     "from": 0.504536,
+     "to": 0.601157,
+     "break_even": 0.074333
+    },
+    {
+     "increase": 0.065,
+     "kept": 0.523573,
+     "lost": 0.476427,
+     "from": 0.474819,
+     "to": 0.571882,
+     "break_even": 0.071432
+    },
+    {
+     "increase": 0.07,
+     "kept": 0.501241,
+     "lost": 0.498759,
+     "from": 0.452644,
+     "to": 0.549814,
+     "break_even": 0.070348
+    },
+    {
+     "increase": 0.075,
+     "kept": 0.46402,
+     "lost": 0.53598,
+     "from": 0.415899,
+     "to": 0.51282,
+     "break_even": 0.064931
+    },
+    {
+     "increase": 0.08,
+     "kept": 0.439206,
+     "lost": 0.560794,
+     "from": 0.391552,
+     "to": 0.488008,
+     "break_even": 0.062655
+    },
+    {
+     "increase": 0.085,
+     "kept": 0.419355,
+     "lost": 0.580645,
+     "from": 0.372161,
+     "to": 0.468072,
+     "break_even": 0.061389
+    },
+    {
+     "increase": 0.09,
+     "kept": 0.389578,
+     "lost": 0.610422,
+     "from": 0.343224,
+     "to": 0.438018,
+     "break_even": 0.057439
+    },
+    {
+     "increase": 0.095,
+     "kept": 0.379653,
+     "lost": 0.620347,
+     "from": 0.333618,
+     "to": 0.42796,
+     "break_even": 0.05814
+    },
+    {
+     "increase": 0.1,
+     "kept": 0.362283,
+     "lost": 0.637717,
+     "from": 0.316859,
+     "to": 0.410307,
+     "break_even": 0.056809
+    },
+    {
+     "increase": 0.105,
+     "kept": 0.349876,
+     "lost": 0.650124,
+     "from": 0.304928,
+     "to": 0.397659,
+     "break_even": 0.056508
+    },
+    {
+     "increase": 0.11,
+     "kept": 0.332506,
+     "lost": 0.667494,
+     "from": 0.288282,
+     "to": 0.379893,
+     "break_even": 0.054796
+    },
+    {
+     "increase": 0.115,
+     "kept": 0.315136,
+     "lost": 0.684864,
+     "from": 0.271706,
+     "to": 0.362058,
+     "break_even": 0.052917
+    },
+    {
+     "increase": 0.12,
+     "kept": 0.300248,
+     "lost": 0.699752,
+     "from": 0.257555,
+     "to": 0.346714,
+     "break_even": 0.051489
+    },
+    {
+     "increase": 0.125,
+     "kept": 0.290323,
+     "lost": 0.709677,
+     "from": 0.248151,
+     "to": 0.336454,
+     "break_even": 0.051136
+    },
+    {
+     "increase": 0.13,
+     "kept": 0.272953,
+     "lost": 0.727047,
+     "from": 0.231756,
+     "to": 0.318437,
+     "break_even": 0.048805
+    },
+    {
+     "increase": 0.135,
+     "kept": 0.258065,
+     "lost": 0.741935,
+     "from": 0.217769,
+     "to": 0.302929,
+     "break_even": 0.046957
+    },
+    {
+     "increase": 0.14,
+     "kept": 0.255583,
+     "lost": 0.744417,
+     "from": 0.215443,
+     "to": 0.300338,
+     "break_even": 0.048067
+    },
+    {
+     "increase": 0.145,
+     "kept": 0.245658,
+     "lost": 0.754342,
+     "from": 0.206161,
+     "to": 0.289958,
+     "break_even": 0.04722
+    },
+    {
+     "increase": 0.15,
+     "kept": 0.238213,
+     "lost": 0.761787,
+     "from": 0.199218,
+     "to": 0.282153,
+     "break_even": 0.046906
+    }
+   ],
+   "slices": {
+    "size": {
+     "smallest": {
+      "jobs": 135,
+      "kept": 0.711111
+     },
+     "middle": {
+      "jobs": 134,
+      "kept": 0.738806
+     },
+     "largest": {
+      "jobs": 134,
+      "kept": 0.701493
+     }
+    },
+    "years": {}
+   },
+   "example": -0.013958,
+   "ties": 0,
+   "without_doubtful": {
+    "left_out": 0,
+    "kept": 0.717122,
+    "gap": 0.070349
+   },
+   "gap": {
+    "from": 0.026079,
+    "median": 0.070349,
+    "to": 0.141853,
+    "dollars": 187712499.62,
+    "won": 2186126412.02,
+    "rate": 0.085865
+   }
+  },
+  "wa_all": {
+   "label": "Washington",
+   "state": "wa",
+   "dashed": false,
+   "openings": 1096,
+   "jobs": 989,
+   "one_bid": 48,
+   "first_day": "2016-01-13",
+   "last_day": "2026-12-16",
+   "curve": [
+    {
+     "increase": 0.0,
+     "kept": 1.0,
+     "lost": 0.0,
+     "from": 1.0,
+     "to": 1.0,
+     "break_even": null
+    },
+    {
+     "increase": 0.005,
+     "kept": 0.964611,
+     "lost": 0.035389,
+     "from": 0.951181,
+     "to": 0.974445,
+     "break_even": 0.136286
+    },
+    {
+     "increase": 0.01,
+     "kept": 0.943377,
+     "lost": 0.056623,
+     "from": 0.927183,
+     "to": 0.95614,
+     "break_even": 0.166607
+    },
+    {
+     "increase": 0.015,
+     "kept": 0.912032,
+     "lost": 0.087968,
+     "from": 0.892747,
+     "to": 0.928129,
+     "break_even": 0.155517
+    },
+    {
+     "increase": 0.02,
+     "kept": 0.877654,
+     "lost": 0.122346,
+     "from": 0.855758,
+     "to": 0.896628,
+     "break_even": 0.143471
+    },
+    {
+     "increase": 0.025,
+     "kept": 0.849343,
+     "lost": 0.150657,
+     "from": 0.825699,
+     "to": 0.870283,
+     "break_even": 0.14094
+    },
+    {
+     "increase": 0.03,
+     "kept": 0.816987,
+     "lost": 0.183013,
+     "from": 0.791677,
+     "to": 0.839844,
+     "break_even": 0.133923
+    },
+    {
+     "increase": 0.035,
+     "kept": 0.795753,
+     "lost": 0.204247,
+     "from": 0.769506,
+     "to": 0.819712,
+     "break_even": 0.136361
+    },
+    {
+     "increase": 0.04,
+     "kept": 0.770475,
+     "lost": 0.229525,
+     "from": 0.74325,
+     "to": 0.795608,
+     "break_even": 0.134273
+    },
+    {
+     "increase": 0.045,
+     "kept": 0.737108,
+     "lost": 0.262892,
+     "from": 0.708794,
+     "to": 0.763588,
+     "break_even": 0.126173
+    },
+    {
+     "increase": 0.05,
+     "kept": 0.71183,
+     "lost": 0.28817,
+     "from": 0.682826,
+     "to": 0.739195,
+     "break_even": 0.123509
+    },
+    {
+     "increase": 0.055,
+     "kept": 0.677452,
+     "lost": 0.322548,
+     "from": 0.647681,
+     "to": 0.70585,
+     "break_even": 0.115517
+    },
+    {
+     "increase": 0.06,
+     "kept": 0.653185,
+     "lost": 0.346815,
+     "from": 0.622981,
+     "to": 0.682204,
+     "break_even": 0.113003
+    },
+    {
+     "increase": 0.065,
+     "kept": 0.625885,
+     "lost": 0.374115,
+     "from": 0.595294,
+     "to": 0.655501,
+     "break_even": 0.108743
+    },
+    {
+     "increase": 0.07,
+     "kept": 0.605662,
+     "lost": 0.394338,
+     "from": 0.574852,
+     "to": 0.635655,
+     "break_even": 0.107513
+    },
+    {
+     "increase": 0.075,
+     "kept": 0.584429,
+     "lost": 0.415571,
+     "from": 0.553446,
+     "to": 0.614758,
+     "break_even": 0.105474
+    },
+    {
+     "increase": 0.08,
+     "kept": 0.560162,
+     "lost": 0.439838,
+     "from": 0.529053,
+     "to": 0.590805,
+     "break_even": 0.101885
+    },
+    {
+     "increase": 0.085,
+     "kept": 0.54095,
+     "lost": 0.45905,
+     "from": 0.509795,
+     "to": 0.571789,
+     "break_even": 0.100165
+    },
+    {
+     "increase": 0.09,
+     "kept": 0.518706,
+     "lost": 0.481294,
+     "from": 0.487554,
+     "to": 0.549713,
+     "break_even": 0.096996
+    },
+    {
+     "increase": 0.095,
+     "kept": 0.49545,
+     "lost": 0.50455,
+     "from": 0.464368,
+     "to": 0.526568,
+     "break_even": 0.093287
+    },
+    {
+     "increase": 0.1,
+     "kept": 0.475228,
+     "lost": 0.524772,
+     "from": 0.44426,
+     "to": 0.506387,
+     "break_even": 0.090559
+    },
+    {
+     "increase": 0.105,
+     "kept": 0.45905,
+     "lost": 0.54095,
+     "from": 0.428211,
+     "to": 0.490205,
+     "break_even": 0.089103
+    },
+    {
+     "increase": 0.11,
+     "kept": 0.444894,
+     "lost": 0.555106,
+     "from": 0.414195,
+     "to": 0.47602,
+     "break_even": 0.08816
+    },
+    {
+     "increase": 0.115,
+     "kept": 0.426694,
+     "lost": 0.573306,
+     "from": 0.396211,
+     "to": 0.457744,
+     "break_even": 0.085591
+    },
+    {
+     "increase": 0.12,
+     "kept": 0.410516,
+     "lost": 0.589484,
+     "from": 0.380261,
+     "to": 0.441463,
+     "break_even": 0.083568
+    },
+    {
+     "increase": 0.125,
+     "kept": 0.393327,
+     "lost": 0.606673,
+     "from": 0.363351,
+     "to": 0.424127,
+     "break_even": 0.081042
+    },
+    {
+     "increase": 0.13,
+     "kept": 0.379171,
+     "lost": 0.620829,
+     "from": 0.349455,
+     "to": 0.409821,
+     "break_even": 0.079397
+    },
+    {
+     "increase": 0.135,
+     "kept": 0.366026,
+     "lost": 0.633974,
+     "from": 0.336576,
+     "to": 0.396513,
+     "break_even": 0.077943
+    },
+    {
+     "increase": 0.14,
+     "kept": 0.360971,
+     "lost": 0.639029,
+     "from": 0.331629,
+     "to": 0.391388,
+     "break_even": 0.079082
+    },
+    {
+     "increase": 0.145,
+     "kept": 0.353893,
+     "lost": 0.646107,
+     "from": 0.324709,
+     "to": 0.384207,
+     "break_even": 0.079421
+    },
+    {
+     "increase": 0.15,
+     "kept": 0.336704,
+     "lost": 0.663296,
+     "from": 0.307933,
+     "to": 0.366738,
+     "break_even": 0.076143
+    }
+   ],
+   "slices": {
+    "size": {
+     "smallest": {
+      "jobs": 330,
+      "kept": 0.869697
+     },
+     "middle": {
+      "jobs": 329,
+      "kept": 0.787234
+     },
+     "largest": {
+      "jobs": 330,
+      "kept": 0.793939
+     }
+    },
+    "years": {
+     "2016": {
+      "jobs": 117,
+      "kept": 0.752137
+     },
+     "2017": {
+      "jobs": 124,
+      "kept": 0.814516
+     },
+     "2018": {
+      "jobs": 131,
+      "kept": 0.832061
+     },
+     "2019": {
+      "jobs": 107,
+      "kept": 0.841121
+     }
+    }
+   },
+   "example": 0.123357,
+   "ties": 0,
+   "without_doubtful": {
+    "left_out": 113,
+    "kept": 0.829909,
+    "gap": 0.09593
+   },
+   "gap": {
+    "from": 0.043618,
+    "median": 0.093694,
+    "to": 0.192629,
+    "dollars": 656315734.05,
+    "won": 6002281633.93,
+    "rate": 0.109344
+   }
+  }
+ },
+ "estimates": {
+  "tx_construction": {
+   "jobs": 1561,
+   "lowest": -0.130335,
+   "typical": -0.005219,
+   "bidders": [
+    {
+     "bids": 2,
+     "jobs": 63,
+     "lowest": -0.041728,
+     "typical": 0.054794,
+     "chance": -0.068964,
+     "chance_from": -0.080888,
+     "chance_to": -0.055332
+    },
+    {
+     "bids": 3,
+     "jobs": 178,
+     "lowest": -0.106375,
+     "typical": -0.010696,
+     "chance": -0.098582,
+     "chance_from": -0.110366,
+     "chance_to": -0.089183
+    },
+    {
+     "bids": 4,
+     "jobs": 221,
+     "lowest": -0.100491,
+     "typical": 0.011773,
+     "chance": -0.119817,
+     "chance_from": -0.128807,
+     "chance_to": -0.10973
+    },
+    {
+     "bids": 5,
+     "jobs": 249,
+     "lowest": -0.116375,
+     "typical": 0.019017,
+     "chance": -0.133292,
+     "chance_from": -0.140641,
+     "chance_to": -0.126223
+    },
+    {
+     "bids": 6,
+     "jobs": 237,
+     "lowest": -0.151127,
+     "typical": -0.020717,
+     "chance": -0.144112,
+     "chance_from": -0.151181,
+     "chance_to": -0.135792
+    },
+    {
+     "bids": 7,
+     "jobs": 202,
+     "lowest": -0.130773,
+     "typical": 0.021073,
+     "chance": -0.152766,
+     "chance_from": -0.15825,
+     "chance_to": -0.147438
+    },
+    {
+     "bids": 8,
+     "jobs": 387,
+     "lowest": -0.166824,
+     "typical": -0.015287,
+     "chance": -0.159082,
+     "chance_from": -0.162789,
+     "chance_to": -0.154113
+    }
+   ],
+   "adjusted": {
+    "lowest": {
+     "change": -0.11394,
+     "by_kind": true,
+     "from": -0.14368,
+     "to": -0.083167
+    },
+    "typical": {
+     "change": -0.03747,
+     "by_kind": true,
+     "from": -0.068826,
+     "to": -0.005059
+    }
+   },
+   "items": {
+    "items": 656,
+    "under": [
+     {
+      "name": "Mobilization",
+      "item": "500-7001",
+      "item_name": "MOBILIZATION",
+      "unit": "LS",
+      "jobs": 1479,
+      "estimate": 1184299957.259,
+      "miss": -149437965.819,
+      "low_rate": -0.126183,
+      "typical_rate": 0.026723
+     },
+     {
+      "name": "Embankment, type C",
+      "item": "132-7006",
+      "item_name": "EMBANK (FNL)(DC)(TY C)",
+      "unit": "CY",
+      "jobs": 166,
+      "estimate": 176884981.214,
+      "miss": -48128108.584,
+      "low_rate": -0.272087,
+      "typical_rate": -0.23617
+     },
+     {
+      "name": "Roadway excavation",
+      "item": "110-7001",
+      "item_name": "EXCAV (ROADWAY)",
+      "unit": "CY",
+      "jobs": 530,
+      "estimate": 216356509.7405,
+      "miss": -47146626.5105,
+      "low_rate": -0.217912,
+      "typical_rate": -0.122467
+     }
+    ],
+    "over": [
+     {
+      "name": "Clearing the right of way",
+      "item": "100-7002",
+      "item_name": "PREPARING ROW",
+      "unit": "STA",
+      "jobs": 549,
+      "estimate": 306007050.5245,
+      "miss": 59260928.6555,
+      "low_rate": 0.193659,
+      "typical_rate": 0.538756
+     },
+     {
+      "name": "Flexible base, 8 inches",
+      "item": "247-7067",
+      "item_name": "FL BS (CMP IN PLC)(TY A GR 1-2) (8\")",
+      "unit": "SY",
+      "jobs": 38,
+      "estimate": 26071852.35,
+      "miss": 2298617.6,
+      "low_rate": 0.088165,
+      "typical_rate": 0.045803
+     },
+     {
+      "name": "Flowable backfill",
+      "item": "401-7001",
+      "item_name": "FLOWABLE BACKFILL",
+      "unit": "CY",
+      "jobs": 209,
+      "estimate": 21599282.94864,
+      "miss": 1998632.51136,
+      "low_rate": 0.092532,
+      "typical_rate": -0.124981
+     }
+    ],
+    "jobs": 1494,
+    "unsure": 67
+   },
+   "painting": {
+    "enough": true,
+    "jobs": 78,
+    "from": -0.396,
+    "median": 0.038267,
+    "to": 0.658542,
+    "bids": 7.0,
+    "other_bids": 6.0,
+    "one_bid": 0,
+    "share": 0.072644,
+    "kinds": 158,
+    "wider": 16,
+    "typical_spread": 0.638577,
+    "spread": 1.054542
+   }
+  },
+  "tx_maintenance": {
+   "jobs": 2616,
+   "lowest": -0.085588,
+   "typical": 0.011767,
+   "bidders": [
+    {
+     "bids": 1,
+     "jobs": 314,
+     "lowest": 0.028695,
+     "typical": 0.028695,
+     "chance": -0.05988,
+     "chance_from": -0.095046,
+     "chance_to": -0.024168
+    },
+    {
+     "bids": 2,
+     "jobs": 634,
+     "lowest": -0.030905,
+     "typical": 0.036467,
+     "chance": -0.150264,
+     "chance_from": -0.181103,
+     "chance_to": -0.123118
+    },
+    {
+     "bids": 3,
+     "jobs": 514,
+     "lowest": -0.08058,
+     "typical": 0.006264,
+     "chance": -0.197071,
+     "chance_from": -0.210702,
+     "chance_to": -0.179388
+    },
+    {
+     "bids": 4,
+     "jobs": 431,
+     "lowest": -0.125,
+     "typical": 0.005492,
+     "chance": -0.216999,
+     "chance_from": -0.234771,
+     "chance_to": -0.20433
+    },
+    {
+     "bids": 5,
+     "jobs": 248,
+     "lowest": -0.136424,
+     "typical": 0.017572,
+     "chance": -0.232911,
+     "chance_from": -0.246903,
+     "chance_to": -0.220032
+    },
+    {
+     "bids": 6,
+     "jobs": 181,
+     "lowest": -0.180834,
+     "typical": -0.018088,
+     "chance": -0.24803,
+     "chance_from": -0.259472,
+     "chance_to": -0.235636
+    },
+    {
+     "bids": 7,
+     "jobs": 124,
+     "lowest": -0.199249,
+     "typical": -0.005745,
+     "chance": -0.26114,
+     "chance_from": -0.277265,
+     "chance_to": -0.246711
+    },
+    {
+     "bids": 8,
+     "jobs": 170,
+     "lowest": -0.290579,
+     "typical": -0.068584,
+     "chance": -0.27718,
+     "chance_from": -0.285654,
+     "chance_to": -0.264046
+    }
+   ],
+   "adjusted": {
+    "lowest": {
+     "change": -0.182014,
+     "by_kind": true,
+     "from": -0.213736,
+     "to": -0.149012
+    },
+    "typical": {
+     "change": -0.05851,
+     "by_kind": true,
+     "from": -0.092081,
+     "to": -0.023698
+    }
+   },
+   "items": {
+    "items": 213,
+    "under": [
+     {
+      "name": "Mobilization",
+      "item": "500-7001",
+      "item_name": "MOBILIZATION",
+      "unit": "LS",
+      "jobs": 656,
+      "estimate": 43575767.436,
+      "miss": -13274359.496,
+      "low_rate": -0.304627,
+      "typical_rate": -0.116685
+     },
+     {
+      "name": "Mobilization (callout)",
+      "item": "500-7002",
+      "item_name": "MOBILIZATION (CALLOUT)",
+      "unit": "EA",
+      "jobs": 743,
+      "estimate": 24139661.165,
+      "miss": -9279656.665,
+      "low_rate": -0.384415,
+      "typical_rate": -0.18596
+     },
+     {
+      "name": "Crash-cushion trucks, parked",
+      "item": "505-7001",
+      "item_name": "TMA (STATIONARY)",
+      "unit": "DAY",
+      "jobs": 1102,
+      "estimate": 37997351.08,
+      "miss": -7269881.61,
+      "low_rate": -0.191326,
+      "typical_rate": -0.144427
+     }
+    ],
+    "over": [
+     {
+      "name": "Sealing joints and cracks",
+      "item": "712-7001",
+      "item_name": "JT / CRCK SEAL (RUBBER - ASPHALT)",
+      "unit": "LMI",
+      "jobs": 99,
+      "estimate": 38294323.1956,
+      "miss": 4656433.2644,
+      "low_rate": 0.121596,
+      "typical_rate": 0.368298
+     },
+     {
+      "name": "Sweeping, outside lanes",
+      "item": "738-7025",
+      "item_name": "CLEANING / SWEEPING (OUTSIDE MAIN LANE)",
+      "unit": "MI",
+      "jobs": 64,
+      "estimate": 11746456.52578,
+      "miss": 1326870.22422,
+      "low_rate": 0.112959,
+      "typical_rate": 0.198523
+     },
+     {
+      "name": "Sweeping, center median",
+      "item": "738-7001",
+      "item_name": "CLEANING / SWEEPING (CENTER MEDIAN)",
+      "unit": "MI",
+      "jobs": 62,
+      "estimate": 10993840.40698,
+      "miss": 771063.15302,
+      "low_rate": 0.070136,
+      "typical_rate": 0.170362
+     }
+    ],
+    "jobs": 2591,
+    "unsure": 25
+   },
+   "painting": {
+    "enough": false,
+    "jobs": 29
+   }
+  },
+  "wa_all": {
+   "jobs": 1096,
+   "lowest": -0.012297,
+   "typical": 0.101267,
+   "bidders": [
+    {
+     "bids": 1,
+     "jobs": 48,
+     "lowest": 0.294035,
+     "typical": 0.294035,
+     "chance": 0.067624,
+     "chance_from": 0.01054,
+     "chance_to": 0.131013
+    },
+    {
+     "bids": 2,
+     "jobs": 299,
+     "lowest": 0.049943,
+     "typical": 0.143685,
+     "chance": -0.011914,
+     "chance_from": -0.058894,
+     "chance_to": 0.039816
+    },
+    {
+     "bids": 3,
+     "jobs": 318,
+     "lowest": -0.012899,
+     "typical": 0.094414,
+     "chance": -0.051627,
+     "chance_from": -0.094284,
+     "chance_to": -0.000796
+    },
+    {
+     "bids": 4,
+     "jobs": 179,
+     "lowest": -0.046827,
+     "typical": 0.085013,
+     "chance": -0.075651,
+     "chance_from": -0.106622,
+     "chance_to": -0.035214
+    },
+    {
+     "bids": 5,
+     "jobs": 100,
+     "lowest": -0.079419,
+     "typical": 0.067751,
+     "chance": -0.093259,
+     "chance_from": -0.11422,
+     "chance_to": -0.059369
+    },
+    {
+     "bids": 6,
+     "jobs": 55,
+     "lowest": -0.052136,
+     "typical": 0.09351,
+     "chance": -0.104702,
+     "chance_from": -0.127068,
+     "chance_to": -0.08869
+    },
+    {
+     "bids": 7,
+     "jobs": 39,
+     "lowest": -0.151582,
+     "typical": 0.062177,
+     "chance": -0.111604,
+     "chance_from": -0.127068,
+     "chance_to": -0.094284
+    },
+    {
+     "bids": 8,
+     "jobs": 58,
+     "lowest": -0.108442,
+     "typical": 0.076769,
+     "chance": -0.117793,
+     "chance_from": -0.127068,
+     "chance_to": -0.100671
+    }
+   ],
+   "adjusted": {
+    "lowest": {
+     "change": -0.073114,
+     "by_kind": false,
+     "from": -0.118882,
+     "to": -0.024969
+    },
+    "typical": {
+     "change": 0.009172,
+     "by_kind": false,
+     "from": -0.038386,
+     "to": 0.059083
+    }
+   },
+   "items": {
+    "items": 272,
+    "under": [
+     {
+      "name": "Planing off old asphalt",
+      "item": "",
+      "item_name": "PLANING BITUMINOUS PAVEMENT",
+      "unit": "S.Y.",
+      "jobs": 535,
+      "estimate": 100791573.1088,
+      "miss": -11818534.9388,
+      "low_rate": -0.117257,
+      "typical_rate": -0.047957
+     },
+     {
+      "name": "Erosion and water pollution control",
+      "item": "",
+      "item_name": "EROSION CONTROL AND WATER POLLUTION PREVENTION",
+      "unit": "L.S.",
+      "jobs": 202,
+      "estimate": 20479312.0,
+      "miss": -11607887.69,
+      "low_rate": -0.56681,
+      "typical_rate": -0.422033
+     },
+     {
+      "name": "Gravel fill, hauling included",
+      "item": "",
+      "item_name": "GRAVEL BORROW INCL. HAUL",
+      "unit": "TON",
+      "jobs": 84,
+      "estimate": 13777318.2,
+      "miss": -7623942.65,
+      "low_rate": -0.553369,
+      "typical_rate": -0.10668
+     }
+    ],
+    "over": [
+     {
+      "name": "Other temporary traffic control",
+      "item": "",
+      "item_name": "OTHER TEMPORARY TRAFFIC CONTROL",
+      "unit": "L.S.",
+      "jobs": 177,
+      "estimate": 8626900.0,
+      "miss": 6599541.33,
+      "low_rate": 0.764996,
+      "typical_rate": 0.910189
+     },
+     {
+      "name": "Bridge concrete, class 4000",
+      "item": "",
+      "item_name": "CONC. CLASS 4000 FOR BRIDGE",
+      "unit": "C.Y.",
+      "jobs": 61,
+      "estimate": 37767416.87,
+      "miss": 4090881.95,
+      "low_rate": 0.108318,
+      "typical_rate": 0.163393
+     },
+     {
+      "name": "Traffic control supervisor",
+      "item": "",
+      "item_name": "TRAFFIC CONTROL SUPERVISOR",
+      "unit": "L.S.",
+      "jobs": 231,
+      "estimate": 17217060.98,
+      "miss": 2884078.84,
+      "low_rate": 0.167513,
+      "typical_rate": 0.175535
+     }
+    ],
+    "jobs": 1096,
+    "unsure": 0
+   },
+   "painting": null
+  }
+ },
+ "waiting": [],
+ "finding": "A winner who had bid 3% higher would have lost 30% of those jobs in Texas construction, 28% in Oregon and 18% in Washington."
+}

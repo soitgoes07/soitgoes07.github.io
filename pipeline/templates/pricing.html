@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What does it cost to win? | Aaron Beaman</title>
+  <meta name="description" content="A pricing case study on public highway bids: how many jobs a higher price would lose, what winners leave on the table, and where engineers' estimates miss.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <style>{{state_styles}}</style>
+  <script src="change-orders.js" defer></script>
+  <script src="pricing.js" defer></script>
+</head>
+<body class="no-script">
+  <header class="site-header">
+    <p class="site-name"><a href="index.html">Aaron Beaman</a></p>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="pricing.html" aria-current="page">Bid pricing</a>
+      <a href="change-orders.html">Highway budgets</a>
+      <a href="market-data.html">Stock risk and return</a>
+    </nav>
+  </header>
+  <main class="case case-pricing">
+    <section>
+      <h1>What does it cost to win?</h1>
+      <p class="finding">{{finding}}</p>
+      <p>{{break_even}} Below that, the extra profit on the jobs you keep outweighs the jobs you lose.</p>
+      <p><strong>The decision it supports:</strong> whether to raise prices, and by how much.</p>
+      <p><strong>The skill it shows:</strong> price sensitivity and break-even analysis, on public bids from different states.</p>
+      <ul class="cards" role="list">{{cards}}</ul>
+      <p class="small">Bids opened {{pricing:meta.first_day|date}} to {{pricing:meta.last_day|date}}. The dates covered differ by state and are listed under "Method and sources".</p>
+    </section>
+
+    <section id="raise">
+      <h2>What a higher price would have cost</h2>
+      <p>In a sealed bid, the lowest price usually wins, and everyone's price is published afterward. So I can replay each job: raise the winner's price, leave every other bid alone, and see whether it still wins.</p>
+      <p class="hint">Move the sliders to try your own numbers, or point to the chart.</p>
+      {{calculator}}
+      {{legend}}
+      <p class="chart-title">Share of wins kept at each price increase</p>
+      {{curve_chart}}
+      <p>{{example}} The thinner the profit, the more a small increase adds to each job, so losing some jobs matters less.</p>
+      <details>
+        <summary>See these numbers in a table</summary>
+        {{curve_table}}
+      </details>
+      <h3>Does it hold up?</h3>
+      <p>{{size}}</p>
+      <details>
+        <summary>Compare job sizes and years</summary>
+        {{slice_table}}
+      </details>
+      <p><strong>The main limit:</strong> this looks back. A bidder can't see the other prices beforehand, and competitors might not hold still if someone changed how they price. It also counts every job as the same size, and leaves out the cost of having less work.</p>
+    </section>
+
+    <section id="gap">
+      <h2>Money left on the table</h2>
+      <p>The gap up to the second-lowest bid is about what the winner could have added and still won. {{gap}}</p>
+      <p>{{dollars}} No bidder could have collected all of that, since nobody knows the next price in advance. It shows how much is at stake in guessing it better.</p>
+      <p class="chart-title">Gap to the second-lowest bid: the middle half of jobs, with the median marked</p>
+      {{gap_chart}}
+      <details>
+        <summary>See these numbers in a table</summary>
+        {{gap_table}}
+      </details>
+    </section>
+{{estimate_sections}}
+    <section id="checks">
+      <h2>How I checked this</h2>
+      <p>Each state publishes bids in its own way, so each has its own reader and its own checks. The results then go into the same table layout, and this page is built from that. When I copy a state into the shared layout, a script compares every copied value with the original.</p>
+      <h3>Known failures</h3>
+      <p>I report failed checks instead of loosening them. {{failures}} {{doubtful}}</p>
+      <p>Jobs with unresolved data problems are held back and don't appear in any figure here.</p>
+      {{checks}}
+    </section>
+
+    <section id="method">
+      <h2>Method and sources</h2>
+      <ul class="issues">
+        <li><strong>Winner.</strong> The lowest bid that wasn't marked rejected. The contract isn't always awarded to that bidder, and this page doesn't track that.</li>
+        <li><strong>Rejected bids.</strong> {{rejected}}</li>
+        <li><strong>Jobs with competition.</strong> Price increases and gaps use only jobs where the winner had a competitor whose bid wasn't rejected. Contractors who bid together count as a single bidder.</li>
+        <li><strong>Break-even.</strong> The increase, times the share of wins kept, divided by the share lost. Profit is a share of today's price.</li>
+        <li><strong>Usual and typical.</strong> Both mean the median: half are higher and half are lower.</li>
+        <li><strong>Random draws.</strong> {{pricing:meta.draws|count}} rounds, with a fixed starting point so the result can be repeated.</li>
+        <li><strong>Item names.</strong> Some are put in plain words by me. The tables also show the state's own code and name.</li>
+        <li><strong>Not covered.</strong> Costs, actual profits and later changes to the contracts. Prices aren't adjusted for inflation. Different states and kinds of work aren't added together, apart from the count of jobs.</li>
+      </ul>
+      {{coverage}}
+      {{waiting}}
+      <p>{{sources}} The analysis is mine, not the agencies'.</p>
+      <p class="small">Data as of {{pricing:meta.last_day|date}}, the latest bid opening. This page isn't refreshed automatically.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Aaron Beaman</p>
+  </footer>
+  <div id="curves" data-curves="{{calculator_data}}" hidden></div>
+</body>
+</html>

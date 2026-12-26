@@ -1,0 +1,236 @@
+{
+ "contract": "XE3685",
+ "file": "washington/tabulations/2026-01/Contracts-bidtabulation-25X091.pdf",
+ "chosen_because": "the current report layout; three bidders, one marked rejected",
+ "confirmed_by_owner": "2026-12-26",
+ "source": "drafted from WSDOT's PDF with a second reader; column 0 is the engineer's estimate",
+ "about": {
+  "job": "25X091",
+  "opened": "JAN 28 2026",
+  "contract": "XE3685",
+  "awarded": "FEB 13 2026",
+  "counties": "ISLAND"
+ },
+ "bidders": {
+  "1": {
+   "name": "COMBINED CONSTRUCTION, INC.",
+   "contractor_number": "101079"
+  },
+  "2": {
+   "name": "VIMAS PAINTING COMPANY, INC.",
+   "contractor_number": "100728"
+  },
+  "3": {
+   "name": "MASSANA CONSTRUCTION, INC.",
+   "contractor_number": "100064"
+  }
+ },
+ "rejected": [
+  "3"
+ ],
+ "items": {
+  "1": {
+   "name": "MOBILIZATION",
+   "page": 1,
+   "section": "PREPARATION",
+   "prices": {},
+   "amounts": {
+    "0": "50000.00",
+    "1": "82000.00",
+    "2": "80000.00",
+    "3": "90000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "2": {
+   "name": "CLEANING AND PAINTING - HOLDING LANE LIGHTS",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {},
+   "amounts": {
+    "0": "30000.00",
+    "1": "43654.00",
+    "2": "40000.00",
+    "3": "48500.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "3": {
+   "name": "CLEANING AND PAINTING - VEHICLE TRANSFER SPAN",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {},
+   "amounts": {
+    "0": "300000.00",
+    "1": "558150.00",
+    "2": "540000.00",
+    "3": "640000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "4": {
+   "name": "TESTING AND DISPOSAL OF CONTAINMENT WASTE",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {},
+   "amounts": {
+    "0": "5000.00",
+    "1": "5000.00",
+    "2": "5000.00",
+    "3": "5000.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "5": {
+   "name": "STRUCTURAL STEEL-WELDING",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "135.00",
+    "1": "1.00",
+    "2": "200.00",
+    "3": "250.00"
+   },
+   "amounts": {
+    "0": "5400.00",
+    "1": "40.00",
+    "2": "8000.00",
+    "3": "10000.00"
+   },
+   "unit": "HR",
+   "quantity": "40.0000"
+  },
+  "6": {
+   "name": "STRUCTURAL STEEL - MATERIALS",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {},
+   "amounts": {
+    "0": "40000.00",
+    "1": "76776.00",
+    "2": "82000.00",
+    "3": "16000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "7": {
+   "name": "PAINTER AND TOOLS",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "100.00",
+    "1": "1.00",
+    "2": "200.00",
+    "3": "150.00"
+   },
+   "amounts": {
+    "0": "8000.00",
+    "1": "80.00",
+    "2": "16000.00",
+    "3": "12000.00"
+   },
+   "unit": "HR",
+   "quantity": "80.0000"
+  },
+  "8": {
+   "name": "TRANSFER SPAN OVERLAY - SLIP 1",
+   "page": 2,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "500.00",
+    "1": "230.00",
+    "2": "250.00",
+    "3": "400.00"
+   },
+   "amounts": {
+    "0": "100000.00",
+    "1": "46000.00",
+    "2": "50000.00",
+    "3": "80000.00"
+   },
+   "unit": "S.Y.",
+   "quantity": "200.0000"
+  },
+  "9": {
+   "name": "FORCE ACCOUNT - MATERIALS AND EQUIPMENT",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "5000.00",
+    "1": "5000.00",
+    "2": "5000.00",
+    "3": "5000.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "10": {
+   "name": "FORCE ACCOUNT - TRANSFER SPAN BRIDGE DECK REPAIR",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "2000.00",
+    "1": "2000.00",
+    "2": "2000.00",
+    "3": "2000.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "11": {
+   "name": "REIMBURSEMENT FOR THIRD PARTY DAMAGE",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "5.00",
+    "1": "5.00",
+    "2": "5.00",
+    "3": "5.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "12": {
+   "name": "MINOR CHANGE",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "-1.00",
+    "1": "-1.00",
+    "2": "-1.00",
+    "3": "-1.00"
+   },
+   "unit": "CALC",
+   "quantity": ""
+  },
+  "13": {
+   "name": "SPCC PLAN",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "3996.00",
+    "1": "5000.00",
+    "2": "10000.00",
+    "3": "5000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  }
+ },
+ "totals": {
+  "0": "549400.00",
+  "1": "823704.00",
+  "2": "838004.00",
+  "3": "913504.00"
+ }
+}

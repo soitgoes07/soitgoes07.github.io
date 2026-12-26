@@ -169,11 +169,11 @@ def sections(**changes):
     return [first, {"id": "fpa", "heading": "FP&A", "on": False}]
 
 
-def test_only_the_fpa_and_data_sections_are_on():
+def test_the_pricing_fpa_and_data_sections_are_on():
     assert {s["id"]: s["on"] for s in bh.load_sections()} == {
-        "pricing": False, "fpa": True, "data": True}
+        "pricing": True, "fpa": True, "data": True}
     html = PAGE.read_text()
-    assert "work-data" in html and "work-fpa" in html and "work-pricing" not in html
+    assert "work-data" in html and "work-fpa" in html and "work-pricing" in html
 
 
 def test_my_work_is_absent_while_every_section_is_off():

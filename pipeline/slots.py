@@ -13,7 +13,7 @@ from pathlib import Path
 CHART_DATA = Path(__file__).resolve().parent.parent / "site" / "chart-data"
 DATA = CHART_DATA / "market"
 FILES = {"summary": "market/summary.json", "quality": "market/quality.json", "queries": "market/queries.json",
-         "changes": "change-orders/summary.json"}
+         "changes": "change-orders/summary.json", "pricing": "pricing/summary.json"}
 SLOT = re.compile(r"\{\{(\w+):([^|{}]+)\|(\w+)\}\}")
 MINUS = "\u2212"
 
@@ -66,6 +66,9 @@ FORMATS = {
     "billion1": lambda v: money(v, 1, " billion", 1e9),
     "billion2": lambda v: money(v, 2, " billion", 1e9),
     "million0": lambda v: money(v, 0, " million", 1e6),
+    "big": lambda v: money(v, 2, " billion", 1e9) if abs(v) >= 1e9 else money(v, 0, " million", 1e6),
+    "size": lambda v: FORMATS["big"](abs(v)),                # an amount, stated without its minus sign
+    "whole": lambda v: f"{v:g}",
     "plus_million": lambda v: money(v, 0, "M", 1e6, plus=True),
     "plus_pct1": lambda v: ("+" if v > 0 else "") + signed(f"{100 * v:.1f}%"),
     "date": long_date,

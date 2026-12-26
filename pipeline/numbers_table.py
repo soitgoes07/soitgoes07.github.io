@@ -32,7 +32,7 @@ def rows(html):
 
 
 if __name__ == "__main__":
-    for page in ("index.html", "market-data.html", "change-orders.html"):
+    for page in ("index.html", "market-data.html", "change-orders.html", "pricing.html"):
         table = rows((SITE / page).read_text())
         path = CHECKS / f"numbers_{page.removesuffix('.html')}.csv"
         with open(path, "w", newline="") as f:

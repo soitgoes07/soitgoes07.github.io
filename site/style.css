@@ -21,6 +21,11 @@
   --materials: #0c758a;
   --real-estate: #952bbd;
   --utilities: #009b8d;
+  /* One color per state, wherever states are compared. */
+  --state-tx: #1a66c9;
+  --state-or: #d9540f;
+  --state-wa: #00997f;
+  --state-tn: #7a1f5c;
   /* Contracts under, near and over budget. */
   --under: #2a6fbb;
   --near: #c9d1d9;
@@ -50,6 +55,10 @@
     --materials: #2ecbed;
     --real-estate: #af48d8;
     --utilities: #1d9386;
+    --state-tx: #338ced;
+    --state-or: #e76624;
+    --state-wa: #00a888;
+    --state-tn: #f0a8e8;
     --under: #4a8fe0;
     --near: #46525f;
     --over: #d07a2a;

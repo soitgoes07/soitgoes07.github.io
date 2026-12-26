@@ -1,0 +1,709 @@
+{
+ "contract": "14906",
+ "file": "14906.pdf",
+ "chosen_because": "2016, older layout",
+ "confirmed_by_owner": "2026-12-26",
+ "checked_by_owner": {
+  "2026-12-26": "compared with ODOT's PDF in two passes: first bidders, total bids, item codes, quantities, unit prices and amounts; then names, units, section totals and contract totals"
+ },
+ "source": "drafted from ODOT's PDF with a second reader",
+ "bidders": {
+  "1": {
+   "bidder_id": "",
+   "name": "HP CIVIL INC",
+   "total": "2156819.44"
+  },
+  "2": {
+   "bidder_id": "",
+   "name": "WILDISH STANDARD PAVING CO",
+   "total": "2373013.75"
+  }
+ },
+ "items": {
+  "0010": {
+   "item": "0210-0100000A",
+   "quantity": "LUMP",
+   "page": 1,
+   "bids": {
+    "1": [
+     "215681.94000",
+     "215681.94"
+    ],
+    "2": [
+     "236000.00000",
+     "236000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "LUMP",
+   "name": "MOBILIZATION"
+  },
+  "0020": {
+   "item": "0225-0100000A",
+   "quantity": "LUMP",
+   "page": 1,
+   "bids": {
+    "1": [
+     "220000.00000",
+     "220000.00"
+    ],
+    "2": [
+     "175000.00000",
+     "175000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "LUMP",
+   "name": "TEMPORARY PROTECTION AND DIRECTION OF TRAFFIC"
+  },
+  "0030": {
+   "item": "0225-0102000J",
+   "quantity": "855.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "15.00000",
+     "12825.00"
+    ],
+    "2": [
+     "22.00000",
+     "18810.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "SQFT",
+   "name": "TEMPORARY SIGNS"
+  },
+  "0040": {
+   "item": "0225-0105000E",
+   "quantity": "10.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "100.00000",
+     "1000.00"
+    ],
+    "2": [
+     "75.00000",
+     "750.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "TEMPORARY BARRICADES, TYPE III"
+  },
+  "0050": {
+   "item": "0225-0138000E",
+   "quantity": "1.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "15000.00000",
+     "15000.00"
+    ],
+    "2": [
+     "6000.00000",
+     "6000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "TEMPORARY IMPACT ATTENUATOR, TRUCK MOUNTED"
+  },
+  "0060": {
+   "item": "0225-0141400E",
+   "quantity": "4.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "0.01000",
+     "0.04"
+    ],
+    "2": [
+     "0.01000",
+     "0.04"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "REPAIR TEMPORARY IMPACT ATTENUATOR, TRUCK MOUNTED"
+  },
+  "0070": {
+   "item": "0225-0145000E",
+   "quantity": "96.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "35.00000",
+     "3360.00"
+    ],
+    "2": [
+     "100.00000",
+     "9600.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "TEMPORARY PLASTIC DRUMS"
+  },
+  "0080": {
+   "item": "0225-0149000E",
+   "quantity": "960.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "2.00000",
+     "1920.00"
+    ],
+    "2": [
+     "0.50000",
+     "480.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "TEMPORARY FLEXIBLE PAVEMENT MARKERS"
+  },
+  "0090": {
+   "item": "0225-0153000F",
+   "quantity": "3500.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "2.00000",
+     "7000.00"
+    ],
+    "2": [
+     "0.75000",
+     "2625.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "FOOT",
+   "name": "TEMPORARY STRIPING"
+  },
+  "0100": {
+   "item": "0225-0162000E",
+   "quantity": "2.000",
+   "page": 1,
+   "bids": {
+    "1": [
+     "2500.00000",
+     "5000.00"
+    ],
+    "2": [
+     "2000.00000",
+     "4000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "SEQUENTIAL ARROW SIGNS"
+  },
+  "0110": {
+   "item": "0225-0164000E",
+   "quantity": "4.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "4500.00000",
+     "18000.00"
+    ],
+    "2": [
+     "6000.00000",
+     "24000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "PORTABLE CHANGEABLE MESSAGE SIGNS"
+  },
+  "0120": {
+   "item": "0225-0168000T",
+   "quantity": "600.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "0.01000",
+     "6.00"
+    ],
+    "2": [
+     "55.00000",
+     "33000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "HOUR",
+   "name": "FLAGGERS"
+  },
+  "0130": {
+   "item": "0225-0168100E",
+   "quantity": "4.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "0.01000",
+     "0.04"
+    ],
+    "2": [
+     "500.00000",
+     "2000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "FLAGGER STATION LIGHTING"
+  },
+  "0140": {
+   "item": "0225-0169000E",
+   "quantity": "60.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "700.00000",
+     "42000.00"
+    ],
+    "2": [
+     "800.00000",
+     "48000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "TRAFFIC CONTROL SUPERVISOR"
+  },
+  "0150": {
+   "item": "0280-0114030E",
+   "quantity": "56.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "100.00000",
+     "5600.00"
+    ],
+    "2": [
+     "75.00000",
+     "4200.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "EACH",
+   "name": "INLET PROTECTION, TYPE 3"
+  },
+  "0160": {
+   "item": "0290-0100000A",
+   "quantity": "LUMP",
+   "page": 2,
+   "bids": {
+    "1": [
+     "0.01000",
+     "0.01"
+    ],
+    "2": [
+     "0.01000",
+     "0.01"
+    ]
+   },
+   "section": "0001",
+   "unit": "LUMP",
+   "name": "POLLUTION CONTROL PLAN"
+  },
+  "0170": {
+   "item": "0290-0102000A",
+   "quantity": "LUMP",
+   "page": 2,
+   "bids": {
+    "1": [
+     "100.00000",
+     "100.00"
+    ],
+    "2": [
+     "35000.00000",
+     "35000.00"
+    ]
+   },
+   "section": "0001",
+   "unit": "LUMP",
+   "name": "WORK CONTAINMENT PLAN AND SYSTEM"
+  },
+  "0180": {
+   "item": "0305-0100000A",
+   "quantity": "LUMP",
+   "page": 2,
+   "bids": {
+    "1": [
+     "100.00000",
+     "100.00"
+    ],
+    "2": [
+     "3000.00000",
+     "3000.00"
+    ]
+   },
+   "section": "0002",
+   "unit": "LUMP",
+   "name": "CONSTRUCTION SURVEY WORK"
+  },
+  "0190": {
+   "item": "0310-0106000A",
+   "quantity": "LUMP",
+   "page": 2,
+   "bids": {
+    "1": [
+     "0.01000",
+     "0.01"
+    ],
+    "2": [
+     "2000.00000",
+     "2000.00"
+    ]
+   },
+   "section": "0002",
+   "unit": "LUMP",
+   "name": "REMOVAL OF STRUCTURES AND OBSTRUCTIONS"
+  },
+  "0200": {
+   "item": "0490-0105000E",
+   "quantity": "5.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "1250.00000",
+     "6250.00"
+    ],
+    "2": [
+     "1500.00000",
+     "7500.00"
+    ]
+   },
+   "section": "0003",
+   "unit": "EACH",
+   "name": "ADJUSTING INLETS"
+  },
+  "0210": {
+   "item": "0501-0100000A",
+   "quantity": "1258.000",
+   "page": 2,
+   "bids": {
+    "1": [
+     "310000.00000",
+     "310000.00"
+    ],
+    "2": [
+     "300000.00000",
+     "300000.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "LS",
+   "name": "BRIDGE REMOVAL WORK"
+  },
+  "0220": {
+   "item": "0503-0102000J",
+   "quantity": "16667.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "11.60000",
+     "193337.20"
+    ],
+    "2": [
+     "13.00000",
+     "216671.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "SQYD",
+   "name": "BRIDGE DECK COLD PLANE PAVEMENT REMOVAL 0-3 INCHES DEEP"
+  },
+  "0230": {
+   "item": "0585-0200000A",
+   "quantity": "456.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "65000.00000",
+     "65000.00"
+    ],
+    "2": [
+     "55000.00000",
+     "55000.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "LS",
+   "name": "ASPHALTIC PLUG SEALS"
+  },
+  "0240": {
+   "item": "0585-0201000K",
+   "quantity": "2.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "5700.00000",
+     "11400.00"
+    ],
+    "2": [
+     "5700.00000",
+     "11400.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "CUYD",
+   "name": "ASPHALTIC PLUG SEAL MATERIAL"
+  },
+  "0250": {
+   "item": "0586-0500000A",
+   "quantity": "LUMP",
+   "page": 3,
+   "bids": {
+    "1": [
+     "150000.00000",
+     "150000.00"
+    ],
+    "2": [
+     "325000.00000",
+     "325000.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "LUMP",
+   "name": "MODULAR BRIDGE JOINT SYSTEMS"
+  },
+  "0260": {
+   "item": "0842-0401000E",
+   "quantity": "4.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "150.00000",
+     "600.00"
+    ],
+    "2": [
+     "200.00000",
+     "800.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "EACH",
+   "name": "BRIDGE IDENTIFICATION MARKERS"
+  },
+  "0270": {
+   "item": "1999-9Z90000E",
+   "quantity": "20.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "500.00000",
+     "10000.00"
+    ],
+    "2": [
+     "1500.00000",
+     "30000.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "EACH",
+   "name": "ADJUSTING DECK DRAINS"
+  },
+  "0280": {
+   "item": "1999-9Z90000I",
+   "quantity": "350.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "250.00000",
+     "87500.00"
+    ],
+    "2": [
+     "0.01000",
+     "3.50"
+    ]
+   },
+   "section": "0004",
+   "unit": "SQYD",
+   "name": "CLASS 2 PREPARATION"
+  },
+  "0290": {
+   "item": "1999-9Z90000J",
+   "quantity": "150000.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "3.00000",
+     "450000.00"
+    ],
+    "2": [
+     "3.00000",
+     "450000.00"
+    ]
+   },
+   "section": "0004",
+   "unit": "SQFT",
+   "name": "POLYMER MEMBRANE"
+  },
+  "0300": {
+   "item": "0620-0106000J",
+   "quantity": "16420.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "0.01000",
+     "164.20"
+    ],
+    "2": [
+     "0.01000",
+     "164.20"
+    ]
+   },
+   "section": "0005",
+   "unit": "SQYD",
+   "name": "COLD PLANE PAVEMENT REMOVAL, 0 - 3 INCHES DEEP"
+  },
+  "0310": {
+   "item": "0620-0120000J",
+   "quantity": "1600.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "6.25000",
+     "10000.00"
+    ],
+    "2": [
+     "13.00000",
+     "20800.00"
+    ]
+   },
+   "section": "0005",
+   "unit": "SQYD",
+   "name": "COLD PLANE PAVEMENT REMOVAL, 2 INCHES DEEP"
+  },
+  "0320": {
+   "item": "0745-0403000M",
+   "quantity": "2900.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "68.00000",
+     "197200.00"
+    ],
+    "2": [
+     "77.00000",
+     "223300.00"
+    ]
+   },
+   "section": "0006",
+   "unit": "TON",
+   "name": "LEVEL 4, 3/8 INCH ACP"
+  },
+  "0330": {
+   "item": "0745-0442000M",
+   "quantity": "20.000",
+   "page": 3,
+   "bids": {
+    "1": [
+     "400.00000",
+     "8000.00"
+    ],
+    "2": [
+     "1000.00000",
+     "20000.00"
+    ]
+   },
+   "section": "0006",
+   "unit": "TON",
+   "name": "LEVEL 4, 3/8 INCH ACP IN TEMPORARY"
+  },
+  "0340": {
+   "item": "0745-0640100M",
+   "quantity": "175.000",
+   "page": 4,
+   "bids": {
+    "1": [
+     "500.00000",
+     "87500.00"
+    ],
+    "2": [
+     "495.00000",
+     "86625.00"
+    ]
+   },
+   "section": "0006",
+   "unit": "TON",
+   "name": "PG 70-22ER ASPHALT IN 3/8 INCH ACP"
+  },
+  "0350": {
+   "item": "0865-0201000F",
+   "quantity": "9900.000",
+   "page": 4,
+   "bids": {
+    "1": [
+     "2.25000",
+     "22275.00"
+    ],
+    "2": [
+     "2.15000",
+     "21285.00"
+    ]
+   },
+   "section": "0007",
+   "unit": "FOOT",
+   "name": "METHYL METHACRYLATE, WET WEATHER, SURFACE, NON-PROFILED"
+  }
+ },
+ "sections": {
+  "0001": {
+   "totals": {
+    "1": "547493.03",
+    "2": "599465.05"
+   },
+   "title": "TEMPORARY FEATURES AND APPURTENANCES"
+  },
+  "0002": {
+   "totals": {
+    "1": "100.01",
+    "2": "5000.00"
+   },
+   "title": "ROADWORK"
+  },
+  "0003": {
+   "totals": {
+    "1": "6250.00",
+    "2": "7500.00"
+   },
+   "title": "DRAINAGE AND SEWERS"
+  },
+  "0004": {
+   "totals": {
+    "1": "1277837.20",
+    "2": "1388874.50"
+   },
+   "title": "BRIDGE NO. 00123K"
+  },
+  "0005": {
+   "totals": {
+    "1": "10164.20",
+    "2": "20964.20"
+   },
+   "title": "BASES"
+  },
+  "0006": {
+   "totals": {
+    "1": "292700.00",
+    "2": "329925.00"
+   },
+   "title": "WEARING SURFACES"
+  },
+  "0007": {
+   "totals": {
+    "1": "22275.00",
+    "2": "21285.00"
+   },
+   "title": "PERMANENT TRAFFIC SAFETY AND GUIDANCE DEVICES"
+  }
+ },
+ "contract_totals": {
+  "1": "2156819.44",
+  "2": "2373013.75"
+ }
+}

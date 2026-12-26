@@ -478,3 +478,61 @@ details {
     gap: 2rem;
   }
 }
+
+/* --- pricing page: state colors, the calculator and its charts --- */
+.case-pricing { --accent: var(--pricing); }
+
+.no-script .calculator .sliders { display: none; }
+.no-script .case-pricing [data-year-block][hidden] { display: block; }
+
+.line[class*="state-"] { stroke: var(--state); stroke-width: 2.5; }
+.line.dashed { stroke-dasharray: 7 5; }
+.bars .range { fill: var(--state); }
+.bars .range.dashed { fill-opacity: 0.55; }
+.bars .median { stroke: var(--text); stroke-width: 3; }
+.bars .zero, .curves .marker { stroke: var(--muted); stroke-width: 1.5; }
+.curves .marker { stroke-dasharray: 3 3; }
+.curves .rule { stroke: var(--rule); }
+.bars .miss-under { fill: var(--under); }
+.bars .miss-over { fill: var(--over); }
+
+.line.series-low { stroke: var(--pricing); stroke-width: 2.5; }
+.line.series-typical { stroke: var(--text); }
+.line.series-chance { stroke: var(--muted); stroke-dasharray: 5 5; }
+.bars circle.series-low { fill: var(--pricing); }
+.bars circle.series-typical { fill: var(--text); }
+.bars circle.series-chance { fill: var(--muted); }
+
+.live svg.curves { cursor: pointer; touch-action: pan-y; }
+
+.key .swatch[class*="state-"], .calculator .swatch { border-color: var(--state); }
+.key .swatch.dashed, .calculator .swatch.dashed { border-top-style: dashed; }
+.swatch.series-low { border-color: var(--pricing); }
+.swatch.series-typical { border-color: var(--text); }
+.swatch.series-chance { border-color: var(--muted); border-top-style: dashed; }
+
+.calculator {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--accent);
+  border-radius: 0.375rem;
+}
+
+.calculator .swatch {
+  display: inline-block;
+  width: 18px;
+  margin-right: 0.5rem;
+  border-top-width: 3px;
+  border-top-style: solid;
+  vertical-align: middle;
+}
+
+.sliders { display: grid; gap: 1rem; margin-bottom: 1rem; }
+.sliders label { display: flex; justify-content: space-between; gap: 1rem; }
+.sliders output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sliders input { width: 100%; min-height: 2.75rem; accent-color: var(--accent); }
+
+@media (min-width: 45rem) {
+  .sliders { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}

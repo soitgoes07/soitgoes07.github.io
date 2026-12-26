@@ -1,0 +1,542 @@
+{
+ "contract": "XE3589",
+ "file": "washington/tabulations/2025-02/Contracts-bidtabulation-21W031.pdf",
+ "chosen_because": "the older sideways layout; four bidders over two sets of pages, one marked rejected; also in a bid history",
+ "confirmed_by_owner": "2026-12-26",
+ "source": "drafted from WSDOT's PDF with a second reader; column 0 is the engineer's estimate",
+ "about": {
+  "job": "21W031",
+  "opened": "Feb 26 2025",
+  "contract": "XE3589",
+  "awarded": "Mar 11 2025",
+  "counties": "KITSAP"
+ },
+ "bidders": {
+  "1": {
+   "name": "AMERICAN CONSTRUCTION CO., INC",
+   "contractor_number": "026000"
+  },
+  "2": {
+   "name": "MANSON CONSTRUCTION CO.",
+   "contractor_number": "518000"
+  },
+  "4": {
+   "name": "IMCO GENERAL CONSTRUCTION, INC",
+   "contractor_number": "394950"
+  },
+  "3": {
+   "name": "ORION MARINE CONTRACTORS, INC.",
+   "contractor_number": "100767"
+  }
+ },
+ "rejected": [
+  "3"
+ ],
+ "items": {
+  "1": {
+   "name": "MOBILIZATION",
+   "page": 1,
+   "section": "PREPARATION",
+   "prices": {},
+   "amounts": {
+    "0": "281274.00",
+    "1": "200000.00",
+    "2": "250000.00",
+    "4": "440000.00",
+    "3": "462000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "2": {
+   "name": "REMOVAL OF STRUCTURES AND OBSTRUCTIONS",
+   "page": 1,
+   "section": "PREPARATION",
+   "prices": {},
+   "amounts": {
+    "0": "50000.00",
+    "1": "80000.00",
+    "2": "111000.00",
+    "4": "363000.00",
+    "3": "95000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "3": {
+   "name": "EPOXY-COATED ST. REINF. BAR",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "3.5000",
+    "1": "7.5000",
+    "2": "7.5000",
+    "4": "2.6000",
+    "3": "4.0000"
+   },
+   "amounts": {
+    "0": "14945.00",
+    "1": "32025.00",
+    "2": "32025.00",
+    "4": "11102.00",
+    "3": "17080.00"
+   },
+   "unit": "LB.",
+   "quantity": "4270.0000"
+  },
+  "4": {
+   "name": "CONC. CLASS 4000 FOR DIAPHRAGM",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "3000.0000",
+    "1": "1200.0000",
+    "2": "995.0000",
+    "4": "5110.0000",
+    "3": "4500.0000"
+   },
+   "amounts": {
+    "0": "60600.00",
+    "1": "24240.00",
+    "2": "20099.00",
+    "4": "103222.00",
+    "3": "90900.00"
+   },
+   "unit": "C.Y.",
+   "quantity": "20.2000"
+  },
+  "5": {
+   "name": "FURNISHING STEEL PILE TIP OR SHOE - 30 IN. DIAM.",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "1500.0000",
+    "1": "1400.0000",
+    "2": "1250.0000",
+    "4": "1750.0000",
+    "3": "1500.0000"
+   },
+   "amounts": {
+    "0": "18000.00",
+    "1": "16800.00",
+    "2": "15000.00",
+    "4": "21000.00",
+    "3": "18000.00"
+   },
+   "unit": "EACH",
+   "quantity": "12.0000"
+  },
+  "6": {
+   "name": "FURNISHING STEEL PILE TIP OR SHOE - 36 IN. DIAM.",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "2000.0000",
+    "1": "1800.0000",
+    "2": "1600.0000",
+    "4": "2180.0000",
+    "3": "1900.0000"
+   },
+   "amounts": {
+    "0": "12000.00",
+    "1": "10800.00",
+    "2": "9600.00",
+    "4": "13080.00",
+    "3": "11400.00"
+   },
+   "unit": "EACH",
+   "quantity": "6.0000"
+  },
+  "7": {
+   "name": "FURNISHING ST. PILING 30 IN. DIAM. , T = 1 IN.",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "450.0000",
+    "1": "475.0000",
+    "2": "475.0000",
+    "4": "520.0000",
+    "3": "500.0000"
+   },
+   "amounts": {
+    "0": "637200.00",
+    "1": "672600.00",
+    "2": "672600.00",
+    "4": "736320.00",
+    "3": "708000.00"
+   },
+   "unit": "L.F.",
+   "quantity": "1416.0000"
+  },
+  "8": {
+   "name": "FURNISHING ST. PILING 36 IN. DIAM. , T = 1 IN.",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "700.0000",
+    "1": "550.0000",
+    "2": "560.0000",
+    "4": "600.0000",
+    "3": "600.0000"
+   },
+   "amounts": {
+    "0": "371700.00",
+    "1": "292050.00",
+    "2": "297360.00",
+    "4": "318600.00",
+    "3": "318600.00"
+   },
+   "unit": "L.F.",
+   "quantity": "531.0000"
+  },
+  "9": {
+   "name": "DRIVING ST. PILE 30 IN. DIAM.",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "9000.0000",
+    "1": "9000.0000",
+    "2": "15000.0000",
+    "4": "46000.0000",
+    "3": "20000.0000"
+   },
+   "amounts": {
+    "0": "108000.00",
+    "1": "108000.00",
+    "2": "180000.00",
+    "4": "552000.00",
+    "3": "240000.00"
+   },
+   "unit": "EACH",
+   "quantity": "12.0000"
+  },
+  "10": {
+   "name": "DRIVING ST. PILE 36 IN. DIAM.",
+   "page": 1,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "10000.0000",
+    "1": "5000.0000",
+    "2": "15000.0000",
+    "4": "39000.0000",
+    "3": "15000.0000"
+   },
+   "amounts": {
+    "0": "60000.00",
+    "1": "30000.00",
+    "2": "90000.00",
+    "4": "234000.00",
+    "3": "90000.00"
+   },
+   "unit": "EACH",
+   "quantity": "6.0000"
+  },
+  "11": {
+   "name": "STRUCTURAL STEEL - DOLPHINS",
+   "page": 2,
+   "section": "STRUCTURE",
+   "prices": {},
+   "amounts": {
+    "0": "1128000.00",
+    "1": "975000.00",
+    "2": "1090000.00",
+    "4": "659000.00",
+    "3": "950000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "12": {
+   "name": "CHAIN AND HARDWARE - DOLPHINS",
+   "page": 2,
+   "section": "STRUCTURE",
+   "prices": {},
+   "amounts": {
+    "0": "20000.00",
+    "1": "40000.00",
+    "2": "20000.00",
+    "4": "94000.00",
+    "3": "40000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "13": {
+   "name": "MARINE FENDER TYPE 1",
+   "page": 2,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "7000.0000",
+    "1": "10000.0000",
+    "2": "4900.0000",
+    "4": "16000.0000",
+    "3": "10000.0000"
+   },
+   "amounts": {
+    "0": "42000.00",
+    "1": "60000.00",
+    "2": "29400.00",
+    "4": "96000.00",
+    "3": "60000.00"
+   },
+   "unit": "EACH",
+   "quantity": "6.0000"
+  },
+  "14": {
+   "name": "UHMW POLYETHYLENE RUBBING FACE FOR DOLPHINS",
+   "page": 2,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "16000.0000",
+    "1": "14000.0000",
+    "2": "22000.0000",
+    "4": "23000.0000",
+    "3": "20000.0000"
+   },
+   "amounts": {
+    "0": "96000.00",
+    "1": "84000.00",
+    "2": "132000.00",
+    "4": "138000.00",
+    "3": "120000.00"
+   },
+   "unit": "EACH",
+   "quantity": "6.0000"
+  },
+  "15": {
+   "name": "TEMPORARY INDICATOR PILE",
+   "page": 2,
+   "section": "STRUCTURE",
+   "prices": {
+    "0": "10000.0000",
+    "1": "10000.0000",
+    "2": "10000.0000",
+    "4": "118000.0000",
+    "3": "30000.0000"
+   },
+   "amounts": {
+    "0": "20000.00",
+    "1": "20000.00",
+    "2": "20000.00",
+    "4": "236000.00",
+    "3": "60000.00"
+   },
+   "unit": "EACH",
+   "quantity": "2.0000"
+  },
+  "16": {
+   "name": "FURNISH BUBBLE CURTAIN SYSTEM",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "40000.00",
+    "1": "10000.00",
+    "2": "16000.00",
+    "4": "46000.00",
+    "3": "50000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "17": {
+   "name": "BUBBLE CURTAIN",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {
+    "0": "2000.0000",
+    "1": "1500.0000",
+    "2": "1000.0000",
+    "4": "2950.0000",
+    "3": "4000.0000"
+   },
+   "amounts": {
+    "0": "36000.00",
+    "1": "27000.00",
+    "2": "18000.00",
+    "4": "53100.00",
+    "3": "72000.00"
+   },
+   "unit": "EACH",
+   "quantity": "18.0000"
+  },
+  "18": {
+   "name": "MARINE LANTERN",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {
+    "0": "2700.0000",
+    "1": "2000.0000",
+    "2": "3000.0000",
+    "4": "5025.0000",
+    "3": "5500.0000"
+   },
+   "amounts": {
+    "0": "5400.00",
+    "1": "4000.00",
+    "2": "6000.00",
+    "4": "10050.00",
+    "3": "11000.00"
+   },
+   "unit": "EACH",
+   "quantity": "2.0000"
+  },
+  "19": {
+   "name": "BIRD DETERRENT SYSTEM",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "5400.00",
+    "1": "25000.00",
+    "2": "15000.00",
+    "4": "20000.00",
+    "3": "25000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "20": {
+   "name": "STRUCTURE SURVEYING",
+   "page": 2,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "6000.00",
+    "1": "10000.00",
+    "2": "20000.00",
+    "4": "30000.00",
+    "3": "50000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "21": {
+   "name": "FORCE ACCOUNT REMOVAL OF OBSTRUCTIONS",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "2500.00",
+    "1": "2500.00",
+    "2": "2500.00",
+    "4": "2500.00",
+    "3": "2500.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "22": {
+   "name": "FORCE ACCOUNT BEACH CLEANUP MITIGATION",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "20000.00",
+    "1": "20000.00",
+    "2": "20000.00",
+    "4": "20000.00",
+    "3": "20000.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "23": {
+   "name": "REIMBURSEMENT FOR THIRD PARTY DAMAGE",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "5.00",
+    "1": "5.00",
+    "2": "5.00",
+    "4": "5.00",
+    "3": "5.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "24": {
+   "name": "MINOR CHANGE",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "-2.00",
+    "1": "-2.00",
+    "2": "-2.00",
+    "4": "-2.00",
+    "3": "-2.00"
+   },
+   "unit": "CALC",
+   "quantity": ""
+  },
+  "25": {
+   "name": "AGGREGATE COMPLIANCE PRICE ADJUSTMENT",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "-2.00",
+    "1": "-2.00",
+    "2": "-2.00",
+    "4": "-2.00",
+    "3": "-2.00"
+   },
+   "unit": "CALC",
+   "quantity": ""
+  },
+  "26": {
+   "name": "SPCC PLAN",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "5000.00",
+    "1": "5000.00",
+    "2": "2000.00",
+    "4": "6880.00",
+    "3": "5000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  },
+  "27": {
+   "name": "REIMB. FOR PROTECTED SPECIES MONITORING SUSPENSION",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "5000.00",
+    "1": "5000.00",
+    "2": "5000.00",
+    "4": "5000.00",
+    "3": "5000.00"
+   },
+   "unit": "EST.",
+   "quantity": ""
+  },
+  "28": {
+   "name": "PROTECTED SPECIES MONITORING",
+   "page": 3,
+   "section": "OTHER ITEMS",
+   "prices": {},
+   "amounts": {
+    "0": "46000.00",
+    "1": "120000.00",
+    "2": "45000.00",
+    "4": "191145.00",
+    "3": "125000.00"
+   },
+   "unit": "L.S.",
+   "quantity": ""
+  }
+ },
+ "totals": {
+  "0": "3091020.00",
+  "1": "2874016.00",
+  "2": "3118585.00",
+  "4": "4400000.00",
+  "3": "3646481.00"
+ }
+}

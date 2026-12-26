@@ -1,5 +1,7 @@
 [
-  {"id": "pricing", "heading": "Pricing", "on": false, "page": "", "summary": "", "link_text": ""},
+  {"id": "pricing", "heading": "Pricing", "on": true, "page": "pricing.html",
+   "summary": "What does it cost to win? {{pricing:finding|text}}",
+   "link_text": "Try the calculator and see the data checks"},
   {"id": "fpa", "heading": "FP&A", "on": true, "page": "change-orders.html",
    "summary": "On budget, compared with what? {{changes:finding|text}}",
    "link_text": "See the charts, the budgets and the data checks"},

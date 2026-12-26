@@ -1,5 +1,5 @@
-/* The change-order page: the fiscal-year picker, and details on hover, tap or focus. No library.
-   Every year's charts are already in the page, so nothing is loaded or redrawn here. */
+/* The change-order and pricing pages: the picker, and details on hover, tap or focus. No library.
+   Every year's (or group's) charts are already in the page, so nothing is loaded or redrawn here. */
 "use strict";
 
 const ChangeOrders = (() => {
