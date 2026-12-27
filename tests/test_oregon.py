@@ -505,6 +505,17 @@ def test_golden_lines_add_up_to_every_printed_total(path):
         assert sum(sums.values()) == Decimal(golden["contract_totals"][rank]) == Decimal(bidder["total"])
 
 
+def test_the_drift_alarm_asks_for_a_look_and_holds_nothing_up():
+    """The ranges Aaron approved on Dec 27, 2026."""
+    assert co.BANDS == {"contracts": (44, 112), "bids_per_contract": (2.6, 6.3), "rows_per_bid": (55.6, 112.3)} and len(co.UNITS) == 18
+    year = dict(year="2025", contracts=70, bids_per_contract=4.0, rows_per_bid=80.0)
+    alarm = lambda *years, unit="TON": co.drift({"bid_items": pd.DataFrame({"unit": [unit]})}, pd.DataFrame([year | y for y in years]))
+    assert alarm({}, {"year": "2026", "contracts": 3}).status == "PASS"             # the newest year has just begun
+    assert alarm({"contracts": 3}, {"year": "2026"}).status == alarm({"rows_per_bid": 120.0}).status == alarm({"contracts": 113}).status == "ALERT"
+    assert "new unit FURLONG" in alarm({}, unit="FURLONG").detail
+    assert co.load_status([alarm({"contracts": 113})]) == "passed"
+
+
 def test_a_new_draft_can_only_add_fields():
     old = {"confirmed_by_owner": "2026-12-26", "items": {"0010": {"item": "A", "quantity": "1.000"}}}
     new = {"confirmed_by_owner": None, "items": {"0010": {"item": "A", "quantity": "1.000", "unit": "EACH"}}, "sections": {}}

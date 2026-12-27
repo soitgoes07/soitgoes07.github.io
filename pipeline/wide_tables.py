@@ -25,54 +25,59 @@ OUT = CLEAN / "wide"
 GUIDE = Path("data/changes/wide")
 CENT = Decimal("0.01")
 
-# column: (what it holds, Texas column, Oregon column, Washington column). A name in brackets is ours, worked out here.
+# column: (what it holds, Texas column, Oregon column, Washington column, Tennessee column). A name in brackets is ours, worked out here.
 COLUMNS = {
-    "state": ("TX, OR or WA", "[state]", "[state]", "[state]"),
-    "opening_id": ("one bid opening; a Texas contract can be opened twice", "letting_id", "contract", "contract"),
-    "contract": ("the state's contract number", "contract", "contract", "contract"),
-    "opened": ("date bids were opened", "let_date", "contracts.listed_opened", "contracts.opened"),
-    "work": ("Construction or Maintenance; blank where the state doesn't say", "work", "", ""),
-    "place": ("Texas district or division; county or counties elsewhere", "district_division", "contracts.counties", "contracts.counties"),
-    "project": ("project name", "project_name", "contracts.project", "contracts.title"),
-    "bidder_id": ("the state's number for the bidder", "", "bidders.vendor_id", "bidders.vendor_id"),
-    "bidder": ("contractor's name", "vendor", "bidders.bidder", "bidders.bidder"),
-    "rank": ("1 is the lowest bid; blank for a rejected bidder Washington doesn't rank", "bid_rank_sequence_number", "rank", "bidders.rank"),
-    "bid_total": ("the bidder's total as the state gives it; repeats on every row, so never add it up", "bid_total_amount", "bidders.total", "bidders.total"),
-    "joint_bid": ("True when two contractors share this bid, so its prices appear once under each name; blank where the state doesn't say", "[bids.flag_joint]", "", ""),
-    "section": ("section of the bid form", "", "section", "section"),
-    "line": ("line on the bid form", "item_sequence", "line", "line"),
-    "alternate": ("the state's code for an alternate item; Washington prints BASE for the main job", "alternative_bid_code", "alt", "part"),
-    "item": ("the state's item code; codes don't match between states; blank where the state prints none", "bid_code", "item", ""),
-    "item_name": ("the state's name for the item", "bid_item_description", "description", "description"),
-    "unit": ("unit of measure as the state writes it", "measurement_unit", "unit", "unit"),
-    "standard_unit": ("the same unit in plain words; blank where we haven't confirmed the meaning", "[UNITS]", "[UNITS]", "[UNITS]"),
-    "price_covers": ("one unit, or the whole line when the state prints a lump sum", "[always one unit]", "[lump_sum]", "[lump_sum]"),
-    "quantity": ("quantity", "bid_item_quantity", "quantity", "quantity"),
-    "unit_price": ("price; see price_covers", "bid_item_unit_price_amount", "unit_price", "unit_price"),
-    "amount": ("price for the line; Texas is quantity x price, rounded to the cent by us", "extension_rounded", "amount", "amount"),
-    "counts_in_total": ("False for Texas time lines and for alternates not chosen", "[flag_time_line, flag_unselected_alternate]", "[always True]", "[part, bidders.total_covers]"),
-    "estimate_unit_price": ("engineer's estimate for one unit, or for the whole line; see price_covers", "engineer_s_estimate_unit", "", "estimate_items.unit_price"),
-    "estimate_total": ("engineer's estimate for the whole job; repeats on every row, so never add it up", "lettings.sealed_estimate", "", "contracts.estimate"),
-    "flags": ("our warnings about the row or its contract; rejected_bid marks a bid the state rejected", "[flag_ columns]", "[flag_ columns]", "[flag_ columns, rejected]"),
-    "raw_file": ("file it came from", "raw_file", "raw_file", "raw_file"),
-    "raw_place": ("Texas: line in that file. Oregon and Washington: page of the PDF", "raw_line", "page", "page")}
+    "state": ("TX, OR, WA or TN", "[state]", "[state]", "[state]", "[state]"),
+    "opening_id": ("one bid opening; a Texas or Tennessee contract can be opened twice", "letting_id", "contract", "contract", "[contract, opened]"),
+    "contract": ("the state's contract number", "contract", "contract", "contract", "contract"),
+    "opened": ("date bids were opened", "let_date", "contracts.listed_opened", "contracts.opened", "opened"),
+    "work": ("Construction or Maintenance; blank where the state doesn't say", "work", "", "", ""),
+    "place": ("Texas district or division; county or counties elsewhere", "district_division", "contracts.counties", "contracts.counties", "contracts.counties"),
+    "project": ("project name", "project_name", "contracts.project", "contracts.title", "contracts.description"),
+    "bidder_id": ("the state's number for the bidder", "", "bidders.vendor_id", "bidders.vendor_id", ""),
+    "bidder": ("contractor's name", "vendor", "bidders.bidder", "bidders.bidder", "bidder"),
+    "rank": ("1 is the lowest bid; blank for a rejected bidder Washington doesn't rank", "bid_rank_sequence_number", "rank", "bidders.rank", "bidders.rank"),
+    "bid_total": ("the bidder's total as the state gives it, without the value of time on a Tennessee cost plus time job; repeats on every row, so never add it up", "bid_total_amount", "bidders.total", "bidders.total", "bidders.cost"),
+    "joint_bid": ("True when two contractors share this bid, so its prices appear once under each name; blank where the state doesn't say", "[bids.flag_joint]", "", "", ""),
+    "section": ("section of the bid form", "", "section", "section", "category"),
+    "line": ("line on the bid form", "item_sequence", "line", "line", "line"),
+    "alternate": ("the state's code for an alternate item; Washington prints BASE for the main job", "alternative_bid_code", "alt", "part", ""),
+    "item": ("the state's item code; codes don't match between states; blank where the state prints none", "bid_code", "item", "", "item"),
+    "item_name": ("the state's name for the item", "bid_item_description", "description", "description", "description"),
+    "unit": ("unit of measure as the state writes it", "measurement_unit", "unit", "unit", "unit"),
+    "standard_unit": ("the same unit in plain words; blank where we haven't confirmed the meaning", "[UNITS]", "[UNITS]", "[UNITS]", "[UNITS]"),
+    "price_covers": ("one unit, or the whole line when the state prints a lump sum", "[always one unit]", "[lump_sum]", "[lump_sum]", "[always one unit]"),
+    "quantity": ("quantity", "bid_item_quantity", "quantity", "quantity", "quantity"),
+    "unit_price": ("price; see price_covers", "bid_item_unit_price_amount", "unit_price", "unit_price", "unit_price"),
+    "amount": ("price for the line; Texas is quantity x price, rounded to the cent by us", "extension_rounded", "amount", "amount", "amount"),
+    "counts_in_total": ("False for Texas time lines and for alternates not chosen or not priced", "[flag_time_line, flag_unselected_alternate]", "[always True]", "[part, bidders.total_covers]", "priced"),
+    "estimate_unit_price": ("engineer's estimate for one unit, or for the whole line; see price_covers", "engineer_s_estimate_unit", "", "estimate_items.unit_price", ""),
+    "estimate_total": ("engineer's estimate for the whole job; repeats on every row, so never add it up", "lettings.sealed_estimate", "", "contracts.estimate", "contracts.estimate"),
+    "flags": ("our warnings about the row or its contract; rejected_bid marks a bid the state rejected", "[flag_ columns]", "[flag_ columns]", "[flag_ columns, rejected]", "[flag_ columns, time_bid, left_out_bidders, rejected]"),
+    "raw_file": ("file it came from", "raw_file", "raw_file", "raw_file", "raw_file"),
+    "raw_place": ("Texas: line in that file. Elsewhere: page of the PDF", "raw_line", "page", "page", "page")}
 # Only units whose meaning is plain. The rest stay blank until their definitions are looked up.
 UNITS = {"EA": "each", "EACH": "each", "LF": "foot", "FOOT": "foot", "SY": "square yard", "SQYD": "square yard", "SF": "square foot",
          "SQFT": "square foot", "CY": "cubic yard", "CUYD": "cubic yard", "CF": "cubic foot", "CUFT": "cubic foot", "TON": "ton",
          "LB": "pound", "GAL": "gallon", "HR": "hour", "HOUR": "hour", "DAY": "day", "AC": "acre", "ACRE": "acre", "MI": "mile",
          "MILE": "mile", "LS": "lump sum", "LUMP": "lump sum", "L.F.": "foot", "S.Y.": "square yard", "S.F.": "square foot",
          "C.Y.": "cubic yard", "C.F.": "cubic foot", "LB.": "pound", "GAL.": "gallon", "MI.": "mile", "L.S.": "lump sum", "WEEK": "week",
-         "PAIR": "pair"}
+         "PAIR": "pair", "V.F.": "vertical foot", "STA.": "station (100 feet)", "MBFM": "thousand board feet", "DOLL": "dollar"}
 UNCONFIRMED = {"MO", "STA", "TGL", "CYC", "BAG", "LMI", "$/D", "VF", "TF", "SQ", "MG", "MBF", "DOL", "FBM", "MFBM", "MGAL",
-               "CALC", "CM", "CRHR", "EST.", "HUND", "L.M.", "MBM", "MO.", "T.F.", "UNIT"}
+               "CALC", "CM", "CRHR", "EST.", "HUND", "L.M.", "MBM", "MO.", "T.F.", "UNIT",
+               "CYCL", "M.G."}
 KEYS = {"lettings": ["letting_id"], "contracts": ["contract"], "bidders": ["contract", "rank"]}       # what each table has once
 WASHINGTON_KEYS = KEYS | {"bidders": ["contract", "bid_no"], "estimate_items": ["contract", "line"]}         # some rejected bidders have no rank
+TENNESSEE_KEYS = {"contracts": ["contract", "opened"], "bidders": ["contract", "opened", "bidder"]}
 STATES = {"texas": dict(code="TX", tables=["bid_items", "lettings", "bids"], source=1, row=["raw_file", "raw_line"], place=["raw_file", "raw_place"]),
           "oregon": dict(code="OR", tables=["bid_items", "bidders", "contracts"], source=2, row=["contract", "rank", "section", "line"],
                          place=["contract", "rank", "section", "line"]),
           "washington": dict(code="WA", tables=["bid_items", "bidders", "contracts", "estimate_items", "part_totals"], source=3, keys=WASHINGTON_KEYS,
                              row=["contract", "bid_no", "line"], place=["contract", "bidder_id", "line"],
-                             id=(["contract", "bid_no"], "bidders", "vendor_id"))}
+                             id=(["contract", "bid_no"], "bidders", "vendor_id")),
+          "tennessee": dict(code="TN", tables=["bid_items", "bidders", "contracts"], source=4, keys=TENNESSEE_KEYS,
+                            row=["contract", "opened", "bidder", "line"], place=["contract", "opened", "bidder", "line"])}
+TOTALS_ONLY = ["opening_id", "contract", "opened", "place", "bidder", "bid_total", "why", "raw_file"]
 
 
 def read(path):
@@ -91,10 +96,10 @@ def look_up(rows, table, keys, column):
     return found.values
 
 
-def flags(rows, contracts, key, skip=()):
+def flags(rows, contracts, keys, skip=()):
     """Names of the flags that are True, contract's first, joined with semicolons."""
     out = pd.Series("", rows.index)
-    columns = [(c, look_up(rows, contracts, [key], c)) for c in contracts if c.startswith("flag_")]
+    columns = [(c, look_up(rows, contracts, keys, c)) for c in contracts if c.startswith("flag_")]
     columns += [(c, rows[c].values) for c in rows if c.startswith("flag_")]
     for name, values in columns:
         if name not in skip:
@@ -123,14 +128,14 @@ def texas(t):
     outside = (rows.flag_time_line == "True") | (rows.flag_unselected_alternate == "True")
     return layout("TX", rows, 1, t, {
         "joint_bid": look_up(rows, joint, ["letting_id", "bid_rank_sequence_number"], "flag_joint"), "price_covers": "one unit",
-        "counts_in_total": outside.map({True: "False", False: "True"}), "flags": flags(rows, t["lettings"], "letting_id")})
+        "counts_in_total": outside.map({True: "False", False: "True"}), "flags": flags(rows, t["lettings"], ["letting_id"])})
 
 
 def oregon(t):
     rows = t["bid_items"].reset_index(drop=True)
     return layout("OR", rows, 2, t, {
         "price_covers": rows.lump_sum.map({"True": "whole line", "False": "one unit"}), "counts_in_total": "True",
-        "flags": flags(rows, t["contracts"], "contract")})
+        "flags": flags(rows, t["contracts"], ["contract"])})
 
 
 def washington(t):
@@ -139,11 +144,36 @@ def washington(t):
     bidder = lambda column: look_up(rows, t["bidders"], WASHINGTON_KEYS["bidders"], column)
     covered = {text: set(text.split(" + ")) for text in t["bidders"].total_covers.unique()}
     counts = [covers == "ALL" or part in covered[covers] for part, covers in zip(rows.part, bidder("total_covers"))]
-    notes = flags(rows, t["contracts"], "contract")
+    notes = flags(rows, t["contracts"], ["contract"])
     rejected = pd.Series(bidder("rejected") == "True", rows.index)
     return layout("WA", rows, 3, t, {
         "price_covers": rows.lump_sum.map({"True": "whole line", "False": "one unit"}), "counts_in_total": pd.Series(counts).map({True: "True", False: "False"}),
         "flags": notes.where(~rejected, (notes + "; rejected_bid").str.removeprefix("; "))}, WASHINGTON_KEYS)
+
+
+def opening(table):
+    return table.contract + "_" + table.opened
+
+
+def tennessee(t):
+    """bid_total is the price of the items, so on a cost plus time job it leaves out the value of time. rank is still TDOT's order, on both."""
+    rows, contracts = t["bid_items"].reset_index(drop=True), t["contracts"]
+    contracts = contracts.assign(flag_time_bid=contracts.time_bid, flag_bid_left_out=(contracts.left_out_bidders != "0").map(str))
+    notes = flags(rows, contracts, TENNESSEE_KEYS["contracts"])
+    rejected = pd.Series(look_up(rows, t["bidders"], TENNESSEE_KEYS["bidders"], "rejected") == "True", rows.index)
+    return layout("TN", rows, 4, t, {"opening_id": opening(rows).values, "price_covers": "one unit",
+                                     "flags": notes.where(~rejected, (notes + "; rejected_bid").str.removeprefix("; "))}, TENNESSEE_KEYS)
+
+
+def totals_only(t):
+    """Tennessee's bids that have a total but no item prices, so they can't be in the wide table: rejected ones, and ones TDOT leaves out
+    of its Summary of Bids. They go in a file of their own, so nothing is lost and the page can count them."""
+    bids, priced = t["bidders"], pd.MultiIndex.from_frame(t["bid_items"][TENNESSEE_KEYS["bidders"]].drop_duplicates())
+    alone = bids[~pd.MultiIndex.from_frame(bids[TENNESSEE_KEYS["bidders"]]).isin(priced)].reset_index(drop=True)
+    why = alone.rejected.map({"True": "rejected_bid", "False": ""}).where(alone.left_out != "True", "bid_left_out")
+    if (why == "").any():
+        raise ParseError(f"tennessee: {(why == '').sum()} bids have no item prices and no reason")
+    return alone.assign(opening_id=opening(alone), place=look_up(alone, t["contracts"], TENNESSEE_KEYS["contracts"], "counties"), bid_total=alone.total, why=why)[TOTALS_ONLY]
 
 
 def bid_totals(wide):
@@ -227,13 +257,17 @@ def main():
             wide, misses = save(state, globals()[state](tables), tables)
         except ParseError as e:
             sys.exit(f"FAILED, nothing replaced: {e}")
+        if state == "tennessee":
+            alone = totals_only(tables)
+            write_table((OUT / f"{state}_totals_only.csv.gz", alone))
+            print(f"{state}: {len(alone)} more bids have only a total: " + ", ".join(f"{n} {why}" for why, n in alone.why.value_counts().items()))
         copied = sum(not c[spec["source"]].startswith("[") for c in COLUMNS.values())
         bids = wide[["opening_id", "bidder"]].drop_duplicates().shape[0]
         print(f"{state}: {len(wide):,} rows, {wide.opening_id.nunique():,} openings, {bids:,} bids; {copied * len(wide):,} copied values "
               f"checked, 0 differ; {bids - len(misses):,} of {bids:,} bids add up to the printed total, {len(misses)} already reported")
         counts.append(wide.groupby(["state", "unit", "standard_unit"]).size().rename("rows").reset_index())
     GUIDE.mkdir(parents=True, exist_ok=True)
-    guide = pd.DataFrame([(n, *c) for n, c in COLUMNS.items()], columns=["column", "meaning", "texas_source", "oregon_source", "washington_source"])
+    guide = pd.DataFrame([(n, *c) for n, c in COLUMNS.items()], columns=["column", "meaning", "texas_source", "oregon_source", "washington_source", "tennessee_source"])
     guide.to_csv(GUIDE / "column_guide.csv", index=False)
     pd.concat(counts).sort_values(["standard_unit", "state", "unit"]).to_csv(GUIDE / "units.csv", index=False)
 

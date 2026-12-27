@@ -34,7 +34,8 @@ TOP_ITEMS = 3
 NOT_AN_ESTIMATE = {"placeholder_estimate"}                                                          # rows
 UNSURE_ESTIMATE = {"estimate_sum_differs", "estimate_quantity_differs", "zero_estimate"}            # whole openings
 DOUBTFUL = {"rebid_later", "same_bidders_and_items", "sealed_estimates_disagree",                   # whole openings
-            "item_number_skipped", "history_differs", "rejections_differ", "pages_left_out"}
+            "item_number_skipped", "history_differs", "rejections_differ", "pages_left_out", "bid_left_out", "not_lowest"}
+UNLIKE_ESTIMATE = {"time_bid"}  # whole openings: the state doesn't say whether its estimate includes the value of time, so the two aren't compared
 REJECTED = "rejected_bid"       # a state that lists rejected bids marks them with this flag. They count as bidders, but never set a price
 USED = ["state", "opening_id", "opened", "work", "place", "bidder", "rank", "bid_total", "joint_bid", "item", "item_name", "unit",
         "price_covers", "quantity", "amount", "counts_in_total", "estimate_unit_price", "estimate_total", "flags"]
@@ -60,6 +61,20 @@ def read_state(state, folder=CLEAN):
     if not path.is_file():
         raise LayoutError(f"{state.name}: {path.name} isn't in {folder}")
     return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+def read_totals_only(state, folder=CLEAN):
+    """Bids the state gives only a total for, so they aren't in its wide table. None for most states."""
+    path = folder / f"{state.file}_totals_only.csv.gz"
+    return pd.read_csv(path, dtype=str, keep_default_na=False) if path.is_file() else None
+
+
+def rejected_outside(state, alone, jobs):
+    """(rejected bids, jobs where every bid was rejected) among those. They belong in the counts, though they can't set a price."""
+    if alone is None:
+        return 0, 0
+    gone = alone[(alone.why == REJECTED) & (alone.opened >= state.since)]
+    return len(gone), len(set(gone.opening_id) - set(jobs.index))
 
 
 def prepare(state, wide):
@@ -88,6 +103,7 @@ def prepare(state, wide):
             rows[c] = pd.to_numeric(rows[c].where(rows[c] != ""))
     except ValueError as e:
         stop(f"a value isn't a number: {e}")
+    rows["estimate_total"] = rows.estimate_total.mask(has_flag(rows, UNLIKE_ESTIMATE))
     if not (rows.bid_total > 0).all():
         stop("a bid total is zero, negative or blank")
     if (rows.groupby(["opening_id", "bidder"]).bid_total.nunique() > 1).any():
@@ -299,7 +315,7 @@ def estimate_summary(state, rows, bids, jobs):
         out["items"] = item_ranking(state, lines) | {"jobs": lines.opening_id.nunique(), "unsure": unsure}
         out["painting"] = painting(state, lines, have) if state.painting else None
     ready = have.assign(kind=have.get("kind", pd.Series("", have.index)).fillna("unknown"))
-    if len(ready) >= MIN_ADJUST and {REFERENCE, MANY} <= set(k):
+    if len(ready) >= MIN_ADJUST and min((k == REFERENCE).sum(), (k == MANY).sum()) >= MIN_ITEM_JOBS:
         out["adjusted"] = {"lowest": adjusted(ready, "low"), "typical": adjusted(ready, "typical")}
     return out
 
@@ -318,12 +334,13 @@ def downloaded(state):
     return max(dates)
 
 
-def one_state(state, wide):
+def one_state(state, wide, alone=None):
     """(facts about the state, {group: summary}, {group: estimate summary}, [groups with too few jobs])"""
     rows = prepare(state, wide)
     bids = bids_of(rows)
     jobs = jobs_of(bids)
     stood = rows[~rows.rejected]
+    outside, outside_jobs = rejected_outside(state, alone, jobs)
     doubt = doubtful(stood)
     groups, estimates, waiting = {}, {}, []
     for group in state.groups:
@@ -337,18 +354,18 @@ def one_state(state, wide):
             estimates[group.key] = found
     facts = {"name": state.name, "agency": state.agency, "first_day": jobs.opened.min(), "last_day": jobs.opened.max(),
              "since": state.since, "why_since": state.why_since, "leave_out": [{"contract": k, "why": v} for k, v in state.leave_out.items()],
-             "estimates": int((jobs.estimate > 1).sum()), "bids": len(bids), "rejected": int(bids.rejected.sum()),
-             "all_rejected": rows.opening_id.nunique() - len(jobs),
+             "estimates": int((jobs.estimate > 1).sum()), "bids": len(bids) + outside, "rejected": int(bids.rejected.sum()) + outside,
+             "all_rejected": rows.opening_id.nunique() - len(jobs) + outside_jobs,
              "point_out": [{"text": text, "jobs": int(rows.opening_id[has_flag(rows, {flag})].nunique())} for flag, text in state.point_out.items()]}
     return facts, groups, estimates, waiting
 
 
-def compute(states=STATES, read=read_state, results=check_results, when=downloaded):
+def compute(states=STATES, read=read_state, results=check_results, when=downloaded, alone=read_totals_only):
     summary = {"meta": {"raise": RAISE, "margin": MARGIN, "step": STEP, "top": TOP, "min_jobs": MIN_JOBS, "min_item_jobs": MIN_ITEM_JOBS,
                         "many": MANY, "reference": REFERENCE, "top_items": TOP_ITEMS, "draws": DRAWS, "confidence": 0.95},
                "states": {}, "groups": {}, "estimates": {}, "waiting": []}
     for state in states:
-        facts, groups, estimates, waiting = one_state(state, read(state))
+        facts, groups, estimates, waiting = one_state(state, read(state), alone(state))
         summary["states"][state.key] = facts | {"downloaded": when(state)} | results(state)
         summary["groups"] |= groups
         summary["estimates"] |= estimates

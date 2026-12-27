@@ -1,0 +1,795 @@
+{
+ "contract": "CNZ317",
+ "letting": "2025-12-05",
+ "why": "three bidders and a set of alternates",
+ "source": "drafted with pypdfium2, not the pipeline's reader",
+ "confirmed_by_owner": "2026-12-27",
+ "about": {
+  "counties": "WILSON COUNTY",
+  "call": "058",
+  "project": "NH-I-840(27),95I840-F8-003",
+  "description": "THE RESURFACING ON I-840 FROM THE RUTHERFORD COUNTY LINE (L.M. 0.00) TO NEAR STEWARTS FERRY PIKE (L.M. 4.80).",
+  "length": "4.800 MILES",
+  "completion": "ON OR BEFORE OCTOBER 31, 2026",
+  "pages": [
+   444,
+   452
+  ]
+ },
+ "totals": {
+  "Wiregrass Construction Company, Inc": "5682854.23",
+  "Vulcan Construction Materials, LLC": "5856699.92",
+  "Jones Bros. Contractors, LLC": "6913145.50"
+ },
+ "items": {
+  "1": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "208-01.05",
+   "name": "BROOMING & DEGRASSING SHOULDERS",
+   "quantity": "19.200",
+   "unit": "L.M.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "1925.0000",
+    "Vulcan Construction Materials, LLC": "1750.0000",
+    "Jones Bros. Contractors, LLC": "1680.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "36960.00",
+    "Vulcan Construction Materials, LLC": "33600.00",
+    "Jones Bros. Contractors, LLC": "32256.00"
+   }
+  },
+  "2": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "303-01",
+   "name": "MINERAL AGGREGATE, TYPE A BASE, GRADING D",
+   "quantity": "2586.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "46.0000",
+    "Vulcan Construction Materials, LLC": "40.0000",
+    "Jones Bros. Contractors, LLC": "50.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "118956.00",
+    "Vulcan Construction Materials, LLC": "103440.00",
+    "Jones Bros. Contractors, LLC": "129300.00"
+   }
+  },
+  "3": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "307-03.08",
+   "name": "ASPHALT CONCRETE MIX (PG76-22) (BPMB-HM) GRADING B-M2",
+   "quantity": "904.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "115.0000",
+    "Vulcan Construction Materials, LLC": "145.0000",
+    "Jones Bros. Contractors, LLC": "150.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "103960.00",
+    "Vulcan Construction Materials, LLC": "131080.00",
+    "Jones Bros. Contractors, LLC": "135600.00"
+   }
+  },
+  "4": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "307-03.12",
+   "name": "ASPHALT CONCRETE MIX (PG76-22) GRADING CM",
+   "quantity": "18587.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "90.0000",
+    "Vulcan Construction Materials, LLC": "95.0000",
+    "Jones Bros. Contractors, LLC": "115.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "1672830.00",
+    "Vulcan Construction Materials, LLC": "1765765.00",
+    "Jones Bros. Contractors, LLC": "2137505.00"
+   }
+  },
+  "5": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "403-01",
+   "name": "BITUMINOUS MATERIAL FOR TACK COAT (TC)",
+   "quantity": "109.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "860.0000",
+    "Vulcan Construction Materials, LLC": "1000.0000",
+    "Jones Bros. Contractors, LLC": "850.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "93740.00",
+    "Vulcan Construction Materials, LLC": "109000.00",
+    "Jones Bros. Contractors, LLC": "92650.00"
+   }
+  },
+  "6": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "411-03.10",
+   "name": "ACS MIX(PG76-22) GRADING D",
+   "quantity": "1758.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "185.0000",
+    "Vulcan Construction Materials, LLC": "148.0000",
+    "Jones Bros. Contractors, LLC": "250.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "325230.00",
+    "Vulcan Construction Materials, LLC": "260184.00",
+    "Jones Bros. Contractors, LLC": "439500.00"
+   }
+  },
+  "7": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "411-03.23",
+   "name": "ACS MIX (PG76-22) OGFC",
+   "quantity": "11948.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "151.0000",
+    "Vulcan Construction Materials, LLC": "149.5000",
+    "Jones Bros. Contractors, LLC": "180.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "1804148.00",
+    "Vulcan Construction Materials, LLC": "1786226.00",
+    "Jones Bros. Contractors, LLC": "2150640.00"
+   }
+  },
+  "8": {
+   "page": 445,
+   "category": "ROADWAY",
+   "item": "411-12.01",
+   "name": "SCORING SHOULDERS (CONTINUOUS) (16IN WIDTH)",
+   "quantity": "16.900",
+   "unit": "L.M.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "640.8200",
+    "Vulcan Construction Materials, LLC": "640.0000",
+    "Jones Bros. Contractors, LLC": "1300.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "10829.86",
+    "Vulcan Construction Materials, LLC": "10816.00",
+    "Jones Bros. Contractors, LLC": "21970.00"
+   }
+  },
+  "9": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "415-01.01",
+   "name": "COLD PLANING BITUMINOUS PAVEMENT",
+   "quantity": "20385.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "16.6200",
+    "Vulcan Construction Materials, LLC": "23.0000",
+    "Jones Bros. Contractors, LLC": "28.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "338798.70",
+    "Vulcan Construction Materials, LLC": "468855.00",
+    "Jones Bros. Contractors, LLC": "570780.00"
+   }
+  },
+  "10": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "502-08.07",
+   "name": "SEALING RANDOM CRACKS (SILICONE SEALANT)",
+   "quantity": "4000.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "6.5100",
+    "Vulcan Construction Materials, LLC": "4.4100",
+    "Jones Bros. Contractors, LLC": "10.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "26040.00",
+    "Vulcan Construction Materials, LLC": "17640.00",
+    "Jones Bros. Contractors, LLC": "40000.00"
+   }
+  },
+  "11": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "712-01",
+   "name": "TRAFFIC CONTROL",
+   "quantity": "1.000",
+   "unit": "LS",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "110000.0000",
+    "Vulcan Construction Materials, LLC": "130000.0000",
+    "Jones Bros. Contractors, LLC": "125000.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "110000.00",
+    "Vulcan Construction Materials, LLC": "130000.00",
+    "Jones Bros. Contractors, LLC": "125000.00"
+   }
+  },
+  "12": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "712-04.01",
+   "name": "FLEXIBLE DRUMS (CHANNELIZING)",
+   "quantity": "416.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "30.0400",
+    "Vulcan Construction Materials, LLC": "36.0000",
+    "Jones Bros. Contractors, LLC": "30.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "12496.64",
+    "Vulcan Construction Materials, LLC": "14976.00",
+    "Jones Bros. Contractors, LLC": "12480.00"
+   }
+  },
+  "13": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "712-05.01",
+   "name": "WARNING LIGHTS (TYPE A)",
+   "quantity": "8.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "10.0100",
+    "Vulcan Construction Materials, LLC": "15.0000",
+    "Jones Bros. Contractors, LLC": "10.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "80.08",
+    "Vulcan Construction Materials, LLC": "120.00",
+    "Jones Bros. Contractors, LLC": "80.00"
+   }
+  },
+  "14": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "712-05.03",
+   "name": "WARNING LIGHTS (TYPE C)",
+   "quantity": "58.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "10.0100",
+    "Vulcan Construction Materials, LLC": "15.0000",
+    "Jones Bros. Contractors, LLC": "10.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "580.58",
+    "Vulcan Construction Materials, LLC": "870.00",
+    "Jones Bros. Contractors, LLC": "580.00"
+   }
+  },
+  "15": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "712-06",
+   "name": "SIGNS (CONSTRUCTION)",
+   "quantity": "1918.000",
+   "unit": "S.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "7.0100",
+    "Vulcan Construction Materials, LLC": "7.0000",
+    "Jones Bros. Contractors, LLC": "7.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "13445.18",
+    "Vulcan Construction Materials, LLC": "13426.00",
+    "Jones Bros. Contractors, LLC": "13426.00"
+   }
+  },
+  "16": {
+   "page": 446,
+   "category": "ROADWAY",
+   "item": "712-06.16",
+   "name": "SIGNS (CONSTRUCTION)(REDUCED SPEED WARNING)",
+   "quantity": "4.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "300.3800",
+    "Vulcan Construction Materials, LLC": "550.0000",
+    "Jones Bros. Contractors, LLC": "300.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "1201.52",
+    "Vulcan Construction Materials, LLC": "2200.00",
+    "Jones Bros. Contractors, LLC": "1200.00"
+   }
+  },
+  "17": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "712-07.03",
+   "name": "TEMPORARY BARRICADES (TYPE III)",
+   "quantity": "48.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "15.0200",
+    "Vulcan Construction Materials, LLC": "26.0000",
+    "Jones Bros. Contractors, LLC": "15.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "720.96",
+    "Vulcan Construction Materials, LLC": "1248.00",
+    "Jones Bros. Contractors, LLC": "720.00"
+   }
+  },
+  "18": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "712-08.03",
+   "name": "ARROW BOARD (TYPE C)",
+   "quantity": "4.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "1101.4100",
+    "Vulcan Construction Materials, LLC": "950.0000",
+    "Jones Bros. Contractors, LLC": "1100.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "4405.64",
+    "Vulcan Construction Materials, LLC": "3800.00",
+    "Jones Bros. Contractors, LLC": "4400.00"
+   }
+  },
+  "19": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "712-08.08",
+   "name": "SPEED FEEDBACK SIGN ASSEMBLY",
+   "quantity": "4.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "4005.1100",
+    "Vulcan Construction Materials, LLC": "5750.0000",
+    "Jones Bros. Contractors, LLC": "4000.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "16020.44",
+    "Vulcan Construction Materials, LLC": "23000.00",
+    "Jones Bros. Contractors, LLC": "16000.00"
+   }
+  },
+  "20": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "712-08.09",
+   "name": "DIGITAL SPEED LIMIT SIGN ASSEMBLY",
+   "quantity": "14.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "4005.1100",
+    "Vulcan Construction Materials, LLC": "5500.0000",
+    "Jones Bros. Contractors, LLC": "4000.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "56071.54",
+    "Vulcan Construction Materials, LLC": "77000.00",
+    "Jones Bros. Contractors, LLC": "56000.00"
+   }
+  },
+  "21": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "712-08.12",
+   "name": "QUEUE PROTECTION TRUCK",
+   "quantity": "120.000",
+   "unit": "DAY",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "1151.4700",
+    "Vulcan Construction Materials, LLC": "1150.0000",
+    "Jones Bros. Contractors, LLC": "1150.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "138176.40",
+    "Vulcan Construction Materials, LLC": "138000.00",
+    "Jones Bros. Contractors, LLC": "138000.00"
+   }
+  },
+  "22": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "713-02.11",
+   "name": "REMOVAL OF EXISTING DELINEATORS",
+   "quantity": "100.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "10.0100",
+    "Vulcan Construction Materials, LLC": "11.0000",
+    "Jones Bros. Contractors, LLC": "12.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "1001.00",
+    "Vulcan Construction Materials, LLC": "1100.00",
+    "Jones Bros. Contractors, LLC": "1200.00"
+   }
+  },
+  "23": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "713-02.14",
+   "name": "FLEXIBLE DELINEATOR (WHITE)",
+   "quantity": "200.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "57.0700",
+    "Vulcan Construction Materials, LLC": "51.0000",
+    "Jones Bros. Contractors, LLC": "57.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "11414.00",
+    "Vulcan Construction Materials, LLC": "10200.00",
+    "Jones Bros. Contractors, LLC": "11400.00"
+   }
+  },
+  "24": {
+   "page": 447,
+   "category": "ROADWAY",
+   "item": "713-16.01",
+   "name": "CHANGEABLE MESSAGE SIGN UNIT",
+   "quantity": "2.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "5256.7100",
+    "Vulcan Construction Materials, LLC": "4500.0000",
+    "Jones Bros. Contractors, LLC": "5250.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "10513.42",
+    "Vulcan Construction Materials, LLC": "9000.00",
+    "Jones Bros. Contractors, LLC": "10500.00"
+   }
+  },
+  "25": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-01.23",
+   "name": "SNOWPLOWABLE RAISED PAVEMENT MARKERS (BI-DIR)(2 COLOR)",
+   "quantity": "783.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "36.0500",
+    "Vulcan Construction Materials, LLC": "30.0000",
+    "Jones Bros. Contractors, LLC": "30.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "28227.15",
+    "Vulcan Construction Materials, LLC": "23490.00",
+    "Jones Bros. Contractors, LLC": "23490.00"
+   }
+  },
+  "26": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-01.30",
+   "name": "REMOVAL OF SNOWPLOWABLE REFLECTIVE MARKER",
+   "quantity": "783.000",
+   "unit": "EACH",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "18.0200",
+    "Vulcan Construction Materials, LLC": "12.0000",
+    "Jones Bros. Contractors, LLC": "12.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "14109.66",
+    "Vulcan Construction Materials, LLC": "9396.00",
+    "Jones Bros. Contractors, LLC": "9396.00"
+   }
+  },
+  "27": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-02.05",
+   "name": "PLASTIC PAVEMENT MARKING (STOP LINE)",
+   "quantity": "180.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "20.0300",
+    "Vulcan Construction Materials, LLC": "25.0000",
+    "Jones Bros. Contractors, LLC": "25.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "3605.40",
+    "Vulcan Construction Materials, LLC": "4500.00",
+    "Jones Bros. Contractors, LLC": "4500.00"
+   }
+  },
+  "28": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-02.07",
+   "name": "PLASTIC PAVEMENT MARKING (24\" BARRIER LINE)",
+   "quantity": "1659.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "18.0200",
+    "Vulcan Construction Materials, LLC": "16.0000",
+    "Jones Bros. Contractors, LLC": "16.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "29895.18",
+    "Vulcan Construction Materials, LLC": "26544.00",
+    "Jones Bros. Contractors, LLC": "26544.00"
+   }
+  },
+  "29": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-02.11",
+   "name": "PLASTIC PAVEMENT MARKING (6\" DOTTED LINE)",
+   "quantity": "8392.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "1.5000",
+    "Vulcan Construction Materials, LLC": "3.0000",
+    "Jones Bros. Contractors, LLC": "3.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "12588.00",
+    "Vulcan Construction Materials, LLC": "25176.00",
+    "Jones Bros. Contractors, LLC": "25176.00"
+   }
+  },
+  "30": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-05.02",
+   "name": "PAINTED PAVEMENT MARKING (8\" BARRIER LINE)",
+   "quantity": "11202.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "1.2500",
+    "Vulcan Construction Materials, LLC": "0.7500",
+    "Jones Bros. Contractors, LLC": "0.7500"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "14002.50",
+    "Vulcan Construction Materials, LLC": "8401.50",
+    "Jones Bros. Contractors, LLC": "8401.50"
+   }
+  },
+  "31": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-05.20",
+   "name": "PAINTED PAVEMENT MARKING (6\" LINE)",
+   "quantity": "41.200",
+   "unit": "L.M.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "1351.7300",
+    "Vulcan Construction Materials, LLC": "1300.0000",
+    "Jones Bros. Contractors, LLC": "1300.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "55691.28",
+    "Vulcan Construction Materials, LLC": "53560.00",
+    "Jones Bros. Contractors, LLC": "53560.00"
+   }
+  },
+  "32": {
+   "page": 448,
+   "category": "ROADWAY",
+   "item": "716-08.05",
+   "name": "REMOVAL OF PAVEMENT MARKING (STOP LINE)",
+   "quantity": "180.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "7.5100",
+    "Vulcan Construction Materials, LLC": "10.0000",
+    "Jones Bros. Contractors, LLC": "10.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "1351.80",
+    "Vulcan Construction Materials, LLC": "1800.00",
+    "Jones Bros. Contractors, LLC": "1800.00"
+   }
+  },
+  "33": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "716-08.20",
+   "name": "REMOVAL OF PAVEMENT MARKING (LINE)",
+   "quantity": "7.500",
+   "unit": "L.M.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "5286.7500",
+    "Vulcan Construction Materials, LLC": "5000.0000",
+    "Jones Bros. Contractors, LLC": "5000.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "39650.63",
+    "Vulcan Construction Materials, LLC": "37500.00",
+    "Jones Bros. Contractors, LLC": "37500.00"
+   }
+  },
+  "34": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "716-08.21",
+   "name": "REMOVAL OF PAVEMENT MARKING (24IN BARRIER LINE)",
+   "quantity": "1659.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "7.5100",
+    "Vulcan Construction Materials, LLC": "13.0000",
+    "Jones Bros. Contractors, LLC": "13.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "12459.09",
+    "Vulcan Construction Materials, LLC": "21567.00",
+    "Jones Bros. Contractors, LLC": "21567.00"
+   }
+  },
+  "35": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "716-09.86",
+   "name": "CONTRAST PAVEMENT MARKING 6\"",
+   "quantity": "6.900",
+   "unit": "L.M.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "22028.1200",
+    "Vulcan Construction Materials, LLC": "20000.0000",
+    "Jones Bros. Contractors, LLC": "20000.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "151994.03",
+    "Vulcan Construction Materials, LLC": "138000.00",
+    "Jones Bros. Contractors, LLC": "138000.00"
+   }
+  },
+  "36": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "716-09.97",
+   "name": "CONTRAST PAVEMENT SHADOW MARKING 6\"",
+   "quantity": "320.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "2.5000",
+    "Vulcan Construction Materials, LLC": "10.0000",
+    "Jones Bros. Contractors, LLC": "10.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "800.00",
+    "Vulcan Construction Materials, LLC": "3200.00",
+    "Jones Bros. Contractors, LLC": "3200.00"
+   }
+  },
+  "37": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "716-12.02",
+   "name": "ENHANCED FLATLINE THERMO PVMT MRKNG (6IN LINE)",
+   "quantity": "20.600",
+   "unit": "L.M.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "7509.5900",
+    "Vulcan Construction Materials, LLC": "7200.0000",
+    "Jones Bros. Contractors, LLC": "7200.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "154697.55",
+    "Vulcan Construction Materials, LLC": "148320.00",
+    "Jones Bros. Contractors, LLC": "148320.00"
+   }
+  },
+  "38": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "716-12.03",
+   "name": "ENHANCED FLATLINE THERMO PVMT MRKNG (8IN BARRIER LINE)",
+   "quantity": "5601.000",
+   "unit": "L.F.",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "2.0000",
+    "Vulcan Construction Materials, LLC": "4.0000",
+    "Jones Bros. Contractors, LLC": "4.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "11202.00",
+    "Vulcan Construction Materials, LLC": "22404.00",
+    "Jones Bros. Contractors, LLC": "22404.00"
+   }
+  },
+  "39": {
+   "page": 449,
+   "category": "ROADWAY",
+   "item": "717-01",
+   "name": "MOBILIZATION",
+   "quantity": "1.000",
+   "unit": "LS",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "85000.0000",
+    "Vulcan Construction Materials, LLC": "30000.0000",
+    "Jones Bros. Contractors, LLC": "90000.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "85000.00",
+    "Vulcan Construction Materials, LLC": "30000.00",
+    "Jones Bros. Contractors, LLC": "90000.00"
+   }
+  },
+  "40": {
+   "page": 450,
+   "category": "ROADWAY ALTERNATE AA1",
+   "item": "403-02.01",
+   "name": "TRACKLESS TACK COAT",
+   "quantity": "186.000",
+   "unit": "TON",
+   "prices": {
+    "Wiregrass Construction Company, Inc": "860.0000",
+    "Vulcan Construction Materials, LLC": "1028.4700",
+    "Jones Bros. Contractors, LLC": "850.0000"
+   },
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "159960.00",
+    "Vulcan Construction Materials, LLC": "191295.42",
+    "Jones Bros. Contractors, LLC": "158100.00"
+   }
+  },
+  "41": {
+   "page": 451,
+   "category": "ROADWAY ALTERNATE AA2",
+   "item": "403-02.02",
+   "name": "HOT APPLIED TACK COAT",
+   "quantity": "139.000",
+   "unit": "TON",
+   "prices": {},
+   "amounts": {}
+  }
+ },
+ "subtotals": [
+  {
+   "category": "ROADWAY",
+   "page": 452,
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "5522894.23",
+    "Vulcan Construction Materials, LLC": "5665404.50",
+    "Jones Bros. Contractors, LLC": "6755045.50"
+   }
+  },
+  {
+   "category": "ROADWAY ALTERNATE AA1",
+   "page": 452,
+   "amounts": {
+    "Wiregrass Construction Company, Inc": "159960.00",
+    "Vulcan Construction Materials, LLC": "191295.42",
+    "Jones Bros. Contractors, LLC": "158100.00"
+   }
+  },
+  {
+   "category": "ROADWAY ALTERNATE AA2",
+   "page": 452,
+   "amounts": {}
+  }
+ ],
+ "results": {
+  "page": 16,
+  "totals": {
+   "WIREGRASS CONSTRUCTION COMPANY, INC": "5682854.23",
+   "VULCAN CONSTRUCTION MATERIALS, LLC": "5856699.92",
+   "JONES BROS. CONTRACTORS, LLC": "6913145.50"
+  }
+ },
+ "award": {
+  "page": 12,
+  "name": "WIREGRASS CONSTRUCTION COMPANY, INC",
+  "total": "5682854.23",
+  "estimate": "6275495.00"
+ }
+}

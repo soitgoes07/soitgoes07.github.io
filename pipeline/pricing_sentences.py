@@ -167,6 +167,8 @@ def chance_share(e):
 def chance_sentence(s, k):
     e, ref = s["estimates"][k], f"estimates.{k}.bidders"
     share = chance_share(e)
+    if e["bidders"][ends(e)[1]]["chance"] is None:
+        return f"There's no line for bids drawn at random, because too few jobs in {s['groups'][k]['label']} had {MANY} or more bidders to draw from."
     if share is None:
         return ""
     a, b = ends(e)
@@ -226,8 +228,15 @@ def items_sentence(s, k):
     return text
 
 
+def whole_job_sentence(s, k):
+    """For a state whose estimate can't be split into items."""
+    return f"{s['groups'][k]['label']} publishes its estimate only for the whole job, so its records can't show which items the estimate misses."
+
+
 def painting_sentence(s, k):
     p, ref, label = s["estimates"][k]["painting"], f"estimates.{k}.painting", s["groups"][k]["label"]
+    if s["estimates"][k]["items"] is None:
+        return f"I can't compare bridge painting with the estimate in {label}, because the state publishes its estimate only for the whole job."
     if p is None:
         return f"I find bridge painting by the state's item code, never by searching names, and I don't have a code for it in {label}."
     if not p["enough"]:

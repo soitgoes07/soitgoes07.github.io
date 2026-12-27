@@ -11,7 +11,7 @@
   "top_items": 3,
   "draws": 200,
   "confidence": 0.95,
-  "jobs": 5231,
+  "jobs": 6571,
   "first_day": "2016-01-13",
   "last_day": "2026-12-17"
  },
@@ -276,8 +276,8 @@
     },
     {
      "name": "Drift alarm: a year far outside the others, or a new unit",
-     "status": "NOT YET",
-     "detail": "needs the owner's OK on these bands: contracts a year 44 to 112; bids per contract 2.6 to 6.3; item rows per bid 55.6 to 112.3; units ACRE, CUFT, CUYD, DAY, EACH, FBM, FOOT, GAL, HOUR, LB, LS, LUMP, MFBM, MGAL, MILE, SQFT, SQYD, TON"
+     "status": "PASS",
+     "detail": "Ranges for a year: contracts 44 to 112; bids per contract 2.6 to 6.3; rows per bid 55.6 to 112.3; 18 known units"
     },
     {
      "name": "Two contracts match the owner's hand check",
@@ -448,6 +448,168 @@
      "name": "Drift alarm: a year far outside the others, or a new unit",
      "status": "PASS",
      "detail": "Ranges: files 42 to 176; bids per contract 2.4 to 4.7; rows per bid 35.0 to 70.6; 27 known units"
+    },
+    {
+     "name": "Two contracts match the owner's hand check",
+     "status": "PASS",
+     "detail": "both confirmed"
+    }
+   ]
+  },
+  "tn": {
+   "name": "Tennessee",
+   "agency": "Tennessee Department of Transportation",
+   "first_day": "2021-02-05",
+   "last_day": "2026-12-11",
+   "since": "2000-01-01",
+   "why_since": "",
+   "leave_out": [],
+   "estimates": 1757,
+   "bids": 4390,
+   "rejected": 104,
+   "all_rejected": 74,
+   "point_out": [
+    {
+     "text": "were ranked on price plus a dollar value for the days bid. I compare the price alone, and leave these jobs out of the comparison with the estimate, because TDOT doesn't say whether its estimate includes time.",
+     "jobs": 17
+    },
+    {
+     "text": "include set-dollar items: TDOT fixes the amount, and every bidder enters the same figure. I keep them in the totals, which makes those bids look closer together.",
+     "jobs": 7
+    },
+    {
+     "text": "have a bid that's in TDOT's list of results but not in its Summary of Bids. TDOT doesn't say why, and gives no item prices for it, so I don't use that bid.",
+     "jobs": 15
+    },
+    {
+     "text": "were awarded to a bidder who wasn't the lowest. TDOT doesn't say why. I still use the lowest bid.",
+     "jobs": 11
+    }
+   ],
+   "downloaded": "2026-12-26",
+   "load": "provisional",
+   "total": 25,
+   "failed": 1,
+   "checks": [
+    {
+     "name": "Every letting saved is used or quarantined",
+     "status": "PASS",
+     "detail": "69 saved = 60 used + 9 quarantined"
+    },
+    {
+     "name": "All three PDFs are there and can be read",
+     "status": "HELD",
+     "detail": "66 of 69 lettings; quarantined: 2021-06-25, 2025-05-09, 2025-06-06"
+    },
+    {
+     "name": "Each PDF is for the letting its file name says",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "No unread lines",
+     "status": "HELD",
+     "detail": "65 of 66 lettings; quarantined: 2021-11-05"
+    },
+    {
+     "name": "Every bidder is listed on every item",
+     "status": "HELD",
+     "detail": "65 of 66 lettings; quarantined: 2024-12-06"
+    },
+    {
+     "name": "A price is blank only in an alternate the bidder didn't choose",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Each bidder prices exactly one choice in every set of alternates",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Quantity x unit price = amount, within $0.01",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Items add up to every category subtotal",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Items add up to every bidder's total",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "The cover page and last page show the same totals",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Every contract is in all three PDFs, or TDOT says why not",
+     "status": "HELD",
+     "detail": "61 of 66 lettings; quarantined: 2021-03-26, 2023-05-12, 2024-12-06, 2026-03-20, 2026-12-04"
+    },
+    {
+     "name": "Every bidder and total matches Apparent Bid Results, or the bid is flagged as left out",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Every winner and total matches Contract Awards",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Printed letting totals match",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "A second PDF reader finds the same numbers",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Cost plus time = the total bid",
+     "status": "PASS",
+     "detail": "66 of 66 lettings"
+    },
+    {
+     "name": "Every award went to the lowest bidder",
+     "status": "FAIL",
+     "detail": "11 of 1774 didn't, all flagged: CNV264, CNW231, CNW706, CNW726, CNW728, CNX706, CNX711, CNX712, CNZ703, CNZ715, CNZ720"
+    },
+    {
+     "name": "Bids TDOT left out of the Summary of Bids",
+     "status": "PASS",
+     "detail": "16 of 4406 bids, kept with their totals and flagged; 10 contracts had one below the award"
+    },
+    {
+     "name": "Bidder names differ between documents",
+     "status": "PASS",
+     "detail": "131 of 4406 bids, paired on an equal total and flagged"
+    },
+    {
+     "name": "TDOT's printed numbers are unchanged",
+     "status": "PASS",
+     "detail": "all 556,693 are in the untouched tables"
+    },
+    {
+     "name": "Contract + letting + bidder + line is unique",
+     "status": "PASS",
+     "detail": "227,058 prices, 0 repeated; contracts in more than one letting: CN264037, CN264903, CNV197, CNV260, CNV300, CNV910, CNW001, CNW100, CNW153, CNW206, CNW260, CNW310 and 20 more"
+    },
+    {
+     "name": "Required values are present and in range",
+     "status": "PASS",
+     "detail": "227,058 item rows, 4,406 bids"
+    },
+    {
+     "name": "Drift alarm: a year far outside the others, or a new unit",
+     "status": "PASS",
+     "detail": "Ranges for a year: lettings 8 to 16; item rows 29,238 to 58,864; bids per contract 1.6 to 3.1; rows per bid 36.6 to 66.6; 22 known units"
     },
     {
      "name": "Two contracts match the owner's hand check",
@@ -1660,6 +1822,323 @@
     "won": 6002281633.93,
     "rate": 0.109344
    }
+  },
+  "tn_all": {
+   "label": "Tennessee",
+   "state": "tn",
+   "dashed": false,
+   "openings": 1774,
+   "jobs": 1340,
+   "one_bid": 434,
+   "first_day": "2021-02-05",
+   "last_day": "2026-12-11",
+   "curve": [
+    {
+     "increase": 0.0,
+     "kept": 1.0,
+     "lost": 0.0,
+     "from": 1.0,
+     "to": 1.0,
+     "break_even": null
+    },
+    {
+     "increase": 0.005,
+     "kept": 0.968657,
+     "lost": 0.031343,
+     "from": 0.957905,
+     "to": 0.976729,
+     "break_even": 0.154524
+    },
+    {
+     "increase": 0.01,
+     "kept": 0.935821,
+     "lost": 0.064179,
+     "from": 0.921413,
+     "to": 0.947737,
+     "break_even": 0.145814
+    },
+    {
+     "increase": 0.015,
+     "kept": 0.90597,
+     "lost": 0.09403,
+     "from": 0.889162,
+     "to": 0.920458,
+     "break_even": 0.144524
+    },
+    {
+     "increase": 0.02,
+     "kept": 0.873134,
+     "lost": 0.126866,
+     "from": 0.854241,
+     "to": 0.889894,
+     "break_even": 0.137647
+    },
+    {
+     "increase": 0.025,
+     "kept": 0.841045,
+     "lost": 0.158955,
+     "from": 0.820497,
+     "to": 0.859643,
+     "break_even": 0.132277
+    },
+    {
+     "increase": 0.03,
+     "kept": 0.813433,
+     "lost": 0.186567,
+     "from": 0.791689,
+     "to": 0.833384,
+     "break_even": 0.1308
+    },
+    {
+     "increase": 0.035,
+     "kept": 0.781343,
+     "lost": 0.218657,
+     "from": 0.758425,
+     "to": 0.802653,
+     "break_even": 0.125068
+    },
+    {
+     "increase": 0.04,
+     "kept": 0.753731,
+     "lost": 0.246269,
+     "from": 0.72996,
+     "to": 0.776052,
+     "break_even": 0.122424
+    },
+    {
+     "increase": 0.045,
+     "kept": 0.729104,
+     "lost": 0.270896,
+     "from": 0.704679,
+     "to": 0.75222,
+     "break_even": 0.121116
+    },
+    {
+     "increase": 0.05,
+     "kept": 0.714179,
+     "lost": 0.285821,
+     "from": 0.689403,
+     "to": 0.737731,
+     "break_even": 0.124935
+    },
+    {
+     "increase": 0.055,
+     "kept": 0.681343,
+     "lost": 0.318657,
+     "from": 0.655907,
+     "to": 0.705743,
+     "break_even": 0.1176
+    },
+    {
+     "increase": 0.06,
+     "kept": 0.65,
+     "lost": 0.35,
+     "from": 0.624066,
+     "to": 0.675076,
+     "break_even": 0.111429
+    },
+    {
+     "increase": 0.065,
+     "kept": 0.622388,
+     "lost": 0.377612,
+     "from": 0.596116,
+     "to": 0.64796,
+     "break_even": 0.107134
+    },
+    {
+     "increase": 0.07,
+     "kept": 0.605224,
+     "lost": 0.394776,
+     "from": 0.578787,
+     "to": 0.631059,
+     "break_even": 0.107316
+    },
+    {
+     "increase": 0.075,
+     "kept": 0.580597,
+     "lost": 0.419403,
+     "from": 0.553982,
+     "to": 0.606751,
+     "break_even": 0.103826
+    },
+    {
+     "increase": 0.08,
+     "kept": 0.559701,
+     "lost": 0.440299,
+     "from": 0.532989,
+     "to": 0.586073,
+     "break_even": 0.101695
+    },
+    {
+     "increase": 0.085,
+     "kept": 0.544776,
+     "lost": 0.455224,
+     "from": 0.518022,
+     "to": 0.571274,
+     "break_even": 0.101721
+    },
+    {
+     "increase": 0.09,
+     "kept": 0.525373,
+     "lost": 0.474627,
+     "from": 0.498602,
+     "to": 0.551999,
+     "break_even": 0.099623
+    },
+    {
+     "increase": 0.095,
+     "kept": 0.512687,
+     "lost": 0.487313,
+     "from": 0.485926,
+     "to": 0.539374,
+     "break_even": 0.099946
+    },
+    {
+     "increase": 0.1,
+     "kept": 0.504478,
+     "lost": 0.495522,
+     "from": 0.477733,
+     "to": 0.531197,
+     "break_even": 0.101807
+    },
+    {
+     "increase": 0.105,
+     "kept": 0.488806,
+     "lost": 0.511194,
+     "from": 0.462112,
+     "to": 0.515564,
+     "break_even": 0.100401
+    },
+    {
+     "increase": 0.11,
+     "kept": 0.46791,
+     "lost": 0.53209,
+     "from": 0.441324,
+     "to": 0.49468,
+     "break_even": 0.096732
+    },
+    {
+     "increase": 0.115,
+     "kept": 0.452985,
+     "lost": 0.547015,
+     "from": 0.426505,
+     "to": 0.479734,
+     "break_even": 0.095232
+    },
+    {
+     "increase": 0.12,
+     "kept": 0.438806,
+     "lost": 0.561194,
+     "from": 0.412449,
+     "to": 0.465513,
+     "break_even": 0.09383
+    },
+    {
+     "increase": 0.125,
+     "kept": 0.426866,
+     "lost": 0.573134,
+     "from": 0.400629,
+     "to": 0.453521,
+     "break_even": 0.093099
+    },
+    {
+     "increase": 0.13,
+     "kept": 0.414179,
+     "lost": 0.585821,
+     "from": 0.388087,
+     "to": 0.440762,
+     "break_even": 0.091911
+    },
+    {
+     "increase": 0.135,
+     "kept": 0.400746,
+     "lost": 0.599254,
+     "from": 0.374828,
+     "to": 0.427232,
+     "break_even": 0.09028
+    },
+    {
+     "increase": 0.14,
+     "kept": 0.387313,
+     "lost": 0.612687,
+     "from": 0.361589,
+     "to": 0.413683,
+     "break_even": 0.088502
+    },
+    {
+     "increase": 0.145,
+     "kept": 0.375373,
+     "lost": 0.624627,
+     "from": 0.349838,
+     "to": 0.401621,
+     "break_even": 0.087139
+    },
+    {
+     "increase": 0.15,
+     "kept": 0.364925,
+     "lost": 0.635075,
+     "from": 0.33957,
+     "to": 0.391053,
+     "break_even": 0.086193
+    }
+   ],
+   "slices": {
+    "size": {
+     "smallest": {
+      "jobs": 447,
+      "kept": 0.845638
+     },
+     "middle": {
+      "jobs": 446,
+      "kept": 0.82287
+     },
+     "largest": {
+      "jobs": 447,
+      "kept": 0.771812
+     }
+    },
+    "years": {
+     "2021": {
+      "jobs": 195,
+      "kept": 0.830769
+     },
+     "2022": {
+      "jobs": 263,
+      "kept": 0.847909
+     },
+     "2023": {
+      "jobs": 229,
+      "kept": 0.786026
+     },
+     "2024": {
+      "jobs": 210,
+      "kept": 0.795238
+     },
+     "2025": {
+      "jobs": 254,
+      "kept": 0.787402
+     },
+     "2026": {
+      "jobs": 189,
+      "kept": 0.835979
+     }
+    }
+   },
+   "example": 0.11847,
+   "ties": 0,
+   "without_doubtful": {
+    "left_out": 23,
+    "kept": 0.813212,
+    "gap": 0.100914
+   },
+   "gap": {
+    "from": 0.040724,
+    "median": 0.100855,
+    "to": 0.202559,
+    "dollars": 606818988.32,
+    "won": 5931850426.01,
+    "rate": 0.102298
+   }
   }
  },
  "estimates": {
@@ -2177,8 +2656,63 @@
     "unsure": 0
    },
    "painting": null
+  },
+  "tn_all": {
+   "jobs": 1757,
+   "lowest": -0.035826,
+   "typical": 0.034956,
+   "bidders": [
+    {
+     "bids": 1,
+     "jobs": 433,
+     "lowest": 0.04435,
+     "typical": 0.04435,
+     "chance": null,
+     "chance_from": null,
+     "chance_to": null
+    },
+    {
+     "bids": 2,
+     "jobs": 615,
+     "lowest": -0.03018,
+     "typical": 0.042556,
+     "chance": null,
+     "chance_from": null,
+     "chance_to": null
+    },
+    {
+     "bids": 3,
+     "jobs": 419,
+     "lowest": -0.074579,
+     "typical": 0.024776,
+     "chance": null,
+     "chance_from": null,
+     "chance_to": null
+    },
+    {
+     "bids": 4,
+     "jobs": 173,
+     "lowest": -0.086343,
+     "typical": 0.019415,
+     "chance": null,
+     "chance_from": null,
+     "chance_to": null
+    },
+    {
+     "bids": 5,
+     "jobs": 84,
+     "lowest": -0.119994,
+     "typical": 0.010466,
+     "chance": null,
+     "chance_from": null,
+     "chance_to": null
+    }
+   ],
+   "adjusted": null,
+   "items": null,
+   "painting": null
   }
  },
  "waiting": [],
- "finding": "A winner who had bid 3% higher would have lost 30% of those jobs in Texas construction, 28% in Oregon and 18% in Washington."
+ "finding": "A winner who had bid 3% higher would have lost between 18% (Washington) and 30% (Texas construction) of those jobs, depending on the state."
 }

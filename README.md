@@ -10,7 +10,7 @@ This project is in progress. The site isn't published yet.
 2. **Parse and check.** Separate scripts turn the raw files into tables and test them. Data that fails a check is set aside, not published.
 3. **Publish.** The site's figures are generated from the checked tables, not typed in by hand. The few career figures on the home page come from `site/content/facts.json`, where each one has the date it was approved.
 
-So far, the home page, the stock-market case study, and the Texas bid and completed-project downloads, parsers and checks are built. No Texas results are published yet.
+So far, the home page and three case studies are built: stock-market risk and return, highway change orders (Texas), and bid pricing (Texas, Oregon, Washington and Tennessee). Each state has its own download, parsing and checking scripts.
 
 ## Data sources
 
@@ -18,8 +18,9 @@ So far, the home page, the stock-market case study, and the Texas bid and comple
 | --- | --- |
 | [Texas Department of Transportation bid tabulations](https://data.texas.gov/d/de7b-7dna) | Item prices by bidder |
 | [TxDOT completed highway projects](https://www.txdot.gov/business/resources/highway/construction-reports/completed-highway-projects.html) | Award, net change orders and amount paid per contract |
-| Oregon Department of Transportation bid data | Item prices by bidder (planned) |
-| Tennessee Department of Transportation lettings | Item prices, totals and awards (planned) |
+| Oregon Department of Transportation bid data | Item prices by bidder |
+| Washington State Department of Transportation bid tabulations | Item prices by bidder, engineer's estimates |
+| Tennessee Department of Transportation lettings | Item prices, totals and awards |
 | FHWA National Highway Construction Cost Index, FRED producer prices | Cost benchmarks (planned) |
 | SEC EDGAR | Checks on the stock-market page; company filings for the financial case study (planned) |
 | Yahoo Finance via yfinance | Stock-market case study. Only derived figures are published, never prices |

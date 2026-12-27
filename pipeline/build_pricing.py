@@ -129,7 +129,7 @@ def estimate_sections(s, out):
     def misses(k):
         found = s["estimates"][k]["items"]
         if not found or not found["under"] + found["over"]:
-            return paragraph(words.estimate_sentence(s, k))
+            return paragraph(words.estimate_sentence(s, k)) + (paragraph(words.whole_job_sentence(s, k)) if found is None else "")
         left = (f"Based on {slot(f'estimates.{k}.items.jobs', 'count')} jobs. "
                 + (f"Another {slot(f'estimates.{k}.items.unsure', 'count')} are left out because their estimate doesn't add up. " if found["unsure"] else "")
                 + f"Only items found in at least {slot('meta.min_item_jobs', 'count')} jobs are ranked.")

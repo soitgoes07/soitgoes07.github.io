@@ -69,7 +69,10 @@ def made_up(jobs=150, estimate="none", code="ZZ", seed=1):
     return pd.DataFrame(rows, columns=list(COLUMNS))
 
 
-def new_state(key="tn", name="Newstate", **values):
+NEW_CSS = bp.CSS.read_text() + "--state-ny: #000000; --state-ny: #ffffff; --state-oh: #000000; --state-oh: #ffffff;"
+
+
+def new_state(key="ny", name="Newstate", **values):
     return State(key, name, values.pop("code", "ZZ"), key, f"{name} Department", "bid tables", "https://example.gov", (Group(f"{key}_all", name),), **values)
 
 
@@ -157,35 +160,35 @@ def test_the_adjusted_comparison_finds_a_known_difference():
 @pytest.mark.parametrize("estimate", ["none", "job", "item"])
 def test_a_new_state_joins_the_page_and_changes_nothing_else(estimate, monkeypatch):
     new = new_state()
-    s = with_new([new], {"tn": made_up(estimate=estimate)})
+    s = with_new([new], {"ny": made_up(estimate=estimate)})
     for part in ("states", "groups", "estimates"):                   # the states already there keep the same figures
-        assert {k: v for k, v in s[part].items() if not k.startswith("tn")} == S[part]
+        assert {k: v for k, v in s[part].items() if not k.startswith("ny")} == S[part]
     out = OUT | {"pricing": s}
-    html = bp.build(out, STATES + (new,))
+    html = bp.build(out, STATES + (new,), NEW_CSS)
     monkeypatch.setattr(slots, "load", lambda: out)
     assert number_problems(html) == []
-    assert "Newstate Department" in html and "All checks on the Newstate data" in html and "--state-tn" in html
+    assert "Newstate Department" in html and "All checks on the Newstate data" in html and "--state-ny" in html
     assert html.count('<tr data-group="') == len(GROUPS) + 1
-    assert ('data-year="tn_all"' in html) == (estimate != "none")
+    assert ('data-year="ny_all"' in html) == (estimate != "none")
     assert ("leaves out Oregon and Newstate" in text_of(html)) == (estimate == "none")
-    assert (s["estimates"].get("tn_all", {}).get("items") is not None) == (estimate == "item")
+    assert (s["estimates"].get("ny_all", {}).get("items") is not None) == (estimate == "item")
+    assert ("Newstate publishes its estimate only for the whole job" in text_of(html)) == (estimate == "job")
 
 
-def test_five_states_still_build(monkeypatch):
-    news = [new_state("tn", "Otherstate"), new_state("oh", "Thirdstate")]
+def test_two_more_states_still_build(monkeypatch):
+    news = [new_state("ny", "Otherstate"), new_state("oh", "Thirdstate")]
     tables = {n.key: made_up(estimate=e, seed=i) for i, (n, e) in enumerate(zip(news, ("job", "none")))}
     out = OUT | {"pricing": with_new(news, tables)}
-    css = bp.CSS.read_text() + "--state-oh: #000000; --state-oh: #ffffff;"
-    html = bp.build(out, STATES + tuple(news), css)
+    html = bp.build(out, STATES + tuple(news), NEW_CSS)
     monkeypatch.setattr(slots, "load", lambda: out)
     assert number_problems(html) == []
     assert re.search(r"would have lost between \d+% \(\w[\w ]*\) and \d+% \(", text_of(html))
 
 
 def test_a_state_with_few_jobs_waits_and_is_named():
-    s = with_new([new_state()], {"tn": made_up(jobs=40)})
-    assert "tn_all" not in s["groups"] and s["waiting"] == [{"label": "Newstate", "jobs": 40}]
-    html = bp.build(OUT | {"pricing": s}, STATES + (new_state(),))
+    s = with_new([new_state()], {"ny": made_up(jobs=40)})
+    assert "ny_all" not in s["groups"] and s["waiting"] == [{"label": "Newstate", "jobs": 40}]
+    html = bp.build(OUT | {"pricing": s}, STATES + (new_state(),), NEW_CSS)
     assert "Not shown yet, because there are fewer than 100 jobs with competition: Newstate (40 jobs)." in text_of(html)
 
 
@@ -251,10 +254,37 @@ def test_a_job_with_one_bid_left_or_none_has_no_gap():
     t.loc[t.opening_id == "J1", "flags"] = "rejected_bid"                                # none does
     state = new_state(point_out={"rejected_bid": "have one."})
     facts, groups, estimates, _ = pd_.one_state(state, t)
-    g = groups["tn_all"]
+    g = groups["ny_all"]
     assert (g["openings"], g["jobs"], g["one_bid"], facts["all_rejected"], facts["point_out"][0]["jobs"]) == (149, 148, 0, 1, 2)
     assert facts["rejected"] == t[t["flags"] != ""].drop_duplicates(["opening_id", "bidder"]).shape[0] and facts["bids"] == t.drop_duplicates(["opening_id", "bidder"]).shape[0]
-    assert estimates["tn_all"]["jobs"] == 149
+    assert estimates["ny_all"]["jobs"] == 149
+
+
+def test_rejected_bids_with_only_a_total_are_counted_but_change_no_price():
+    """Aaron, Dec 26, 2026: rejected bids are data. Tennessee gives no item prices for them, so they aren't in its wide table."""
+    t, state = made_up(jobs=150), new_state(since="2025-01-01")
+    alone = pd.DataFrame([("X1", "2025-03-04", "rejected_bid"), ("X1", "2025-03-04", "rejected_bid"), ("J0", "2025-03-04", "bid_left_out"), ("X0", "2024-12-31", "rejected_bid")],
+                         columns=["opening_id", "opened", "why"])
+    before, after = pd_.one_state(state, t), pd_.one_state(state, t, alone)
+    assert after[1:] == before[1:]
+    assert (after[0]["rejected"], after[0]["all_rejected"], after[0]["bids"] - before[0]["bids"]) == (2, 1, 2)
+
+
+def test_a_cost_plus_time_job_is_never_compared_with_its_estimate():
+    t = made_up(jobs=150, estimate="job")
+    t.loc[t.opening_id == "J0", "flags"] = "time_bid"
+    _, groups, estimates, _ = pd_.one_state(new_state(), t)
+    assert groups["ny_all"]["jobs"] == 150 and estimates["ny_all"]["jobs"] == 149
+
+
+def test_the_adjusted_comparison_needs_enough_busy_jobs():
+    """Tennessee has three jobs with eight or more bidders: far too few to compare with."""
+    t = made_up(jobs=900, estimate="job")
+    assert pd_.one_state(new_state(), t)[2]["ny_all"]["adjusted"]
+    bidders = t.groupby("opening_id").bidder.transform("nunique")
+    keep = set(t[bidders >= 8].opening_id.unique()[:pd_.MIN_ITEM_JOBS - 1])
+    few = t[(bidders < 8) | t.opening_id.isin(keep)]
+    assert few.opening_id.nunique() >= pd_.MIN_ADJUST and pd_.one_state(new_state(), few)[2]["ny_all"]["adjusted"] is None
 
 
 def test_a_missing_date_is_only_allowed_on_an_opening_left_out():
@@ -303,16 +333,23 @@ def test_every_failed_check_is_on_the_page():
 def test_the_finding_follows_the_values():
     i = words.raised(S)
     a, b, c = (S["groups"][k]["curve"][i]["lost"] for k in ("tx_construction", "or_all", "wa_all"))
-    assert plain(words.finding(S)) == (f"A winner who had bid 3% higher would have lost {100 * a:.0f}% of those jobs in Texas construction, "
-                                       f"{100 * b:.0f}% in Oregon and {100 * c:.0f}% in Washington.")
+    three = changed()
+    three["groups"].pop("tn_all")
+    assert plain(words.finding(three)) == (f"A winner who had bid 3% higher would have lost {100 * a:.0f}% of those jobs in Texas construction, "
+                                           f"{100 * b:.0f}% in Oregon and {100 * c:.0f}% in Washington.")
     two = changed()
     two["groups"].pop("wa_all")
+    two["groups"].pop("tn_all")
     assert plain(words.finding(two)).endswith(f"in Texas construction, and {100 * b:.0f}% in Oregon.")
+    lost = {S["groups"][k]["label"]: S["groups"][k]["curve"][i]["lost"] for k in words.leads(S)}      # four states: the lowest and highest
+    low, high = min(lost, key=lost.get), max(lost, key=lost.get)
+    assert plain(words.finding(S)) == (f"A winner who had bid 3% higher would have lost between {100 * lost[low]:.0f}% ({low}) and "
+                                       f"{100 * lost[high]:.0f}% ({high}) of those jobs, depending on the state.")
     assert S["finding"] == plain(words.finding(S)) and S["finding"] in text_of((SITE / "index.html").read_text())
 
 
 def test_comparison_words_follow_the_values():
-    assert "raises total profit in Texas construction, Texas maintenance, Oregon and Washington" in words.example_sentence(
+    assert "raises total profit in Texas construction, Texas maintenance, Oregon, Washington and Tennessee" in words.example_sentence(
         changed(groups__tx_construction__example=0.1, groups__or_all__example=0.1))
     assert "makes little difference in Oregon" in words.example_sentence(changed(groups__or_all__example=0.0))
     assert "steady across job sizes" in words.size_sentence(changed(**{f"groups__{k}__slices__size__{z}__kept": 0.7 for k in GROUPS for z in ("smallest", "largest")}))
@@ -334,6 +371,9 @@ def test_estimate_wording_follows_the_values():
     first = words.ends(S["estimates"][k])[0]
     assert "nearly all of the real drop" in words.chance_sentence(changed(**{f"estimates__{k}__bidders__{first}__chance": 0.0}), k)
     assert "less than half of the real drop" in words.chance_sentence(changed(**{f"estimates__{k}__bidders__{first}__chance": -0.15}), k)
+    for key, e in S["estimates"].items():                            # the key names the random line, so a chart without it says why
+        assert (e["bidders"][-1]["chance"] is None) == ("no line for bids drawn at random" in words.chance_sentence(S, key))
+    assert S["estimates"]["tn_all"]["bidders"][-1]["chance"] is None
     assert "no clear difference" in words.adjusted_sentence(changed(estimates__tx_construction__adjusted__typical__to=0.01), k)
     assert "not a bad estimate" in words.items_sentence(S, k)
     assert "estimate itself looks high" in words.items_sentence(changed(estimates__tx_construction__items__under__0__typical_rate=-0.3), k)
@@ -343,7 +383,8 @@ def test_estimate_wording_follows_the_values():
 
 @pytest.mark.parametrize("text", [
     "leave every other bid alone", "this looks back", "not proof that more bidders cause lower prices", "The analysis is mine, not the agencies'.",
-    "Prices aren't adjusted for inflation", "Contract 15536 is left out", "Contract 8888 is left out", "6 jobs skip an item number in WSDOT's file", "Each still counts as a bidder",
+    "Prices aren't adjusted for inflation", "Contract 15536 is left out", "Contract 8888 is left out", "6 jobs skip an item number in WSDOT's file", "17 jobs were ranked on price plus a dollar value for the days bid", "7 jobs include set-dollar items",
+    "11 jobs were awarded to a bidder who wasn't the lowest", "Tennessee publishes its estimate only for the whole job", "104 of 4,390 bids in Tennessee", "Each still counts as a bidder",
     "don't mark rejected bids", "Jobs with unresolved data problems are held back"])
 def test_the_limits_are_on_the_page(text):
     assert text in text_of(PAGE.read_text())
@@ -440,6 +481,10 @@ def test_the_main_figures_a_second_way(state):
         for b in read("bidders"):
             if b["rejected"] == "False" and b["contract"] not in state.leave_out:
                 found.setdefault(("wa_all", b["contract"]), {})[b["bid_no"]] = float(b["total"])
+    elif state.key == "tn":                                          # the price of the items; bids with only a total set no price
+        for b in read("bidders"):
+            if b["rejected"] == "False" and b["left_out"] == "False":
+                found.setdefault(("tn_all", b["contract"] + b["opened"]), {})[b["bidder"]] = float(b["total"]) - float(b["time_cost"] or 0)
     else:
         dates = {c["contract"]: c["listed_opened"] for c in read("contracts")}
         for b in read("bidders"):

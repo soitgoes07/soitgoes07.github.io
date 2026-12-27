@@ -1,0 +1,528 @@
+{
+ "contract": "CNZ289",
+ "letting": "2025-12-05",
+ "why": "project numbers and a bidder's name that differ in layout or spelling between the documents",
+ "source": "drafted with pypdfium2, not the pipeline's reader",
+ "confirmed_by_owner": "2026-12-26",
+ "about": {
+  "counties": "BRADLEY COUNTY",
+  "call": "010",
+  "project": "STP/HSIP-40(53),06S040-F3-005,06S040-F8-005,STP-NH/HSIP-40(50),06S040-F3-003,06S040-F8-003",
+  "description": "THE RESURFACING ON U.S. 64 (S.R. 40) FROM EAST OF WILDWOOD AVENUE (L.M. 1.15) TO WEST OF LYLES ROAD (L.M. 4.96).",
+  "length": "3.810 MILES",
+  "completion": "ON OR BEFORE JULY 31, 2026",
+  "pages": [
+   45,
+   49
+  ]
+ },
+ "totals": {
+  "APAC-Atlantic, Inc.": "3027984.81",
+  "Wright Brothers Construction Company, Inc.": "3184751.00"
+ },
+ "items": {
+  "1": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "208-01.05",
+   "name": "BROOMING & DEGRASSING SHOULDERS",
+   "quantity": "14.310",
+   "unit": "L.M.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "1125.5200",
+    "Wright Brothers Construction Company, Inc.": "1275.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "16106.19",
+    "Wright Brothers Construction Company, Inc.": "18245.25"
+   }
+  },
+  "2": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "303-01",
+   "name": "MINERAL AGGREGATE, TYPE A BASE, GRADING D",
+   "quantity": "502.000",
+   "unit": "TON",
+   "prices": {
+    "APAC-Atlantic, Inc.": "52.9100",
+    "Wright Brothers Construction Company, Inc.": "74.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "26560.82",
+    "Wright Brothers Construction Company, Inc.": "37148.00"
+   }
+  },
+  "3": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "307-01.08",
+   "name": "ASPHALT CONCRETE MIX (PG64-22) (BPMB-HM) GRADING B-M2",
+   "quantity": "1460.000",
+   "unit": "TON",
+   "prices": {
+    "APAC-Atlantic, Inc.": "122.4500",
+    "Wright Brothers Construction Company, Inc.": "135.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "178777.00",
+    "Wright Brothers Construction Company, Inc.": "197100.00"
+   }
+  },
+  "4": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "403-02.01",
+   "name": "TRACKLESS TACK COAT",
+   "quantity": "80.000",
+   "unit": "TON",
+   "prices": {
+    "APAC-Atlantic, Inc.": "1006.2500",
+    "Wright Brothers Construction Company, Inc.": "875.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "80500.00",
+    "Wright Brothers Construction Company, Inc.": "70000.00"
+   }
+  },
+  "5": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "411-01.10",
+   "name": "ACS MIX(PG64-22) GRADING D",
+   "quantity": "12255.000",
+   "unit": "TON",
+   "prices": {
+    "APAC-Atlantic, Inc.": "149.4000",
+    "Wright Brothers Construction Company, Inc.": "159.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "1830897.00",
+    "Wright Brothers Construction Company, Inc.": "1948545.00"
+   }
+  },
+  "6": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "411-01.21",
+   "name": "LONGITUDINAL JOINT SEALANT",
+   "quantity": "10.000",
+   "unit": "L.M.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "3201.9800",
+    "Wright Brothers Construction Company, Inc.": "3000.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "32019.80",
+    "Wright Brothers Construction Company, Inc.": "30000.00"
+   }
+  },
+  "7": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "411-12.02",
+   "name": "SCORING SHOULDERS (NON-CONTINUOUS) (16IN WIDTH)",
+   "quantity": "5.120",
+   "unit": "L.M.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "533.6600",
+    "Wright Brothers Construction Company, Inc.": "650.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "2732.34",
+    "Wright Brothers Construction Company, Inc.": "3328.00"
+   }
+  },
+  "8": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "411-12.04",
+   "name": "SCORING FOR RUMBLE STRIPE (NON-CONTINUOUS) (4IN WIDTH)",
+   "quantity": "7.720",
+   "unit": "L.M.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "533.6600",
+    "Wright Brothers Construction Company, Inc.": "650.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "4119.86",
+    "Wright Brothers Construction Company, Inc.": "5018.00"
+   }
+  },
+  "9": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "415-01.01",
+   "name": "COLD PLANING BITUMINOUS PAVEMENT",
+   "quantity": "11165.000",
+   "unit": "TON",
+   "prices": {
+    "APAC-Atlantic, Inc.": "30.0500",
+    "Wright Brothers Construction Company, Inc.": "29.2500"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "335508.25",
+    "Wright Brothers Construction Company, Inc.": "326576.25"
+   }
+  },
+  "10": {
+   "page": 46,
+   "category": "ROADWAY",
+   "item": "705-04.21",
+   "name": "GUARDRAIL DELINEATION ENHANCEMENT",
+   "quantity": "14021.000",
+   "unit": "L.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "3.2100",
+    "Wright Brothers Construction Company, Inc.": "3.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "45007.41",
+    "Wright Brothers Construction Company, Inc.": "42063.00"
+   }
+  },
+  "11": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "712-01",
+   "name": "TRAFFIC CONTROL",
+   "quantity": "1.000",
+   "unit": "LS",
+   "prices": {
+    "APAC-Atlantic, Inc.": "75274.5000",
+    "Wright Brothers Construction Company, Inc.": "90750.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "75274.50",
+    "Wright Brothers Construction Company, Inc.": "90750.00"
+   }
+  },
+  "12": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "712-04.01",
+   "name": "FLEXIBLE DRUMS (CHANNELIZING)",
+   "quantity": "100.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "42.6900",
+    "Wright Brothers Construction Company, Inc.": "42.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "4269.00",
+    "Wright Brothers Construction Company, Inc.": "4200.00"
+   }
+  },
+  "13": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "712-06",
+   "name": "SIGNS (CONSTRUCTION)",
+   "quantity": "4562.000",
+   "unit": "S.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "7.7000",
+    "Wright Brothers Construction Company, Inc.": "7.5000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "35127.40",
+    "Wright Brothers Construction Company, Inc.": "34215.00"
+   }
+  },
+  "14": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "712-08.03",
+   "name": "ARROW BOARD (TYPE C)",
+   "quantity": "2.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "1516.7300",
+    "Wright Brothers Construction Company, Inc.": "1475.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "3033.46",
+    "Wright Brothers Construction Company, Inc.": "2950.00"
+   }
+  },
+  "15": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "713-16.01",
+   "name": "CHANGEABLE MESSAGE SIGN UNIT",
+   "quantity": "2.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "6291.6000",
+    "Wright Brothers Construction Company, Inc.": "6150.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "12583.20",
+    "Wright Brothers Construction Company, Inc.": "12300.00"
+   }
+  },
+  "16": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "716-01.21",
+   "name": "SNOWPLOWABLE RAISED PAVEMENT MARKERS (BI-DIR) (1 COLOR)",
+   "quantity": "305.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "42.6900",
+    "Wright Brothers Construction Company, Inc.": "41.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "13020.45",
+    "Wright Brothers Construction Company, Inc.": "12505.00"
+   }
+  },
+  "17": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "716-01.22",
+   "name": "SNOWPLOWABLE RAISED PAVMENT MARKERS (MONO-DIR)(1 COLOR)",
+   "quantity": "15.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "42.6900",
+    "Wright Brothers Construction Company, Inc.": "41.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "640.35",
+    "Wright Brothers Construction Company, Inc.": "615.00"
+   }
+  },
+  "18": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "716-01.23",
+   "name": "SNOWPLOWABLE RAISED PAVEMENT MARKERS (BI-DIR)(2 COLOR)",
+   "quantity": "250.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "42.6900",
+    "Wright Brothers Construction Company, Inc.": "41.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "10672.50",
+    "Wright Brothers Construction Company, Inc.": "10250.00"
+   }
+  },
+  "19": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "716-01.30",
+   "name": "REMOVAL OF SNOWPLOWABLE REFLECTIVE MARKER",
+   "quantity": "130.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "9.5500",
+    "Wright Brothers Construction Company, Inc.": "9.4000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "1241.50",
+    "Wright Brothers Construction Company, Inc.": "1222.00"
+   }
+  },
+  "20": {
+   "page": 47,
+   "category": "ROADWAY",
+   "item": "716-02.03",
+   "name": "PLASTIC PAVEMENT MARKING (CROSS-WALK)",
+   "quantity": "45.000",
+   "unit": "L.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "9.8300",
+    "Wright Brothers Construction Company, Inc.": "9.5000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "442.35",
+    "Wright Brothers Construction Company, Inc.": "427.50"
+   }
+  },
+  "21": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-02.04",
+   "name": "PLASTIC PAVEMENT MARKING(CHANNELIZATION STRIPING)",
+   "quantity": "2430.000",
+   "unit": "S.Y.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "21.0700",
+    "Wright Brothers Construction Company, Inc.": "20.5000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "51200.10",
+    "Wright Brothers Construction Company, Inc.": "49815.00"
+   }
+  },
+  "22": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-02.05",
+   "name": "PLASTIC PAVEMENT MARKING (STOP LINE)",
+   "quantity": "1282.000",
+   "unit": "L.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "9.8300",
+    "Wright Brothers Construction Company, Inc.": "9.5000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "12602.06",
+    "Wright Brothers Construction Company, Inc.": "12179.00"
+   }
+  },
+  "23": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-02.06",
+   "name": "PLASTIC PAVEMENT MARKING (TURN LANE ARROW)",
+   "quantity": "31.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "168.5300",
+    "Wright Brothers Construction Company, Inc.": "165.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "5224.43",
+    "Wright Brothers Construction Company, Inc.": "5115.00"
+   }
+  },
+  "24": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-02.09",
+   "name": "PLASTIC PAVEMENT MARKING (LONGITUDINAL CROSS-WALK)",
+   "quantity": "366.000",
+   "unit": "L.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "31.4600",
+    "Wright Brothers Construction Company, Inc.": "30.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "11514.36",
+    "Wright Brothers Construction Company, Inc.": "10980.00"
+   }
+  },
+  "25": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-04.12",
+   "name": "PLASTIC PAVEMENT MARKING (YIELD LINE)",
+   "quantity": "138.000",
+   "unit": "S.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "28.0900",
+    "Wright Brothers Construction Company, Inc.": "27.5000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "3876.42",
+    "Wright Brothers Construction Company, Inc.": "3795.00"
+   }
+  },
+  "26": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-04.13",
+   "name": "PLASTIC PAVEMENT MARKING (BIKELANE SYMBOL & ARROW)",
+   "quantity": "10.000",
+   "unit": "EACH",
+   "prices": {
+    "APAC-Atlantic, Inc.": "533.6600",
+    "Wright Brothers Construction Company, Inc.": "515.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "5336.60",
+    "Wright Brothers Construction Company, Inc.": "5150.00"
+   }
+  },
+  "27": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-05.01",
+   "name": "PAINTED PAVEMENT MARKING (4\" LINE)",
+   "quantity": "26.420",
+   "unit": "L.M.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "1123.5000",
+    "Wright Brothers Construction Company, Inc.": "1100.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "29682.87",
+    "Wright Brothers Construction Company, Inc.": "29062.00"
+   }
+  },
+  "28": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-12.02",
+   "name": "ENHANCED FLATLINE THERMO PVMT MRKNG (6IN LINE)",
+   "quantity": "18.800",
+   "unit": "L.M.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "7302.7500",
+    "Wright Brothers Construction Company, Inc.": "7175.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "137291.70",
+    "Wright Brothers Construction Company, Inc.": "134890.00"
+   }
+  },
+  "29": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "716-12.05",
+   "name": "ENHANCED FLATLINE THERMO PVMT MRKNG (6IN DOTTED LINE)",
+   "quantity": "14820.000",
+   "unit": "L.F.",
+   "prices": {
+    "APAC-Atlantic, Inc.": "1.4000",
+    "Wright Brothers Construction Company, Inc.": "1.3500"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "20748.00",
+    "Wright Brothers Construction Company, Inc.": "20007.00"
+   }
+  },
+  "30": {
+   "page": 48,
+   "category": "ROADWAY",
+   "item": "717-01",
+   "name": "MOBILIZATION",
+   "quantity": "1.000",
+   "unit": "LS",
+   "prices": {
+    "APAC-Atlantic, Inc.": "41974.8900",
+    "Wright Brothers Construction Company, Inc.": "66300.0000"
+   },
+   "amounts": {
+    "APAC-Atlantic, Inc.": "41974.89",
+    "Wright Brothers Construction Company, Inc.": "66300.00"
+   }
+  }
+ },
+ "subtotals": [
+  {
+   "category": "ROADWAY",
+   "page": 49,
+   "amounts": {
+    "APAC-Atlantic, Inc.": "3027984.81",
+    "Wright Brothers Construction Company, Inc.": "3184751.00"
+   }
+  }
+ ],
+ "results": {
+  "page": 3,
+  "totals": {
+   "APAC-ATLANTIC, INC.": "3027984.81",
+   "WRIGHT BROTHERS CONSTRUCTION CO., INC.": "3184751.00"
+  }
+ },
+ "award": {
+  "page": 2,
+  "name": "APAC-ATLANTIC, INC.",
+  "total": "3027984.81",
+  "estimate": "3220670.25"
+ }
+}

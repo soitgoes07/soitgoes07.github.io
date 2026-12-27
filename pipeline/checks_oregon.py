@@ -4,8 +4,9 @@ Run from the repository root:  python -m pipeline.checks_oregon
 
 A contract is used only if its PDF passes every check in check_tabulation.py and, from 2021 on, agrees with ODOT's
 yearly spreadsheet. Otherwise the whole contract goes to quarantine with its reasons. Statuses are the same as in
-checks.py, plus one:
+checks.py, plus two:
   HELD       some contracts fail this. All of them are in quarantine, and every contract used passes
+  ALERT      a person should look. It holds nothing up
 Changing a threshold here needs the owner's OK.
 """
 import hashlib
@@ -36,6 +37,9 @@ SHEET_CHECK = "From 2021, the spreadsheet's ranked rows match the PDF"
 # What ODOT's spreadsheets leave out, found in 30 contracts on Dec 25, 2026. Anything else left out is reported.
 LEFT_OUT = {"0210-0100000A": "mobilization", "0221-0100000A": "temporary traffic protection", "0280-0100000A": "erosion control",
             "0305-0100000A": "construction survey work", "0000-0100000A": "deleted item"}
+# The drift alarm's ranges for a year: the lowest and highest of 2016 to 2025, widened by 20%. Approved by Aaron, Dec 27, 2026, with the units.
+BANDS = {"contracts": (44, 112), "bids_per_contract": (2.6, 6.3), "rows_per_bid": (55.6, 112.3)}
+UNITS = {"ACRE", "CUFT", "CUYD", "DAY", "EACH", "FBM", "FOOT", "GAL", "HOUR", "LB", "LS", "LUMP", "MFBM", "MGAL", "MILE", "SQFT", "SQYD", "TON"}
 ITEM_COLUMNS = ["contract", "rank", "section", "line", "item", "alt", "description", "unit", "quantity_printed", "price_printed",
                 "amount_printed", "lump_sum", "quantity", "unit_price", "amount", "in_spreadsheet", "flag_price_wrapped", "raw_file",
                 "page"]
@@ -250,19 +254,14 @@ def by_year(t):
                       rows_per_bid=(out.item_rows / out.bids).round(1)).reset_index()
 
 
-def drift(t, years, listing):
-    """Proposed bands: the lowest and highest full year since 2016, widened by 20%, as for the bid feed's months. Not used until approved."""
-    last = max(e["opened"] for e in listing.values())[:4]
-    full = years[years.year < last]
-    bands = {name: (float(full[column].min()) * 0.8 if column == "contracts" else round(full[column].min() * 0.8, 1),
-                    float(full[column].max()) * 1.2 if column == "contracts" else round(full[column].max() * 1.2, 1))
-             for name, column in (("contracts a year", "contracts"), ("bids per contract", "bids_per_contract"),
-                                  ("item rows per bid", "rows_per_bid"))}
-    bands["contracts a year"] = tuple(int(v) for v in bands["contracts a year"])
-    units = sorted(set(t["bid_items"].unit))
-    return Check("Drift alarm: a year far outside the others, or a new unit", "NOT YET",
-                 "needs the owner's OK on these bands: " + "; ".join(f"{k} {a} to {b}" for k, (a, b) in bands.items())
-                 + f"; units {', '.join(units)}")
+def drift(t, years):
+    """ALERT means a person should look. The load goes on either way, and its status doesn't change."""
+    odd = [f"{r.year} {name.replace('_', ' ')} {getattr(r, name)}" for r in years.itertuples() for name, (low, high) in BANDS.items()
+           if getattr(r, name) > high or getattr(r, name) < low and not (name == "contracts" and r.year == years.year.max())]     # the newest year may not be over
+    odd += [f"new unit {u}" for u in sorted(set(t["bid_items"].unit) - UNITS)]
+    ranges = "; ".join(f"{name.replace('_', ' ')} {low} to {high}" for name, (low, high) in BANDS.items())
+    return Check("Drift alarm: a year far outside the others, or a new unit", "ALERT" if odd else "PASS",
+                 (f"look at: {listed(odd)}. " if odd else "") + f"Ranges for a year: {ranges}; {len(UNITS)} known units")
 
 
 def spot_check(t):
@@ -315,7 +314,7 @@ def main():
     years = by_year(t)
     checks = [accounted(listing, files, t, not_found), *held_checks(results), *sheet_checks(results, sheets, files, listing),
               unchanged(t, lines), keys(t), schema(t), same_file_twice(files), dates(t),
-              drift(t, years, listing),
+              drift(t, years),
               golden_check(sorted(Path("tests/golden/oregon").glob("*.json")))]
     status = load_status(checks)
     OUT.mkdir(parents=True, exist_ok=True)

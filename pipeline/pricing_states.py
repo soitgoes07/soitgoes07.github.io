@@ -39,7 +39,7 @@ class State:
     painting: frozenset = frozenset()                   # first part of the item codes for painting steel bridges
 
 
-# Each state's color is --state-<key> in site/style.css. Washington's and Tennessee's are already there.
+# Each state's color is --state-<key> in site/style.css.
 STATES = (
     State("tx", "Texas", "TX", "texas", "Texas Department of Transportation", "bid tabulations",
           "https://data.texas.gov/d/de7b-7dna",
@@ -68,4 +68,11 @@ STATES = (
                        "EROSION CONTROL AND WATER POLLUTION PREVENTION": "Erosion and water pollution control",
                        "OTHER TEMPORARY TRAFFIC CONTROL": "Other temporary traffic control", "TRAFFIC CONTROL SUPERVISOR": "Traffic control supervisor",
                        "CONC. CLASS 4000 FOR BRIDGE": "Bridge concrete, class 4000"}),
+    State("tn", "Tennessee", "TN", "tennessee", "Tennessee Department of Transportation", "bid letting results",
+          "https://mytdot.tn.gov/business/construction-division/bid-lettings/",
+          (Group("tn_all", "Tennessee"),),
+          point_out={"time_bid": "were ranked on price plus a dollar value for the days bid. I compare the price alone, and leave these jobs out of the comparison with the estimate, because TDOT doesn't say whether its estimate includes time.",
+                     "set_dollar": "include set-dollar items: TDOT fixes the amount, and every bidder enters the same figure. I keep them in the totals, which makes those bids look closer together.",
+                     "bid_left_out": "have a bid that's in TDOT's list of results but not in its Summary of Bids. TDOT doesn't say why, and gives no item prices for it, so I don't use that bid.",
+                     "not_lowest": "were awarded to a bidder who wasn't the lowest. TDOT doesn't say why. I still use the lowest bid."}),
 )

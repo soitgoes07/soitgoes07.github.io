@@ -50,7 +50,23 @@ def washington():
     return dict(bid_items=items, bidders=bidders, contracts=contracts, estimate_items=estimates, part_totals=totals)
 
 
-STATES = {"oregon": (w.oregon, oregon), "texas": (w.texas, texas), "washington": (w.washington, washington)}
+def tennessee():
+    items = pd.DataFrame([[c, d, line, "ROADWAY", "303-01", name, unit, "2.000", b, price, amount, priced, f"{d}.pdf", "4"] for c, d, line, name, unit, b, price, amount, priced in [
+        ("CN1", "2025-01-10", "1", "GRAVEL", "TON", "ACME", "10.00", "20.00", "True"), ("CN1", "2025-01-10", "1", "GRAVEL", "TON", "BUILDER", "11.00", "22.00", "True"),
+        ("CN1", "2025-01-10", "2", "PIPE", "L.F.", "ACME", "5.00", "10.00", "True"), ("CN1", "2025-01-10", "2", "PIPE", "L.F.", "BUILDER", "", "", "False"),
+        ("CN1", "2025-02-07", "1", "GRAVEL", "TON", "ACME", "9.00", "18.00", "True")]],
+        columns=["contract", "opened", "line", "category", "item", "description", "unit", "quantity", "bidder", "unit_price", "amount", "priced", "raw_file", "page"])
+    bidders = pd.DataFrame([["CN1", "2025-01-10", "BUILDER", "1", "122.00", "22.00", "False", "False"], ["CN1", "2025-01-10", "ACME", "2", "230.00", "30.00", "False", "False"],
+                            ["CN1", "2025-01-10", "CHEAP", "", "5.00", "", "False", "True"], ["CN1", "2025-02-07", "ACME", "1", "18.00", "18.00", "False", "False"],
+                            ["CN2", "2025-02-07", "ACME", "1", "77.00", "77.00", "True", "False"]],
+                           columns=["contract", "opened", "bidder", "rank", "total", "cost", "rejected", "left_out"]).assign(raw_file="r.pdf")
+    contracts = pd.DataFrame([["CN1", "2025-01-10", "KNOX COUNTY", "PAVING", "25.00", "True", "1", "False"], ["CN1", "2025-02-07", "KNOX COUNTY", "PAVING", "19.00", "False", "0", "True"],
+                              ["CN2", "2025-02-07", "POLK COUNTY", "SIGNS", "", "False", "0", "False"]],
+                             columns=["contract", "opened", "counties", "description", "estimate", "time_bid", "left_out_bidders", "flag_set_dollar"])
+    return dict(bid_items=items, bidders=bidders, contracts=contracts)
+
+
+STATES = {"tennessee": (w.tennessee, tennessee), "oregon": (w.oregon, oregon), "texas": (w.texas, texas), "washington": (w.washington, washington)}
 
 
 @pytest.mark.parametrize("state", STATES)
@@ -159,3 +175,31 @@ def test_a_washington_total_may_miss_only_where_the_load_accepted_it(tmp_path):
         w.save("washington", w.washington(t), t, tmp_path)
     t["part_totals"].loc[0, "total_minus_lines"] = "0.02"
     assert w.save("washington", w.washington(t), t, tmp_path)[1] == [("XE1", "ACME", "-0.02")]
+
+
+def test_a_tennessee_contract_opened_twice_stays_two_openings():
+    wide = w.tennessee(tennessee())
+    assert wide.opening_id.tolist() == ["CN1_2025-01-10"] * 4 + ["CN1_2025-02-07"]
+    assert wide.estimate_total.tolist() == ["25.00"] * 4 + ["19.00"]
+    assert wide["flags"].tolist() == ["time_bid; bid_left_out"] * 4 + ["set_dollar"]
+
+
+def test_a_tennessee_total_leaves_out_time_and_unpriced_alternates():
+    wide = w.tennessee(tennessee())
+    assert wide.bid_total.tolist() == ["30.00", "22.00", "30.00", "22.00", "18.00"] and wide["rank"].tolist() == ["2", "1", "2", "1", "1"]
+    assert wide.counts_in_total.tolist() == ["True", "True", "True", "False", "True"]
+
+
+def test_tennessee_bids_with_only_a_total_are_kept_apart_with_a_reason():
+    alone = w.totals_only(tennessee())
+    assert list(alone) == w.TOTALS_ONLY and alone[["opening_id", "bidder", "bid_total", "why"]].values.tolist() == [
+        ["CN1_2025-01-10", "CHEAP", "5.00", "bid_left_out"], ["CN2_2025-02-07", "ACME", "77.00", "rejected_bid"]]
+    t = tennessee()
+    t["bidders"].loc[4, "rejected"] = "False"
+    with pytest.raises(w.ParseError, match="no reason"):
+        w.totals_only(t)
+
+
+@pytest.mark.parametrize("damage", ["row lost", "row doubled", "prices swapped", "name changed", "bidder changed"])
+def test_damage_to_tennessee_is_caught(damage):
+    assert w.problems("tennessee", DAMAGE[damage](w.tennessee(tennessee())), tennessee())[0]
