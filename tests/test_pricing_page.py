@@ -429,6 +429,32 @@ def test_mark_labels_hold_the_real_numbers(key):
             assert f'aria-label="{low}: lowest bid against the estimate, {p["bids"]}' in svg
 
 
+def shown_items():
+    return [(key, x) for key, e in S["estimates"].items() if e["items"] for kind in ("under", "over") for x in e["items"][kind]]
+
+
+def test_plain_names_are_for_the_page_and_the_states_wording_is_beside_them():
+    """Aaron, Dec 27, 2026: items may be renamed on the website, as long as the data keeps the original names."""
+    html = unescape(PAGE.read_text())
+    for key, x in shown_items():
+        plain = next(s for s in STATES if s.key == S["groups"][key]["state"]).plain_names
+        assert x["name"] == plain.get(x["item"] or x["item_name"], x["item_name"])
+        assert x["name"] in html and x["item_name"] in html
+        assert x["short_name"] == x["name"] or x["short_name"][-1] == "…" and x["name"].startswith(x["short_name"][:-1])
+    assert "The tables also show the state's own code and name" in html
+
+
+@needs_data
+def test_every_item_name_shown_is_in_the_states_own_table():
+    for state in STATES:
+        mine = [x for key, x in shown_items() if S["groups"][key]["state"] == state.key]
+        if mine:
+            clean = pd.read_csv(pd_.ROOT / "data" / "clean" / state.file / "bid_items.csv.gz", dtype=str, keep_default_na=False)
+            code, name = ("bid_code", "bid_item_description") if state.key == "tx" else (None, "description")
+            theirs = set(zip(clean[code] if code else [""] * len(clean), clean[name]))
+            assert all((x["item"], x["item_name"]) in theirs for x in mine), state.name
+
+
 def test_the_calculator_starts_with_the_output_file():
     data = json.loads(unescape(re.search(r'id="curves" data-curves="([^"]*)"', PAGE.read_text())[1]))
     assert {k: g["kept"] for k, g in data["groups"].items()} == {k: [p["kept"] for p in g["curve"]] for k, g in S["groups"].items()}

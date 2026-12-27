@@ -111,17 +111,25 @@ def bidders(size, key, out):
 
 
 def items(size, key, out):
-    """The items with the largest gaps in dollars between the winners' prices and the estimate, on both sides."""
+    """The items with the largest gaps in dollars between the winners' prices and the estimate, on both sides.
+    On a phone the dollar figure sits beside its bar, across the zero line, so the name has the whole line."""
     found, width, row, body = out["pricing"]["estimates"][key]["items"], WIDTH[size], 62, ""
     rows = [(kind, i, x) for kind in ("under", "over") for i, x in enumerate(found[kind])]
     low, high = min([x["miss"] for _, _, x in rows] + [0]), max([x["miss"] for _, _, x in rows] + [0])
     px, bottom = lambda v: 1 + (width - 2) * (v - low) / (high - low), row * len(rows)
-    body += f'<line class="zero" x1="{n(px(0))}" x2="{n(px(0))}" y1="0" y2="{bottom}"/>'
+    zero = px(0)
     for i, (kind, j, item) in enumerate(rows):
-        ref = f"pricing:estimates.{key}.items.{kind}.{j}"
-        body += heading(svg_slots(f"{{{{{ref}.name|text}}}}", out), svg_slots(f"{{{{{ref}.miss|plus_million}}}}", out), i * row + 18, width)
-        a, b = sorted((px(0), px(item["miss"])))
+        ref, top = f"pricing:estimates.{key}.items.{kind}.{j}", i * row
+        value = svg_slots(f"{{{{{ref}.miss|plus_million}}}}", out)
+        body += f'<line class="zero" x1="{n(zero)}" x2="{n(zero)}" y1="{top + (24 if size == PHONE else 0)}" y2="{top + row - (6 if size == PHONE else 0)}"/>'
+        if size == PHONE:
+            x, anchor = (zero + 8, "start") if kind == "under" else (zero - 8, "end")
+            body += (f'<text class="name" x="0" y="{top + 18}">{svg_slots(f"{{{{{ref}.short_name|text}}}}", out)}</text>'
+                     f'<text class="value" x="{n(x)}" y="{top + 45}" text-anchor="{anchor}">{value}</text>')
+        else:
+            body += heading(svg_slots(f"{{{{{ref}.name|text}}}}", out), value, top + 18, width)
+        a, b = sorted((zero, px(item["miss"])))
         label = fill_plain(f"{{{{{ref}.miss|big}}}}: {{{{{ref}.name|text}}}}, winners' prices against the estimate ({{{{{ref}.low_rate|plus_pct1}}}}). "
                            f"The typical bid was {{{{{ref}.typical_rate|plus_pct1}}}}, over {{{{{ref}.jobs|count}}}} jobs", out)
-        body += target(bar(f"miss-{kind}", a, i * row + 28, max(b - a, 2), kind == "under", kind == "over"), label, a, i * row + 28, max(b - a, 2))
+        body += target(bar(f"miss-{kind}", a, top + 28, max(b - a, 2), kind == "under", kind == "over"), label, a, top + 28, max(b - a, 2))
     return svg("bars", size, bottom + 4, "Items with the largest gaps between winning prices and the estimate", body)

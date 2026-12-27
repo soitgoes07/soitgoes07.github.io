@@ -31,6 +31,7 @@ MIN_ADJUST = 500                # jobs needed for the adjusted comparison
 MANY, REFERENCE = 8, 3          # "eight or more bidders", compared with three when adjusting
 DRAWS, SEED = 200, 20261226     # the random draws are the same on every run
 TOP_ITEMS = 3
+PHONE_LINE = 40     # letters of an item name that fit on a phone's line
 NOT_AN_ESTIMATE = {"placeholder_estimate"}                                                          # rows
 UNSURE_ESTIMATE = {"estimate_sum_differs", "estimate_quantity_differs", "zero_estimate"}            # whole openings
 DOUBTFUL = {"rebid_later", "same_bidders_and_items", "sealed_estimates_disagree",                   # whole openings
@@ -265,12 +266,18 @@ def line_items(rows, jobs):
     return lines.merge(won[[*names, "amount"]].rename(columns={"amount": "low"}), on=names), len(unsure & set(jobs.index))
 
 
+def short(name):
+    """An item's name, cut off only if it can't fit on a phone's line. The page shows the whole name on tap and in the table."""
+    return name if len(name) <= PHONE_LINE else name[:PHONE_LINE - 1].rstrip() + "…"
+
+
 def item_ranking(state, lines):
     g = lines.groupby(["item", "item_name", "unit"]).agg(jobs=("opening_id", "nunique"), estimate=("estimate", "sum"),
                                                          low=("low", "sum"), typical=("typical", "sum")).reset_index()
     g = g[g.jobs >= MIN_ITEM_JOBS]
     g = g.assign(miss=g.low - g.estimate, low_rate=g.low / g.estimate - 1, typical_rate=g.typical / g.estimate - 1)
-    pick = lambda d: [{"name": state.plain_names.get(r["item"] or r["item_name"], r["item_name"])} | {k: r[k] for k in ("item", "item_name", "unit", "jobs", "estimate", "miss", "low_rate", "typical_rate")}
+    plain = lambda r: state.plain_names.get(r["item"] or r["item_name"], r["item_name"])      # for the page only; item_name stays the state's own
+    pick = lambda d: [{"name": plain(r), "short_name": short(plain(r))} | {k: r[k] for k in ("item", "item_name", "unit", "jobs", "estimate", "miss", "low_rate", "typical_rate")}
                       for r in d.head(TOP_ITEMS).to_dict("records")]
     return {"items": len(g), "under": pick(g[g.miss < 0].sort_values("miss")), "over": pick(g[g.miss > 0].sort_values("miss", ascending=False))}
 
