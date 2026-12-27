@@ -406,6 +406,21 @@ def test_nothing_loads_from_outside_the_site():
     assert not re.search(r"https?://|fetch\(|import ", SCRIPT.read_text())
 
 
+@pytest.mark.parametrize("size", [PHONE, WIDE])
+def test_each_gap_bar_shares_a_line_with_its_name_and_median(size):
+    svg = charts.gaps(size, OUT)
+    names = [(float(x), float(y)) for x, y in re.findall(r'<text class="name" x="([\d.]+)" y="([\d.]+)"', svg)]
+    values = [float(y) for y in re.findall(r'<text class="value" x="[\d.]+" y="([\d.]+)"', svg)]
+    boxes = [tuple(map(float, b)) for b in re.findall(r'<rect x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', svg)]
+    assert len(names) == len(values) == len(boxes) == len(S["groups"])
+    ends = [float(x) for x in re.findall(r'<text class="value" x="([\d.]+)"', svg)]
+    longest = max(len(g["label"]) for g in S["groups"].values())
+    assert len(set(ends)) == 1 and ends[0] >= 7 * longest + 50           # one number column, clear of the names
+    for (x, y), value, (left, top, wide, high) in zip(names, values, boxes):
+        assert y == value and top < y < top + high                       # all three on one line
+        assert x == 0 and ends[0] < left and left + wide <= charts.WIDTH[size]
+
+
 # --- charts and calculator -------------------------------------------------------------------------------------
 
 @pytest.mark.parametrize("size", [PHONE, WIDE])
@@ -472,6 +487,16 @@ def test_the_script_and_python_give_the_same_answers():
     for got, g in zip(results, S["groups"].values(), strict=True):
         assert got["profit"] == pytest.approx(g["example"], abs=2e-5) and got["even"] == pytest.approx(g["curve"][i]["break_even"], abs=2e-5)
     assert (even, low, high, minus, plus) == (None, 1, 30, "\u22124.2%", "+5.0%")
+
+
+@pytest.mark.parametrize("mode", ["light", "dark"])
+def test_the_bidder_lines_can_be_told_apart(mode):
+    p = palettes()[mode]
+    apart = lambda a, b, m=None: 100 * sum((x - y) ** 2 for x, y in zip(oklab(p[a], m), oklab(p[b], m))) ** 0.5
+    lines = ["lowest", "typical", "random"]
+    assert all(contrast(p[c], p["background"]) >= 3 for c in lines)
+    for a, b in combinations(lines, 2):
+        assert apart(a, b) >= 15 and min(apart(a, b, PROTAN), apart(a, b, DEUTAN)) >= 8, (a, b)
 
 
 @pytest.mark.parametrize("mode", ["light", "dark"])

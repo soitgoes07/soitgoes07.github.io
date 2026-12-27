@@ -196,12 +196,14 @@ def bars(svg, css):
 @pytest.mark.parametrize("year", YEARS)
 @pytest.mark.parametrize("size", [charts.PHONE, charts.WIDE])
 def test_bar_lengths_match_the_values(year, size):
-    width, y = charts.WIDTH[size], S["years"][year]
+    y, start, width = S["years"][year], 0, charts.WIDTH[size]
+    if size == charts.WIDE:                                              # the bars start after the name and number columns
+        _, start, width = charts.columns(size, max(len(name) for _, name in charts.BUDGETS), 120)
     svg = charts.budget_bars(size, year, OUT)
     over = bars(svg, "over")
     for (key, _), (left, length) in zip(charts.BUDGETS, over, strict=True):
         assert length == pytest.approx(width * y["budgets"][key]["over_rate"], abs=0.2)
-        assert left + length == pytest.approx(width, abs=0.2)
+        assert left + length == pytest.approx(start + width, abs=0.2)
     steps = bars(charts.bridge(size, year, OUT), "step")
     total = bars(charts.bridge(size, year, OUT), "total")[0][1]
     for (key, _), (_, length) in zip(charts.STEPS, steps, strict=True):

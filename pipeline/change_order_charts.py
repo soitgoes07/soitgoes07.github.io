@@ -50,8 +50,65 @@ def heading(name, value, y, width):
             f'<text class="value" x="{width}" y="{y}" text-anchor="end">{value}</text>')
 
 
+HEAD, ROW = 32, {PHONE: 46, WIDE: 56}     # heights of the heading line and of each row in a chart drawn as a table
+
+
+def columns(size, longest, number):
+    """Where a chart drawn as a table puts things: the number column's right edge, then the bars' left edge and width.
+    longest is the longest name in letters, and number is the width of the number column."""
+    end = 8 + longest * (8 if size == WIDE else 7) + number
+    left = end + (28 if size == WIDE else 14)
+    return end, left, WIDTH[size] - left - 14
+
+
+def table_rows(size, end, left, titles, rows):
+    """The headings, then a name and a number per row with a line under each. The bars go in the third column."""
+    row, line = ROW[size], lambda y: f'<line class="rule" x1="0" x2="{WIDTH[size]}" y1="{y}" y2="{y}"/>'
+    body = (f'<text class="head" x="0" y="{HEAD - 12}">{titles[0]}</text><text class="head" x="{n(end)}" y="{HEAD - 12}" text-anchor="end">{titles[1]}</text>'
+            f'<text class="head" x="{n(left)}" y="{HEAD - 12}">{titles[2]}</text>{line(HEAD)}')
+    for i, (name, value) in enumerate(rows):
+        y = HEAD + i * row + row // 2 + 6
+        body += (f'<text class="name" x="0" y="{y}">{name}</text><text class="value" x="{n(end)}" y="{y}" text-anchor="end">{value}</text>'
+                 + line(HEAD + (i + 1) * row))
+    return body
+
+
+def row_top(size, i):
+    """The top of row i's bar."""
+    return HEAD + i * ROW[size] + (ROW[size] - BAR) // 2
+
+
+def budget_table(year, out):
+    """The desktop chart: a row per budget, with its bar split into contracts well under, near and over it."""
+    data = out["changes"]["years"][year]["budgets"]
+    end, left, plot = columns(WIDE, max(len(name) for _, name in BUDGETS), 120)
+    ref = f"changes:years.{year}.budgets"
+    body = table_rows(WIDE, end, left, ("Budget", svg_slots("At most {{changes:meta.limit|pct0}} over", out), "Contracts under, near and over"),
+                      [(name, svg_slots(f"{{{{{ref}.{key}.ok_rate|pct1}}}}", out)) for key, name in BUDGETS])
+    bottom = HEAD + ROW[WIDE] * len(BUDGETS)
+    body += "".join(f'<text class="tick" x="{n(left + plot * t / 100)}" y="{bottom + 18}" text-anchor="middle">{t}%</text>' for t in range(0, 101, 25))
+    for i, (key, name) in enumerate(BUDGETS):
+        body += budget_parts(f"{ref}.{key}", data[key], name, left, row_top(WIDE, i), plot, out)
+    return svg("bars", WIDE, bottom + 26, "Contracts under, near and over each budget", body)
+
+
+def budget_parts(ref, b, name, x, y, width, out):
+    """One budget's bar: its parts side by side, each with its own label."""
+    body, shown = "", [(part, words) for part, words in PARTS if b[part]]
+    for j, (part, words) in enumerate(shown):
+        full, last = width * b[f"{part}_rate"], j == len(shown) - 1
+        shape = bar(part, x, y, max(full - (0 if last else SPACE), 1), j == 0, last)
+        label = fill_plain(f"{{{{{ref}.{part}|count}}}} contracts ({{{{{ref}.{part}_rate|pct1}}}}): {words}. "
+                           f"Budget: {name[0].lower() + name[1:]}", out)
+        body += target(shape, label, x, y, full)
+        x += full
+    return body
+
+
 def budget_bars(size, year, out):
-    """A bar per budget, split into contracts well under, near and over it."""
+    """A bar per budget, split into contracts well under, near and over it. On a phone the names sit above the bars."""
+    if size == WIDE:
+        return budget_table(year, out)
     width, row, body = WIDTH[size], 78, ""
     bottom = row * len(BUDGETS)
     for t in range(0, 101, 25):
@@ -60,16 +117,9 @@ def budget_bars(size, year, out):
         body += (f'<line class="rule" x1="{n(x)}" x2="{n(x)}" y1="24" y2="{bottom}"/>'
                  f'<text class="tick" x="{n(x)}" y="{bottom + 18}" text-anchor="{anchor}">{t}%</text>')
     for i, (key, name) in enumerate(BUDGETS):
-        ref, b, y, x = f"changes:years.{year}.budgets.{key}", out["changes"]["years"][year]["budgets"][key], i * row, 0
+        ref, b, y = f"changes:years.{year}.budgets.{key}", out["changes"]["years"][year]["budgets"][key], i * row
         body += heading(name, svg_slots(f"{{{{{ref}.ok_rate|pct1}}}}", out), y + 19, width)
-        shown = [(part, words) for part, words in PARTS if b[part]]
-        for j, (part, words) in enumerate(shown):
-            full, last = width * b[f"{part}_rate"], j == len(shown) - 1
-            shape = bar(part, x, y + 30, max(full - (0 if last else SPACE), 1), j == 0, last)
-            label = fill_plain(f"{{{{{ref}.{part}|count}}}} contracts ({{{{{ref}.{part}_rate|pct1}}}}): {words}. "
-                               f"Budget: {name[0].lower() + name[1:]}", out)
-            body += target(shape, label, x, y + 30, full)
-            x += full
+        body += budget_parts(ref, b, name, 0, y + 30, width, out)
     return svg("bars", size, bottom + 26, "Contracts under, near and over each budget", body)
 
 
@@ -90,25 +140,31 @@ MINUS = "\u2212"
 
 
 def bridge(size, year, out):
-    """The steps from the awards to the amount paid. The scale starts at the awards, not at zero dollars."""
+    """The steps from the awards to the amount paid. The scale starts at the awards, not at zero dollars.
+    On a phone the names sit above the bars."""
     y_data, ref = out["changes"]["years"][year], f"changes:years.{year}"
     amounts = [y_data["steps"][k]["amount"] for k, _ in STEPS]
     ends = [sum(amounts[:i]) for i in range(len(amounts) + 1)]
     low, high = min(ends), max(ends)
-    width, row, body = WIDTH[size], 62, ""
-    px = lambda v: 1 + (width - 2) * (v - low) / ((high - low) * 1.02)
-    bottom = row * (len(STEPS) + 1)
+    total = "Total paid above the awards" if y_data["growth"] >= 0 else "Total paid below the awards"
+    wide, width, body = size == WIDE, WIDTH[size], ""
+    end, left, plot = columns(size, len(total), 80) if wide else (0, 1, width - 2)
+    px = lambda v: left + plot * (v - low) / ((high - low) * 1.02)
+    bottom = HEAD + ROW[size] * (len(STEPS) + 1) if wide else 62 * (len(STEPS) + 1)
     for t in ticks(low, high):
         anchor = "start" if px(t) < 20 else "middle"
-        body += (f'<line class="rule" x1="{n(px(t))}" x2="{n(px(t))}" y1="0" y2="{bottom}"/>'
-                 f'<text class="tick" x="{n(px(t))}" y="{bottom + 18}" text-anchor="{anchor}">{tick_text(t)}</text>')
+        body += "" if wide else f'<line class="rule" x1="{n(px(t))}" x2="{n(px(t))}" y1="0" y2="{bottom}"/>'
+        body += f'<text class="tick" x="{n(px(t))}" y="{bottom + 18}" text-anchor="{anchor}">{tick_text(t)}</text>'
     rows = [(name, f"{ref}.steps.{k}.amount", f"{ref}.steps.{k}.rate", ends[i], ends[i + 1], "step")
             for i, (k, name) in enumerate(STEPS)]
-    rows.append(("Total paid above the awards" if y_data["growth"] >= 0 else "Total paid below the awards",
-                 f"{ref}.growth", f"{ref}.growth_rate", 0, ends[-1], "total"))
+    rows.append((total, f"{ref}.growth", f"{ref}.growth_rate", 0, ends[-1], "total"))
+    value = lambda amount: svg_slots(f"{{{{{amount}|plus_million}}}}", out)
+    if wide:
+        body += table_rows(size, end, left, ("Step", "Amount", "From the awards to the amount paid"), [(r[0], value(r[1])) for r in rows])
     for i, (name, amount, share, a, b, css) in enumerate(rows):
         x, long = px(min(a, b)), max(px(max(a, b)) - px(min(a, b)), 2)
-        body += heading(name, svg_slots(f"{{{{{amount}|plus_million}}}}", out), i * row + 18, width)
+        y = row_top(size, i) if wide else i * 62 + 28
+        body += "" if wide else heading(name, value(amount), y - 10, width)
         label = fill_plain(f"{{{{{amount}|million0}}}}: {name}, {{{{{share}|pct1}}}} of the awards", out)
-        body += target(bar(css, x, i * row + 28, long, b < a, b >= a), label, x, i * row + 28, long)
+        body += target(bar(css, x, y, long, b < a, b >= a), label, x, y, long)
     return svg("bars", size, bottom + 26, "Steps from the original awards to the amount paid", body)

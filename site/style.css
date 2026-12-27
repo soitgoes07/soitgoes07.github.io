@@ -26,12 +26,15 @@
   --state-or: #d9540f;
   --state-wa: #00997f;
   --state-tn: #7a1f5c;
+  /* The lowest, typical and randomly drawn bids. */
+  --lowest: #008a63;
+  --typical: #7b2ff2;
+  --random: #df7600;
   /* Contracts under, near and over budget. */
   --under: #2a6fbb;
   --near: #c9d1d9;
   --over: #b8560b;
   --page-width: 60rem;
-  --text-width: 40rem;
   --gutter: 1.25rem;
 }
 
@@ -59,6 +62,9 @@
     --state-or: #e76624;
     --state-wa: #00a888;
     --state-tn: #f0a8e8;
+    --lowest: #12b886;
+    --typical: #9f83f5;
+    --random: #d9780a;
     --under: #4a8fe0;
     --near: #46525f;
     --over: #d07a2a;
@@ -77,6 +83,7 @@ body {
 }
 
 /* Bands run the full width of the screen; their contents stay in the center column.
+   Text, tables, charts and cards all fill that column, so their edges line up.
    A later full-width chart goes in .hero as a direct child with max-width: none. */
 .site-header,
 main > section,
@@ -93,12 +100,7 @@ main > section > *,
 }
 
 main > section {
-  padding-top: 2.5rem;
-}
-
-/* Long lines are hard to read, so text stops well short of the full column. */
-main > section > p {
-  padding-right: max(0rem, min(100%, var(--page-width)) - var(--text-width));
+  padding-top: 3.25rem;
 }
 
 h1,
@@ -190,7 +192,7 @@ p {
 .work-data { --accent: var(--data); }
 
 .facts {
-  margin-top: 1.5rem;
+  margin-top: 2.25rem;
   margin-bottom: 0;
 }
 
@@ -208,15 +210,11 @@ p {
 }
 
 .story {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .story h3 {
-  margin: 1.5rem 0 0.5rem;
-}
-
-.story p {
-  max-width: var(--text-width);
+  margin: 2.25rem 0 0.5rem;
 }
 
 .tags {
@@ -252,7 +250,7 @@ p {
 
 @media (min-width: 45rem) {
   main > section {
-    padding-top: 3.5rem;
+    padding-top: 4.5rem;
   }
 
   .results ul,

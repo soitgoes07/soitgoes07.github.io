@@ -286,6 +286,16 @@
   font-weight: 600;
 }
 
+.chart svg.bars.wide .name { font-size: 16px; }
+.chart svg.bars.wide .value { font-size: 18px; }
+
+.chart svg.bars .head {
+  fill: var(--muted);
+  font-weight: 600;
+}
+
+.chart svg.bars.wide .head { font-size: 14px; }
+
 .key .box {
   width: 12px;
   height: 12px;
@@ -326,8 +336,6 @@
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
-
-[data-year-block] > p { max-width: var(--text-width); }
 
 .no-script .years { display: none; }
 
@@ -382,6 +390,7 @@
 }
 
 table {
+  width: 100%;
   border-collapse: collapse;
   font-size: 0.9375rem;
 }
@@ -398,6 +407,11 @@ td {
   border-bottom: 1px solid var(--rule);
   text-align: left;
   vertical-align: top;
+}
+
+th:last-child,
+td:last-child {
+  padding-right: 0;
 }
 
 th {
@@ -447,7 +461,6 @@ details {
 }
 
 .issues li {
-  max-width: var(--text-width);
   margin-bottom: 0.75rem;
 }
 
@@ -496,20 +509,20 @@ details {
 .bars .miss-under { fill: var(--under); }
 .bars .miss-over { fill: var(--over); }
 
-.line.series-low { stroke: var(--pricing); stroke-width: 2.5; }
-.line.series-typical { stroke: var(--text); }
-.line.series-chance { stroke: var(--muted); stroke-dasharray: 5 5; }
-.bars circle.series-low { fill: var(--pricing); }
-.bars circle.series-typical { fill: var(--text); }
-.bars circle.series-chance { fill: var(--muted); }
+.line.series-low { stroke: var(--lowest); stroke-width: 3.5; }
+.line.series-typical { stroke: var(--typical); stroke-width: 3; }
+.line.series-chance { stroke: var(--random); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.bars circle.series-low { fill: var(--lowest); }
+.bars circle.series-typical { fill: var(--typical); }
+.bars circle.series-chance { fill: var(--background); stroke: var(--random); stroke-width: 2.5; }
 
 .live svg.curves { cursor: pointer; touch-action: pan-y; }
 
 .key .swatch[class*="state-"], .calculator .swatch { border-color: var(--state); }
 .key .swatch.dashed, .calculator .swatch.dashed { border-top-style: dashed; }
-.swatch.series-low { border-color: var(--pricing); }
-.swatch.series-typical { border-color: var(--text); }
-.swatch.series-chance { border-color: var(--muted); border-top-style: dashed; }
+.swatch.series-low { border-color: var(--lowest); }
+.swatch.series-typical { border-color: var(--typical); }
+.swatch.series-chance { border-color: var(--random); border-top-style: dashed; }
 
 .calculator {
   margin-bottom: 1.5rem;
