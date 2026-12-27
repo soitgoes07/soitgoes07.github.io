@@ -2,7 +2,7 @@
 
 Source code for a portfolio site of case studies in pricing, financial analysis and data. The main dataset is public highway construction bids: who bid, what they charged for each item, and who won.
 
-This project is in progress. The site isn't published yet.
+This project is in progress. The site's address is https://soitgoes07.github.io.
 
 ## How it works
 

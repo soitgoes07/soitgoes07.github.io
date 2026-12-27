@@ -145,17 +145,27 @@ def test_a_fact_without_an_approval_date_stops_the_build():
 # --- approved wording ----------------------------------------------------------------------
 
 @pytest.mark.parametrize("text", [
-    "Pricing and financial analyst.",
-    "I've always been good with numbers, and they've always spoken to me. In every job I've had, "
-    "I ended up being the numbers guy. Pricing bids, checking contracts, digging through job costs "
-    "to see where the money was going. What I love most is finding the bigger trends hiding in the "
-    "data, and then getting those findings to the people who need them.",
+    # Approved by Aaron, Dec 27, 2026.
+    "Pricing and financial analyst I've always been good with numbers, and they've always spoken to me. "
+    "In every job I've had, I ended up being the numbers guy, whether that meant pricing bids, checking "
+    "contracts or digging through job costs to see where the money was going. What I love most is finding "
+    "the bigger trends hiding in the data, and then getting those findings to the people who need them.",
     "My background is pretty diverse, and that's helped me come at problems from more directions. "
-    "Even bartending paid off. It made me a better communicator, whether I'm talking with a project "
-    "manager or a crew out in the field.",
-    "Pricing, financial and data analyst roles. Open to relocation.",
-    "Organized 10,000+ past estimates and six years of job-cost data to find the staffing level "
-    "with the lowest job cost, and found that estimators tended to underbid the jobs they won.",
+    "Bartending made me a better communicator, whether I'm talking with a project manager or a crew out "
+    "in the field.",
+    "I started as a project accountant, learned the work quickly and was soon trusted with more financial "
+    "responsibility, which led to a promotion to estimator. I helped lead a change in our pricing so we "
+    "could bid on larger jobs and benefit from economies of scale, and I did the analysis showing that a "
+    "larger job could bring in much more profit overall, even at a lower gross profit percentage. Finding "
+    "pricing opportunities like that is the work that motivates me most.",
+    "Along with pricing commercial bids, I built cost libraries and my own tracking tools for a commercial "
+    "coatings subcontractor I co-founded.",
+    "I've handled contract accounting, job-cost reporting and AR/AP forecasting, and I also took care of "
+    "ordering and finances at restaurants where I worked.",
+    "I organized 10,000+ past estimates and six years of job-cost data to find the staffing level with the "
+    "lowest job cost, and I learned along the way that estimators tended to underbid the jobs they won.",
+    "I'd love to join a team as a pricing, financial or data analyst and help people make sense of their "
+    "numbers, and I'm open to relocating. Thank you for taking the time to look through my work.",
 ])
 def test_the_approved_wording_is_used_exactly(text):
     assert text in visible_text(PAGE.read_text())
