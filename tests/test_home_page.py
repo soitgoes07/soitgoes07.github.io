@@ -153,13 +153,14 @@ def test_a_fact_without_an_approval_date_stops_the_build():
     "My background is pretty diverse, and that's helped me come at problems from more directions. "
     "Bartending made me a better communicator, whether I'm talking with a project manager or a crew out "
     "in the field.",
-    "I started as a project accountant, learned the work quickly and was soon trusted with more financial "
-    "responsibility, which led to a promotion to estimator. I helped lead a change in our pricing so we "
-    "could bid on larger jobs and benefit from economies of scale, and I did the analysis showing that a "
-    "larger job could bring in much more profit overall, even at a lower gross profit percentage. Finding "
-    "pricing opportunities like that is the work that motivates me most.",
-    "Along with pricing commercial bids, I built cost libraries and my own tracking tools for a commercial "
-    "coatings subcontractor I co-founded.",
+    "Commercial construction and estimating I started as a project accountant, learned the work quickly "
+    "and was soon trusted with more financial responsibility, which led to a promotion to estimator. I "
+    "went from reporting on job costs to pricing the work itself, and finding opportunities to price it "
+    "better is what motivates me most.",
+    "I helped lead a shift in our pricing strategy that used economies of scale to compete for larger jobs, "
+    "and my analysis showed that those jobs could bring in much more profit overall, even at a lower gross "
+    "profit percentage. I also built cost libraries and my own tracking tools for a commercial coatings "
+    "subcontractor I co-founded.",
     "I've handled contract accounting, job-cost reporting and AR/AP forecasting, and I also took care of "
     "ordering and finances at restaurants where I worked.",
     "I organized 10,000+ past estimates and six years of job-cost data to find the staffing level with the "
