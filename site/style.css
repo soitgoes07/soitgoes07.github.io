@@ -242,6 +242,10 @@ p {
   color: var(--muted);
 }
 
+.site-footer a {
+  color: inherit;
+}
+
 .site-footer p {
   margin-bottom: 0;
 }

@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 
 from pipeline import charts, market_sentences as words
-from pipeline.slots import DATA, fill, fill_plain, load
+from pipeline.slots import DATA, add_contacts, fill, fill_plain, load
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "site" / "market-data.html"
@@ -208,7 +208,7 @@ def build(out=None):
     page = TEMPLATE.read_text()
     for name, html in blocks.items():
         page = page.replace("{{" + name + "}}", html)
-    return fill(page, out)
+    return fill(add_contacts(page), out)
 
 
 if __name__ == "__main__":

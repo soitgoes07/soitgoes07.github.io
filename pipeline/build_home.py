@@ -44,7 +44,7 @@ def build(facts=None, sections=None, site=SITE):
         return value if field == "label" else f'<span data-fact="{fact_id}">{value}</span>'
 
     page = re.sub(r"\{\{(\w+)\.(\w+)\}\}", fill, TEMPLATE.read_text())
-    return page.replace("{{my_work}}", my_work(sections, site))
+    return slots.add_contacts(page.replace("{{my_work}}", my_work(sections, site)))
 
 
 def my_work(sections, site):

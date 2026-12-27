@@ -18,6 +18,20 @@ SLOT = re.compile(r"\{\{(\w+):([^|{}]+)\|(\w+)\}\}")
 MINUS = "\u2212"
 
 
+def contact(fact_id):
+    """An address from the facts file, where it has the date the owner approved it."""
+    facts = json.loads((CHART_DATA.parent / "content" / "facts.json").read_text())["facts"]
+    return next(f["figure"] for f in facts if f["id"] == fact_id)
+
+
+def email_link():
+    return "mailto:" + contact("contact_email")
+
+
+def add_contacts(page):
+    return page.replace("{{email_link}}", email_link()).replace("{{linkedin_link}}", contact("linkedin"))
+
+
 def load():
     return {name: json.loads((CHART_DATA / file).read_text()) for name, file in FILES.items()}
 

@@ -401,7 +401,7 @@ def test_nothing_loads_from_outside_the_site():
         if tag != "a":
             for name in ("src", "srcset", "href", "poster", "data"):
                 assert "//" not in (attrs.get(name) or ""), attrs
-        elif "//" not in attrs["href"]:
+        elif "//" not in attrs["href"] and attrs["href"] != slots.email_link():
             assert (SITE / attrs["href"]).is_file(), attrs["href"]
     assert not re.search(r"https?://|fetch\(|import ", SCRIPT.read_text())
 

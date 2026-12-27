@@ -18,6 +18,18 @@
       "figure": "$1M+",
       "label": "in commercial contracts won as an estimator",
       "approved": "2026-12-19"
+    },
+    {
+      "id": "contact_email",
+      "figure": "abeaman95@gmail.com",
+      "label": "contact email",
+      "approved": "2026-12-27"
+    },
+    {
+      "id": "linkedin",
+      "figure": "https://www.linkedin.com/in/aaronbeaman",
+      "label": "LinkedIn profile",
+      "approved": "2026-12-27"
     }
   ]
 }

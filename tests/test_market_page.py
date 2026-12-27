@@ -363,7 +363,7 @@ def test_nothing_loads_from_outside_the_site():
             for name in ("src", "srcset", "href", "poster", "data"):
                 assert "//" not in (attrs.get(name) or ""), attrs
         href = attrs.get("href")
-        if tag == "a" and "//" not in href:
+        if tag == "a" and "//" not in href and href != slots.email_link():
             assert (SITE / href).is_file(), href
     assert not re.search(r"@import|url\(|//", (SITE / "case-study.css").read_text())
     links = re.findall(r"https?://[^\"'\s)]+", (SITE / "charts.js").read_text())

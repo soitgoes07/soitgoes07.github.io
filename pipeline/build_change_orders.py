@@ -6,7 +6,7 @@ from pathlib import Path
 
 from pipeline import change_order_charts as charts, change_order_sentences as words
 from pipeline.build_market import both_sizes, table
-from pipeline.slots import fill, load
+from pipeline.slots import add_contacts, fill, load
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "site" / "change-orders.html"
@@ -112,7 +112,7 @@ def build(out=None):
         if "{{" + name + "}}" not in page:
             raise ValueError(f"the template has no place for {name}")
         page = page.replace("{{" + name + "}}", html)
-    return fill(page, out)
+    return fill(add_contacts(page), out)
 
 
 if __name__ == "__main__":

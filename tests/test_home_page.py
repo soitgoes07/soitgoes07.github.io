@@ -165,7 +165,8 @@ def test_a_fact_without_an_approval_date_stops_the_build():
     "I organized 10,000+ past estimates and six years of job-cost data to find the staffing level with the "
     "lowest job cost, and I learned along the way that estimators tended to underbid the jobs they won.",
     "I'd love to join a team as a pricing, financial or data analyst and help people make sense of their "
-    "numbers, and I'm open to relocating. Thank you for taking the time to look through my work.",
+    "numbers, and I'm open to relocating. Thank you for taking the time to look through my work. "
+    "If you'd like to talk, please email me at abeaman95@gmail.com or find me on LinkedIn.",
 ])
 def test_the_approved_wording_is_used_exactly(text):
     assert text in visible_text(PAGE.read_text())
@@ -223,8 +224,21 @@ def test_nothing_loads_from_outside_the_site():
 def test_links_lead_to_pages_that_exist():
     for tag, attrs in Reader(PAGE.read_text()).tags:
         href = attrs.get("href")
-        if href and "//" not in href and not href.startswith("#"):
+        if href and "//" not in href and not href.startswith("#") and href != slots.email_link():
             assert (SITE / href).is_file(), href
+
+
+def test_every_page_has_the_approved_contacts_and_no_others():
+    """Aaron, Dec 27, 2026. Another email address or profile, on any page, fails here."""
+    assert slots.contact("linkedin") == "https://www.linkedin.com/in/aaronbeaman"
+    assert slots.email_link() == "mailto:abeaman95@gmail.com"
+    pages = sorted(SITE.glob("*.html"))
+    assert len(pages) >= 4
+    for page in pages:
+        html = page.read_text()
+        assert set(re.findall(r"mailto:[^\"]*", html)) == {slots.email_link()}, page.name
+        assert set(re.findall(r"[\w.+-]+@[\w-]+\.[\w.-]+", html)) == {slots.email_link().removeprefix("mailto:")}, page.name
+        assert set(re.findall(r"[^\"]*linkedin\.com[^\"]*", html)) == {slots.contact("linkedin")}, page.name
 
 
 def palettes():

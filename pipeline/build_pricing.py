@@ -12,7 +12,7 @@ from pipeline import pricing_charts as charts, pricing_sentences as words
 from pipeline.build_change_orders import STATUS, details
 from pipeline.build_market import both_sizes, table
 from pipeline.pricing_states import STATES
-from pipeline.slots import fill, load
+from pipeline.slots import add_contacts, fill, load
 
 HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "site" / "pricing.html"
@@ -219,7 +219,7 @@ def build(out=None, states=None, css=None):
         if "{{" + name + "}}" not in page:
             raise BuildError(f"the template has no place for {name}")
         page = page.replace("{{" + name + "}}", html)
-    return fill(page, out)
+    return fill(add_contacts(page), out)
 
 
 if __name__ == "__main__":
