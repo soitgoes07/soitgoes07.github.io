@@ -10,6 +10,16 @@
   margin-bottom: 0.5rem;
 }
 
+.scroll + p {
+  margin-top: 1.25rem;
+}
+
+.question {
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
 .finding {
   font-size: 1.25rem;
   line-height: 1.5;

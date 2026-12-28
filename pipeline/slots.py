@@ -66,7 +66,9 @@ FORMATS = {
     "pct0": lambda v: signed(f"{100 * v:.0f}%"),
     "pct1": lambda v: signed(f"{100 * v:.1f}%"),
     "pct2": lambda v: signed(f"{100 * v:.2f}%"),
+    "fall0": lambda v: f"{100 * abs(v):.0f}%",
     "fall1": lambda v: f"{100 * abs(v):.1f}%",             # a fall, stated without its minus sign
+    "points1": lambda v: f"{100 * abs(v):.1f}",             # a miss, stated without its sign
     "points2": lambda v: f"{100 * v:.2f}",
     "points3": lambda v: f"{100 * v:.3f}",
     "rate1": lambda v: f"{v:.1f}",
@@ -77,6 +79,8 @@ FORMATS = {
     "year": str,
     "raw": lambda v: signed(str(v)) if isinstance(v, (int, float)) else str(v),
     "dollars2": lambda v: f"${v:.2f}",
+    "dollars0": lambda v: money(v, 0),
+    "million1": lambda v: money(v, 1, " million", 1e6),
     "billion1": lambda v: money(v, 1, " billion", 1e9),
     "billion2": lambda v: money(v, 2, " billion", 1e9),
     "million0": lambda v: money(v, 0, " million", 1e6),

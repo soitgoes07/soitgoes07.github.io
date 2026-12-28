@@ -24,18 +24,32 @@
   <main class="case case-pricing">
     <section>
       <h1>What does it cost to win?</h1>
-      <p>I wanted to know what a higher price would have cost the winners, so I replayed public highway bids to see which jobs they would still have won.</p>
+      <p class="question">How much higher could the winner have bid and still won the job?</p>
+      <p>Highway work is priced in sealed bids. Every contractor turns in a price without seeing the others, and the lowest usually wins. Once the bids are opened, the state publishes all of them, which means I can go back and see how close each job really was.</p>
+
+      <h3>Here's how it looks on real jobs</h3>
+      <p>{{jobs_opened}} I chose a job that would have been lost and another that wouldn't.</p>
+      {{real_jobs_table}}
+      <p>{{real_jobs}}</p>
+
+      <h3>Then I did the same thing for {{pricing:meta.jobs|count}} jobs</h3>
+      <p>{{bids}}</p>
       <p class="finding">{{finding}}</p>
-      <p>{{break_even}} Below that, the extra profit on the jobs you keep outweighs the jobs you lose.</p>
-      <p><strong>The decision it supports:</strong> whether to raise prices, and by how much.</p>
-      <p><strong>The skill it shows:</strong> price sensitivity and break-even analysis, on public bids from different states.</p>
+
+      <h3>What that does to profit</h3>
+      <p>Whether a raise is worth it depends on how much profit is in the price. {{pictured}}</p>
+      {{pictured_table}}
+      <p>{{balance}}</p>
+
+      <p><strong>The decision it supports:</strong> whether to raise prices, by how much, and what to expect on the next round of bids.</p>
+      <p><strong>The skill it shows:</strong> price sensitivity, break-even analysis and a tested forecast, on public bids from different states.</p>
       <ul class="cards" role="list">{{cards}}</ul>
       <p class="small">Bids opened {{pricing:meta.first_day|date}} to {{pricing:meta.last_day|date}}. The dates covered differ by state and are listed under "Method and sources".</p>
     </section>
 
     <section id="raise">
       <h2>What a higher price would have cost</h2>
-      <p>In a sealed bid, the lowest price usually wins, and everyone's price is published afterward. So I can replay each job: raise the winner's price, leave every other bid alone, and see whether it still wins.</p>
+      <p>I ran the same test at a range of prices: raise the winner's bid, leave every other bid alone, and see whether it still wins. {{break_even}}</p>
       <p class="hint">Move the sliders to try your own numbers, or point to the chart.</p>
       {{calculator}}
       {{legend}}
@@ -53,6 +67,15 @@
         {{slice_table}}
       </details>
       <p><strong>The main limit:</strong> this looks back. A bidder can't see the other prices beforehand, and competitors might not hold still if someone changed how they price. It also counts every job as the same size, and leaves out the cost of having less work.</p>
+    </section>
+
+    <section id="forecast">
+      <h2>How this can help forecast prices</h2>
+      <p>Pricing the next job means guessing what everyone else will bid. Past bids show how close together those prices usually land, so I can estimate the chance of still winning at a higher price and weigh it against the extra profit.</p>
+      <p>That only helps if the past is a fair guide, so I used each year's bids to forecast the next year's and then compared the forecast with what happened. {{forecast}}</p>
+      {{forecast_table}}
+      <p>I'd use this to plan prices across a year of bids, and I'd update it as new results come in. It can't tell you the winning price on a single job, because that depends on who shows up and how much they want the work. {{forecast_missing}}</p>
+      <p>I think a similar approach would work for any business that keeps a record of the quotes it won and lost.</p>
     </section>
 
     <section id="gap">

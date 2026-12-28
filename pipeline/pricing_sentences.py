@@ -66,7 +66,77 @@ def break_even_sentence(s):
     if not keys:
         return f"None of the winners would have lost a job at {RAISE} more."
     parts = [f"{slot(f'groups.{k}.curve.{i}.break_even', 'pct1')} of the price in {s['groups'][k]['label']}" for k in keys]
-    return f"That raise pays off only for a bidder whose profit is below {in_list(parts)}."
+    return f"A {RAISE} raise pays off only for a bidder whose profit is below {in_list(parts)}."
+
+
+# ---- the opening ----
+
+def jobs_opened_sentence(s):
+    """When the example jobs' bids were opened, and what was done to them."""
+    jobs = s["examples"]
+    same = len({(j["state"], j["opened"]) for j in jobs}) == 1
+    start = f"{jobs[0]['state']} opened the bids for each of these on {slot('examples.0.opened', 'date')}. " if same else ""
+    return f"{start}I added {RAISE} to the winner's price and left everyone else's alone."
+
+
+def real_jobs_sentence(s):
+    parts = []
+    for i, j in enumerate(s["examples"]):
+        start = f"In {j['place']}, "
+        if j["wins"]:
+            parts.append(f"{start}they'd still have won, with {slot(f'examples.{i}.extra', 'dollars0')} more for the same work.")
+        elif j["over"] > 0:
+            parts.append(f"{start}the higher price would have been {slot(f'examples.{i}.over', 'dollars0')} above the next bid, so the winner would have lost the job.")
+        else:
+            parts.append(f"{start}the higher price would only have matched the next bid, so I count the job as lost.")
+    return " ".join(sorted(parts, key=lambda p: "still have won" in p))
+
+
+def bids_sentence(s):
+    return (f"I kept every job where the winner had competition, which gave me {slot('meta.bids', 'count')} public bids from "
+            f"{in_list([v['name'] for v in s['states'].values()])}.")
+
+
+def pictured_sentence(s):
+    k = leads(s)[0]
+    return (f"Picture a contractor who wins {slot('meta.pictured', 'count')} jobs in {s['groups'][k]['label']}, each worth {slot('meta.price', 'million0')}. "
+            f"After a {RAISE} raise, they'd keep about {slot(f'groups.{k}.pictured.kept', 'count')} of them.")
+
+
+def pictured_result(change):
+    return "About the same" if abs(change) < SAME / 2 else "more" if change > 0 else "less"
+
+
+def balance_sentence(s):
+    """Why the same raise can help one contractor and hurt another."""
+    k = leads(s)[0]
+    g, i = s["groups"][k], raised(s)
+    p = f"groups.{k}.pictured"
+    thin, thick = (pictured_result(g["pictured"][x]["change"]) for x in ("thin", "thick"))
+    if g["curve"][i]["break_even"] is None:
+        return "None of the jobs would have been lost, so the raise pays off at any profit."
+    point = f"It balances out when profit is {slot(f'groups.{k}.curve.{i}.break_even', 'pct1')} of the price."
+    if (thin, thick) != ("more", "less"):
+        return f"What matters is how the extra on each job compares with the profit on the jobs that are lost. {point}"
+    return (f"The contractor with the thinner profit comes out ahead, because the raise is a big step up from {slot(f'{p}.thin.each', 'dollars0')} a job. "
+            f"The other was already making {slot(f'{p}.thick.each', 'dollars0')} a job, so losing about {slot(f'{p}.lost', 'count')} of them hurts more. {point}")
+
+
+# ---- forecasting ----
+
+def forecast_sentence(s):
+    f = s["forecast"]
+    if not f["count"]:
+        return "No group has enough jobs in back-to-back years to test this yet."
+    return (f"I could test that {slot('forecast.count', 'count')} times. The forecast of how many jobs a winner would keep at {RAISE} more was usually off by "
+            f"about {slot('forecast.usual', 'points1')} percentage points, and {slot('forecast.largest', 'points1')} at the most.")
+
+
+def forecast_missing(s):
+    """The groups that couldn't be tested."""
+    tested = {t["group"] for t in s["forecast"]["tries"]}
+    gone = [g["label"] for k, g in s["groups"].items() if k not in tested]
+    return f"A year counts only if it has at least {slot('meta.min_jobs', 'count')} jobs" + (f", so I couldn't test {in_list(gone)}." if gone else ".")
 
 
 def example_sentence(s):

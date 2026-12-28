@@ -59,6 +59,31 @@ def calculator_data(s):
     return escape(json.dumps(data, ensure_ascii=False))
 
 
+def real_jobs_table(s):
+    """A column for each job, so the table fits a phone."""
+    jobs = range(len(s["examples"]))
+    rows = [[label] + [slot(f"examples.{i}.{field}", "dollars0") for i in jobs]
+            for label, field in (("Winning bid", "winning_bid"), (f"With {words.RAISE} added", "raised"), ("Second-lowest bid", "second"))]
+    rows.append(["Result"] + [f"<strong>{'Still wins' if j['wins'] else 'Loses the job'}</strong>" for j in s["examples"]])
+    return table("Real bids, before and after the raise", [""] + [f"{slot(f'examples.{i}.name', 'text')}, {s['examples'][i]['place']}" for i in jobs], rows, {i + 1 for i in jobs})
+
+
+def pictured_table(s):
+    rows, k = [], words.leads(s)[0]
+    for x in ("thin", "thick"):
+        p, change = f"groups.{k}.pictured.{x}", s["groups"][k]["pictured"][x]["change"]
+        result = words.pictured_result(change)
+        rows.append([f"{slot(f'{p}.margin', 'pct0')} of the price", slot(f"{p}.before", "million1"), slot(f"{p}.after", "million1"),
+                     f"<strong>{result if result == 'About the same' else f'Earns {slot(f'{p}.change', 'fall0')} {result}'}</strong>"])
+    return table("Total profit on those jobs", ["Profit today", "Before the raise", "After the raise", "Result"], rows, {1, 2})
+
+
+def forecast_table(s):
+    rows = [[f"{s['groups'][t['group']]['label']}, {slot(f'forecast.tries.{i}.to', 'year')}", slot(f"forecast.tries.{i}.forecast", "pct1"),
+             slot(f"forecast.tries.{i}.actual", "pct1"), slot(f"forecast.tries.{i}.miss", "points1")] for i, t in enumerate(s["forecast"]["tries"])]
+    return details("See every forecast", table(f"Share of wins kept at {words.RAISE} more, forecast from the year before", ["Jobs and year", "Forecast", "Actual", "Off by (points)"], rows, {1, 2, 3})) if rows else ""
+
+
 def curve_table(s):
     steps = [words.at(s, v / 100) for v in (1, 2, 3, 5, 10, 15) if v / 100 <= s["meta"]["top"] + 1e-9]
     first = next(iter(s["groups"]))
@@ -206,7 +231,10 @@ def build(out=None, states=None, css=None):
         if len(re.findall(rf"--state-{x.key}:", css)) != 2:
             raise BuildError(f"{x.name} needs a color: add --state-{x.key} to site/style.css, for light and dark")
     blocks = {
-        "finding": words.finding(s), "break_even": words.break_even_sentence(s), "cards": cards(s), "legend": legend(s), "calculator": calculator(s),
+        "finding": words.finding(s), "jobs_opened": words.jobs_opened_sentence(s), "real_jobs_table": real_jobs_table(s), "real_jobs": words.real_jobs_sentence(s),
+        "bids": words.bids_sentence(s), "pictured": words.pictured_sentence(s), "pictured_table": pictured_table(s), "balance": words.balance_sentence(s),
+        "forecast": words.forecast_sentence(s), "forecast_missing": words.forecast_missing(s), "forecast_table": forecast_table(s),
+        "break_even": words.break_even_sentence(s), "cards": cards(s), "legend": legend(s), "calculator": calculator(s),
         "calculator_data": calculator_data(s), "curve_chart": figure(lambda size: charts.curves(size, out)), "example": words.example_sentence(s),
         "curve_table": curve_table(s), "size": words.size_sentence(s), "slice_table": slice_table(s), "gap": words.gap_sentence(s), "dollars": words.dollars_sentence(s),
         "gap_chart": figure(lambda size: charts.gaps(size, out)), "gap_table": gap_table(s), "estimate_sections": estimate_sections(s, out),

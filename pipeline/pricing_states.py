@@ -37,6 +37,7 @@ class State:
     point_out: dict = field(default_factory=dict)       # flag: what the page says about the jobs that have it, after their number
     plain_names: dict = field(default_factory=dict)     # item code, or the state's name if it has no codes: plain name; others keep the state's wording
     painting: frozenset = frozenset()                   # first part of the item codes for painting steel bridges
+    examples: dict = field(default_factory=dict)        # opening_id: plain name, for the real jobs the page opens with
 
 
 # Each state's color is --state-<key> in site/style.css.
@@ -46,6 +47,7 @@ STATES = (
           (Group("tx_construction", "Texas construction", "Construction"),
            Group("tx_maintenance", "Texas maintenance", "Maintenance", dashed=True)),
           painting=frozenset({"446", "4010", "5011"}),
+          examples={"0028-03-119_2026-12-02": "Bridge maintenance on US 90", "1469-01-025_2026-12-02": "Road resurfacing (seal coat)"},
           plain_names={"500-7001": "Mobilization", "500-7002": "Mobilization (callout)", "110-7001": "Roadway excavation",
                        "132-7006": "Embankment, type C", "100-7002": "Clearing the right of way", "401-7001": "Flowable backfill",
                        "247-7067": "Flexible base, 8 inches",

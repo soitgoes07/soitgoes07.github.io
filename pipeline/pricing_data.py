@@ -2,7 +2,8 @@
 
 Run from the repository root:  python -m pipeline.pricing_data
 Reads data/clean/wide/, data/checks/ and the download manifest for the states in pricing_states.py; writes
-site/chart-data/pricing/summary.json. Only totals are published: no contract's or contractor's own figures.
+site/chart-data/pricing/summary.json. Only totals are published, apart from the example jobs named in pricing_states.py. No
+contractor is ever named.
 """
 import json
 import math
@@ -25,6 +26,8 @@ OUT = ROOT / "site" / "chart-data" / "pricing" / "summary.json"
 
 STEP, TOP = 0.005, 0.15         # price increases worked out: every half percent, up to 15%
 RAISE, MARGIN = 0.03, 0.08      # the page's example: a 3% increase, and the calculator's starting margin
+THIN, THICK = 0.05, MARGIN      # the profits compared in the opening's table
+PICTURED, PRICE = 100, 1_000_000    # that table pictures this many jobs at this price
 MIN_JOBS = 100                  # a group with fewer jobs isn't shown: its 95% range would be about 20 points wide
 MIN_ITEM_JOBS = 30              # an item, or a kind of work, is ranked only if this many jobs have it
 MIN_ADJUST = 500                # jobs needed for the adjusted comparison
@@ -173,9 +176,42 @@ def curve(gaps):
     return out
 
 
-def example(gaps):
-    """What the example increase does to total profit at the example margin, if every job is the same size."""
-    return (MARGIN + RAISE) * kept(gaps, RAISE) / MARGIN - 1
+def example(gaps, margin=MARGIN):
+    """What the example increase does to total profit at this margin, if every job is the same size."""
+    return (margin + RAISE) * kept(gaps, RAISE) / margin - 1
+
+
+def pictured(gaps):
+    """The same result as dollars, for a set of equal jobs at a thin and a thick margin."""
+    before = lambda m: m * PICTURED * PRICE
+    return {name: {"margin": m, "each": m * PRICE, "before": before(m), "after": before(m) * (1 + example(gaps, m)), "change": example(gaps, m)}
+            for name, m in (("thin", THIN), ("thick", THICK))} | {"kept": round(PICTURED * kept(gaps, RAISE)), "lost": PICTURED - round(PICTURED * kept(gaps, RAISE))}
+
+
+def real_jobs(state, jobs, doubt):
+    """The example jobs, with the winner's price raised and the second-lowest bid left alone."""
+    out = []
+    for key, name in state.examples.items():
+        if key not in jobs.index or key in doubt or not jobs.gap[key] >= 0:
+            raise LayoutError(f"{state.name}: example job {key} is missing, has a known problem or had no competition")
+        j = jobs.loc[key]
+        raised = j.low * (1 + RAISE)
+        out.append({"name": name, "place": j.place, "state": state.name, "opened": j.opened, "winning_bid": j.low, "raised": raised, "second": j.second,
+                    "wins": bool(j.gap > RAISE + 1e-12), "extra": raised - j.low, "over": raised - j.second})
+    return out
+
+
+def forecasts(groups):
+    """Each year's share of wins kept, used as the forecast for the next year. Only years with enough jobs count."""
+    tries = []
+    for key, g in groups.items():
+        years = g["slices"]["years"]
+        for y in years:
+            if (after := str(int(y) + 1)) in years:
+                was, came = years[y]["kept"], years[after]["kept"]
+                tries.append({"group": key, "from": int(y), "to": int(after), "forecast": was, "actual": came, "miss": came - was})
+    misses = [abs(t["miss"]) for t in tries]
+    return {"tries": tries, "count": len(tries), "usual": float(np.median(misses)) if tries else None, "largest": max(misses, default=None)}
 
 
 def doubtful(rows):
@@ -201,9 +237,9 @@ def group_summary(group, state, jobs, doubt):
     clean = two[~two.index.isin(doubt)]
     q = two.gap.quantile([.25, .5, .75])
     left = (two.second - two.low).sum()
-    return {"label": group.label, "state": state.key, "dashed": group.dashed, "openings": len(jobs), "jobs": len(two), "one_bid": int((jobs.bids == 1).sum()),
+    return {"label": group.label, "state": state.key, "dashed": group.dashed, "openings": len(jobs), "jobs": len(two), "bids": int(two.bids.sum()), "one_bid": int((jobs.bids == 1).sum()),
             "first_day": jobs.opened.min(), "last_day": jobs.opened.max(), "curve": curve(two.gap), "slices": slices(two),
-            "example": example(two.gap), "ties": int((two.gap == 0).sum()),
+            "example": example(two.gap), "pictured": pictured(two.gap), "ties": int((two.gap == 0).sum()),
             "without_doubtful": {"left_out": len(two) - len(clean), "kept": kept(clean.gap, RAISE), "gap": clean.gap.median()},
             "gap": {"from": q[.25], "median": q[.5], "to": q[.75], "dollars": left, "won": two.low.sum(), "rate": left / two.low.sum()}}
 
@@ -363,21 +399,24 @@ def one_state(state, wide, alone=None):
              "since": state.since, "why_since": state.why_since, "leave_out": [{"contract": k, "why": v} for k, v in state.leave_out.items()],
              "estimates": int((jobs.estimate > 1).sum()), "bids": len(bids) + outside, "rejected": int(bids.rejected.sum()) + outside,
              "all_rejected": rows.opening_id.nunique() - len(jobs) + outside_jobs,
+             "examples": real_jobs(state, jobs, doubt),
              "point_out": [{"text": text, "jobs": int(rows.opening_id[has_flag(rows, {flag})].nunique())} for flag, text in state.point_out.items()]}
     return facts, groups, estimates, waiting
 
 
 def compute(states=STATES, read=read_state, results=check_results, when=downloaded, alone=read_totals_only):
     summary = {"meta": {"raise": RAISE, "margin": MARGIN, "step": STEP, "top": TOP, "min_jobs": MIN_JOBS, "min_item_jobs": MIN_ITEM_JOBS,
-                        "many": MANY, "reference": REFERENCE, "top_items": TOP_ITEMS, "draws": DRAWS, "confidence": 0.95},
-               "states": {}, "groups": {}, "estimates": {}, "waiting": []}
+                        "many": MANY, "pictured": PICTURED, "price": PRICE, "reference": REFERENCE, "top_items": TOP_ITEMS, "draws": DRAWS, "confidence": 0.95},
+               "states": {}, "groups": {}, "estimates": {}, "examples": [], "waiting": []}
     for state in states:
         facts, groups, estimates, waiting = one_state(state, read(state), alone(state))
+        summary["examples"] += facts.pop("examples")
         summary["states"][state.key] = facts | {"downloaded": when(state)} | results(state)
         summary["groups"] |= groups
         summary["estimates"] |= estimates
         summary["waiting"] += waiting
-    summary["meta"] |= {"jobs": sum(g["jobs"] for g in summary["groups"].values()),
+    summary["forecast"] = forecasts(summary["groups"])
+    summary["meta"] |= {"jobs": sum(g["jobs"] for g in summary["groups"].values()), "bids": sum(g["bids"] for g in summary["groups"].values()),
                         "first_day": min(s["first_day"] for s in summary["states"].values()),
                         "last_day": max(s["last_day"] for s in summary["states"].values())}
     summary = rounded(summary)

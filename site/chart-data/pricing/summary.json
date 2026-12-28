@@ -7,11 +7,14 @@
   "min_jobs": 100,
   "min_item_jobs": 30,
   "many": 8,
+  "pictured": 100,
+  "price": 1000000,
   "reference": 3,
   "top_items": 3,
   "draws": 200,
   "confidence": 0.95,
   "jobs": 6571,
+  "bids": 28003,
   "first_day": "2016-01-13",
   "last_day": "2026-12-17"
  },
@@ -626,6 +629,7 @@
    "dashed": false,
    "openings": 1561,
    "jobs": 1537,
+   "bids": 9335,
    "one_bid": 24,
    "first_day": "2024-09-06",
    "last_day": "2026-12-02",
@@ -906,6 +910,24 @@
     }
    },
    "example": -0.041884,
+   "pictured": {
+    "thin": {
+     "margin": 0.05,
+     "each": 50000.0,
+     "before": 5000000.0,
+     "after": 5574495.770982,
+     "change": 0.114899
+    },
+    "thick": {
+     "margin": 0.08,
+     "each": 80000.0,
+     "before": 8000000.0,
+     "after": 7664931.685101,
+     "change": -0.041884
+    },
+    "kept": 70,
+    "lost": 30
+   },
    "ties": 0,
    "without_doubtful": {
     "left_out": 31,
@@ -927,6 +949,7 @@
    "dashed": true,
    "openings": 2617,
    "jobs": 2302,
+   "bids": 9344,
    "one_bid": 315,
    "first_day": "2024-11-13",
    "last_day": "2026-12-17",
@@ -1207,6 +1230,24 @@
     }
    },
    "example": 0.084112,
+   "pictured": {
+    "thin": {
+     "margin": 0.05,
+     "each": 50000.0,
+     "before": 5000000.0,
+     "after": 6307558.644657,
+     "change": 0.261512
+    },
+    "thick": {
+     "margin": 0.08,
+     "each": 80000.0,
+     "before": 8000000.0,
+     "after": 8672893.136403,
+     "change": 0.084112
+    },
+    "kept": 79,
+    "lost": 21
+   },
    "ties": 5,
    "without_doubtful": {
     "left_out": 21,
@@ -1228,6 +1269,7 @@
    "dashed": false,
    "openings": 424,
    "jobs": 403,
+   "bids": 1719,
    "one_bid": 21,
    "first_day": "2021-01-07",
    "last_day": "2026-12-17",
@@ -1499,6 +1541,24 @@
     "years": {}
    },
    "example": -0.013958,
+   "pictured": {
+    "thin": {
+     "margin": 0.05,
+     "each": 50000.0,
+     "before": 5000000.0,
+     "after": 5736972.704715,
+     "change": 0.147395
+    },
+    "thick": {
+     "margin": 0.08,
+     "each": 80000.0,
+     "before": 8000000.0,
+     "after": 7888337.468983,
+     "change": -0.013958
+    },
+    "kept": 72,
+    "lost": 28
+   },
    "ties": 0,
    "without_doubtful": {
     "left_out": 0,
@@ -1520,6 +1580,7 @@
    "dashed": false,
    "openings": 1096,
    "jobs": 989,
+   "bids": 3753,
    "one_bid": 48,
    "first_day": "2016-01-13",
    "last_day": "2026-12-16",
@@ -1808,6 +1869,24 @@
     }
    },
    "example": 0.123357,
+   "pictured": {
+    "thin": {
+     "margin": 0.05,
+     "each": 50000.0,
+     "before": 5000000.0,
+     "after": 6535894.843276,
+     "change": 0.307179
+    },
+    "thick": {
+     "margin": 0.08,
+     "each": 80000.0,
+     "before": 8000000.0,
+     "after": 8986855.409505,
+     "change": 0.123357
+    },
+    "kept": 82,
+    "lost": 18
+   },
    "ties": 0,
    "without_doubtful": {
     "left_out": 113,
@@ -1829,6 +1908,7 @@
    "dashed": false,
    "openings": 1774,
    "jobs": 1340,
+   "bids": 3852,
    "one_bid": 434,
    "first_day": "2021-02-05",
    "last_day": "2026-12-11",
@@ -2125,6 +2205,24 @@
     }
    },
    "example": 0.11847,
+   "pictured": {
+    "thin": {
+     "margin": 0.05,
+     "each": 50000.0,
+     "before": 5000000.0,
+     "after": 6507462.686567,
+     "change": 0.301493
+    },
+    "thick": {
+     "margin": 0.08,
+     "each": 80000.0,
+     "before": 8000000.0,
+     "after": 8947761.19403,
+     "change": 0.11847
+    },
+    "kept": 81,
+    "lost": 19
+   },
    "ties": 0,
    "without_doubtful": {
     "left_out": 23,
@@ -2731,6 +2829,119 @@
    "painting": null
   }
  },
+ "examples": [
+  {
+   "name": "Bridge maintenance on US 90",
+   "place": "Beaumont",
+   "state": "Texas",
+   "opened": "2026-12-02",
+   "winning_bid": 4776360.42,
+   "raised": 4919651.2326,
+   "second": 4856029.83,
+   "wins": false,
+   "extra": 143290.8126,
+   "over": 63621.4026
+  },
+  {
+   "name": "Road resurfacing (seal coat)",
+   "place": "Fort Worth",
+   "state": "Texas",
+   "opened": "2026-12-02",
+   "winning_bid": 4085501.12,
+   "raised": 4208066.1536,
+   "second": 4744641.51,
+   "wins": true,
+   "extra": 122565.0336,
+   "over": -536575.3564
+  }
+ ],
  "waiting": [],
+ "forecast": {
+  "tries": [
+   {
+    "group": "tx_construction",
+    "from": 2025,
+    "to": 2026,
+    "forecast": 0.700662,
+    "actual": 0.692308,
+    "miss": -0.008355
+   },
+   {
+    "group": "tx_maintenance",
+    "from": 2025,
+    "to": 2026,
+    "forecast": 0.774806,
+    "actual": 0.801963,
+    "miss": 0.027157
+   },
+   {
+    "group": "wa_all",
+    "from": 2016,
+    "to": 2017,
+    "forecast": 0.752137,
+    "actual": 0.814516,
+    "miss": 0.062379
+   },
+   {
+    "group": "wa_all",
+    "from": 2017,
+    "to": 2018,
+    "forecast": 0.814516,
+    "actual": 0.832061,
+    "miss": 0.017545
+   },
+   {
+    "group": "wa_all",
+    "from": 2018,
+    "to": 2019,
+    "forecast": 0.832061,
+    "actual": 0.841121,
+    "miss": 0.00906
+   },
+   {
+    "group": "tn_all",
+    "from": 2021,
+    "to": 2022,
+    "forecast": 0.830769,
+    "actual": 0.847909,
+    "miss": 0.01714
+   },
+   {
+    "group": "tn_all",
+    "from": 2022,
+    "to": 2023,
+    "forecast": 0.847909,
+    "actual": 0.786026,
+    "miss": -0.061883
+   },
+   {
+    "group": "tn_all",
+    "from": 2023,
+    "to": 2024,
+    "forecast": 0.786026,
+    "actual": 0.795238,
+    "miss": 0.009212
+   },
+   {
+    "group": "tn_all",
+    "from": 2024,
+    "to": 2025,
+    "forecast": 0.795238,
+    "actual": 0.787402,
+    "miss": -0.007837
+   },
+   {
+    "group": "tn_all",
+    "from": 2025,
+    "to": 2026,
+    "forecast": 0.787402,
+    "actual": 0.835979,
+    "miss": 0.048577
+   }
+  ],
+  "count": 10,
+  "usual": 0.017342,
+  "largest": 0.062379
+ },
  "finding": "A winner who had bid 3% higher would have lost between 18% (Washington) and 30% (Texas construction) of those jobs, depending on the state."
 }

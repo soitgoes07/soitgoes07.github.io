@@ -302,6 +302,79 @@ def test_a_state_without_a_color_or_figures_stops_the_build():
         bp.build(OUT | {"pricing": s}, STATES + (new_state("zz"),))
 
 
+# --- the opening and the forecast ------------------------------------------------------------------------------
+
+def test_the_real_jobs_by_hand():
+    a, b = S["examples"]
+    assert (a["winning_bid"], a["second"], a["wins"]) == (4776360.42, 4856029.83, False)          # as printed in the state's file
+    assert (b["winning_bid"], b["second"], b["wins"]) == (4085501.12, 4744641.51, True)
+    assert a["raised"] == pytest.approx(4776360.42 * 1.03) and a["over"] == pytest.approx(4776360.42 * 1.03 - 4856029.83)
+    text = plain(words.real_jobs_sentence(S))
+    assert "In Beaumont, the higher price would have been $63,621 above the next bid" in text
+    assert "In Fort Worth, they'd still have won, with $122,565 more for the same work" in text
+
+
+def test_the_real_jobs_name_no_contractor():
+    assert all(set(j) == {"name", "place", "state", "opened", "winning_bid", "raised", "second", "wins", "extra", "over"} for j in S["examples"])
+
+
+@needs_data
+def test_the_real_jobs_match_the_states_own_file():
+    contracts = ("0028-03-119", "1469-01-025")
+    pages = [p for p in (pd_.ROOT / "data/raw/texas/backfill-2026-12-18").glob("page_*.csv") if any(c.encode() in p.read_bytes() for c in contracts)]
+    raw = pd.concat(pd.read_csv(p, dtype=str, keep_default_na=False) for p in pages)
+    for contract, j in zip(contracts, S["examples"]):
+        rows = raw[raw.isin([contract]).any(axis=1) & ~raw.vendor_name.str.contains("Estimate")]
+        assert sorted(rows.drop_duplicates("vendor_name").bid_total_amount.astype(float))[:2] == [j["winning_bid"], j["second"]]
+
+
+def test_a_real_job_must_be_usable():
+    t = made_up()
+    jobs = pd_.jobs_of(pd_.bids_of(pd_.prepare(new_state(), t)))
+    assert pd_.real_jobs(new_state(examples={"J0": "Paving"}), jobs, set())[0]["winning_bid"] == jobs.low["J0"]
+    for key, doubt in (("missing", set()), ("J0", {"J0"})):
+        with pytest.raises(pd_.LayoutError, match="example job"):
+            pd_.real_jobs(new_state(examples={key: "Paving"}), jobs, doubt)
+
+
+def test_the_pictured_profit_by_hand():
+    p = pd_.pictured(pd.Series([0.01] * 3 + [0.10] * 7))            # at 3% more, 7 of 10 jobs are kept
+    assert (p["kept"], p["lost"]) == (70, 30)
+    assert p["thin"]["before"] == pytest.approx(5e6) and p["thin"]["after"] == pytest.approx(70 * 80_000)
+    assert p["thick"]["before"] == pytest.approx(8e6) and p["thick"]["after"] == pytest.approx(70 * 110_000)
+
+
+def test_the_forecasts_by_hand():
+    group = lambda **years: {"slices": {"years": {y[1:]: {"jobs": 100, "kept": k} for y, k in years.items()}}}
+    f = pd_.forecasts({"a": group(y2020=0.70, y2021=0.75, y2023=0.90), "b": group(y2020=0.80, y2021=0.79), "c": group()})
+    assert [(t["group"], t["from"], t["to"], round(t["miss"], 6)) for t in f["tries"]] == [("a", 2020, 2021, 0.05), ("b", 2020, 2021, -0.01)]     # 2023 has no 2022 before it
+    assert f["count"] == 2 and f["usual"] == pytest.approx(0.03) and f["largest"] == pytest.approx(0.05)
+    assert pd_.forecasts({"c": group()}) == {"tries": [], "count": 0, "usual": None, "largest": None}
+
+
+def test_every_forecast_matches_the_yearly_results():
+    tries = S["forecast"]["tries"]
+    for t in tries:
+        years = S["groups"][t["group"]]["slices"]["years"]
+        assert (t["forecast"], t["actual"]) == (years[str(t["from"])]["kept"], years[str(t["to"])]["kept"])
+        assert min(years[str(t["from"])]["jobs"], years[str(t["to"])]["jobs"]) >= pd_.MIN_JOBS
+    assert S["forecast"]["count"] == len(tries) and S["forecast"]["usual"] == pytest.approx(median(abs(t["miss"]) for t in tries), abs=2e-6)
+    assert S["forecast"]["largest"] == pytest.approx(max(abs(t["miss"]) for t in tries), abs=2e-6)
+
+
+def test_opening_wording_follows_the_values():
+    k = "groups__tx_construction__pictured__"
+    assert "thinner profit comes out ahead" in words.balance_sentence(S)
+    for change in ({k + "thin__change": -0.1}, {k + "thick__change": 0.1}):
+        assert "comes out ahead" not in words.balance_sentence(changed(**change))
+    assert [words.pictured_result(v) for v in (0.1, -0.1, 0.001)] == ["more", "less", "About the same"]
+    assert "only have matched" in words.real_jobs_sentence(changed(examples__0__over=0.0))
+    assert "opened the bids" not in words.jobs_opened_sentence(changed(examples__0__opened="2026-11-01"))
+    assert "couldn't test Oregon" in words.forecast_missing(S)
+    none = changed(forecast={"tries": [], "count": 0, "usual": None, "largest": None})
+    assert "enough jobs in back-to-back years" in words.forecast_sentence(none) and bp.forecast_table(none) == ""
+
+
 # --- the page ------------------------------------------------------------------------------------------------
 
 def test_every_number_on_the_page_comes_from_the_output_file():
