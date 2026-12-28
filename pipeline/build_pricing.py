@@ -81,7 +81,8 @@ def pictured_table(s):
 def forecast_table(s):
     rows = [[f"{s['groups'][t['group']]['label']}, {slot(f'forecast.tries.{i}.to', 'year')}", slot(f"forecast.tries.{i}.forecast", "pct1"),
              slot(f"forecast.tries.{i}.actual", "pct1"), slot(f"forecast.tries.{i}.miss", "points1")] for i, t in enumerate(s["forecast"]["tries"])]
-    return details("See every forecast", table(f"Share of wins kept at {words.RAISE} more, forecast from the year before", ["Jobs and year", "Forecast", "Actual", "Off by (points)"], rows, {1, 2, 3})) if rows else ""
+    return details("See every forecast", table(f"Share of wins kept at {words.RAISE} more, forecast from the year before", ["Jobs and year", "Forecast", "Actual", "Off by (points)"], rows, {1, 2, 3}) +
+                   '<p class="small">The last column is worked out before rounding, so it can differ slightly from the figures shown.</p>') if rows else ""
 
 
 def curve_table(s):
