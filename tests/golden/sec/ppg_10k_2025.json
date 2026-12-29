@@ -1,0 +1,70 @@
+{
+  "confirmed_by_owner": "2026-12-28",
+  "source": "drafted from the filing's plain text, then compared with the filing by the owner; some labels are shortened",
+  "filing": "fpa_ppg_10k_2025.htm",
+  "where": "Item 7, Performance of Reportable Business Segments (pages 24 to 26)",
+  "dollars_in": "millions",
+  "segments": [
+    {
+      "segment": "Global Architectural Coatings",
+      "sales_2025": "3,838",
+      "sales_2024": "3,921",
+      "parts": [
+        {
+          "line": "Divestitures",
+          "percent": "-3%"
+        },
+        {
+          "line": "Lower sales volumes",
+          "percent": "-2%"
+        },
+        {
+          "line": "Higher selling prices",
+          "percent": "+2%"
+        },
+        {
+          "line": "Favorable foreign currency translation",
+          "percent": "+1%"
+        }
+      ]
+    },
+    {
+      "segment": "Performance Coatings",
+      "sales_2025": "5,513",
+      "sales_2024": "5,237",
+      "parts": [
+        {
+          "line": "Higher selling prices",
+          "percent": "+3%"
+        },
+        {
+          "line": "Higher sales volumes",
+          "percent": "+2%"
+        }
+      ]
+    },
+    {
+      "segment": "Industrial Coatings",
+      "sales_2025": "6,524",
+      "sales_2024": "6,687",
+      "parts": [
+        {
+          "line": "Divestitures",
+          "percent": "-4%"
+        },
+        {
+          "line": "Lower selling prices",
+          "percent": "-1%"
+        },
+        {
+          "line": "Higher sales volumes",
+          "percent": "+2%"
+        },
+        {
+          "line": "Favorable foreign currency translation",
+          "percent": "+1%"
+        }
+      ]
+    }
+  ]
+}

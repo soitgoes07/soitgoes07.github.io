@@ -1,0 +1,41 @@
+{
+  "confirmed_by_owner": "2026-12-28",
+  "source": "drafted from the filing's plain text, then compared with the filing by the owner; some labels are shortened",
+  "filing": "fpa_shw_2025-01-30.htm",
+  "where": "the 2025 guidance table, then the Regulation G table near the end",
+  "dollars_in": "per share",
+  "sales_plan_in_the_table": "Up low-single digit %",
+  "guidance_table": {
+    "reported": [
+      "10.70",
+      "11.10"
+    ],
+    "adjusted": [
+      "11.65",
+      "12.05"
+    ]
+  },
+  "result_2024": {
+    "reported": "10.55",
+    "amortization, after tax": ".78",
+    "adjusted": "11.33"
+  },
+  "plan_2025": {
+    "reported": [
+      "10.70",
+      "11.10"
+    ],
+    "amortization": [
+      ".80",
+      ".80"
+    ],
+    "severance": [
+      ".15",
+      ".15"
+    ],
+    "adjusted": [
+      "11.65",
+      "12.05"
+    ]
+  }
+}
