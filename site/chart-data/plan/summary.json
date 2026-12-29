@@ -1,12 +1,19 @@
 {
  "meta": {
   "first_year": 2019,
+  "year_before": 2018,
   "last_year": 2025,
+  "prior_year": 2024,
+  "rounded_to": 10000000,
   "newest_filing": "2026-10-27",
   "filings": 20,
   "load": "passed",
   "checks_run": 15,
   "checks_passed": 15
+ },
+ "split": {
+  "year": "2021",
+  "shares": 3
  },
  "scorecard": {
   "adjusted": {
@@ -79,6 +86,8 @@
    "inside": 2,
    "above": 2,
    "below": 3,
+   "narrowest": 0.014925373134328358,
+   "widest": 0.04216867469879518,
    "typical_miss": 0.06406926406926407,
    "largest_miss": 0.2469879518072289
   },
@@ -152,6 +161,8 @@
    "inside": 1,
    "above": 2,
    "below": 4,
+   "narrowest": 0.016481252575195716,
+   "widest": 0.055632823365785816,
    "typical_miss": 0.08714918759231906,
    "largest_miss": 0.2865090403337969
   }
@@ -167,39 +178,55 @@
    "plan_to": 11.1
   }
  },
+ "ppg_plan": {
+  "year": "2025",
+  "plan_from": 7.75,
+  "plan_to": 8.05,
+  "result": 7.58,
+  "verdict": "below",
+  "sales_words": "organic sales growth of a low single-digit percentage for the year",
+  "organic_growth": 0.02
+ },
  "sales_plans": {
   "2019": {
    "words": "For the full year 2019, we expect core net sales to increase four to seven percent",
+   "in_numbers": true,
    "sales": 17900800000.0,
    "growth": 0.02089024494567852
   },
   "2020": {
    "words": "For the full year 2020, we expect net sales to increase 2% to 4%",
+   "in_numbers": true,
    "sales": 18361700000.0,
    "growth": 0.025747452627815515
   },
   "2021": {
    "words": "For the full year 2021, we expect net sales to increase mid-to-high single digits",
+   "in_numbers": false,
    "sales": 19944600000.0,
    "growth": 0.08620661485592293
   },
   "2022": {
    "words": "For the full-year 2022, we anticipate our consolidated net sales will increase by a high single digit to low double digit percentage",
+   "in_numbers": false,
    "sales": 22148900000.0,
    "growth": 0.11052114356768249
   },
   "2023": {
    "words": "For the full year 2023, relying on indicators we see at this time, we expect consolidated net sales to be down a mid-single digit percentage to flat",
+   "in_numbers": false,
    "sales": 23051900000.0,
    "growth": 0.040769519028033
   },
   "2024": {
    "words": "For the full year 2024, based on the indicators we see at this time, we expect consolidated net sales to be up a low to mid single digit percentage",
+   "in_numbers": false,
    "sales": 23098500000.0,
    "growth": 0.0020215253406443722
   },
   "2025": {
    "words": "For the full year 2025, we expect consolidated Net sales to be up a low-single digit percentage",
+   "in_numbers": false,
    "sales": 23574300000.0,
    "growth": 0.02059874017793363
   }
@@ -1582,6 +1609,8 @@
     }
    }
   },
+  "case_gap": 104750000.0,
+  "past_quarters": 4,
   "past_largest_miss": 148446666.66666666,
   "past_smallest_miss": 17686666.666666668
  },
@@ -1614,7 +1643,7 @@
   {
    "name": "Segment dollars agree with PPG's company percentages",
    "status": "PASS",
-   "detail": "volume $81M to $239M against $79M to $238M; price $89M to $248M against $79M to $238M; currency $53M to $159M against $79M to $238M; deals $-438M to $-332M against $-555M to $-396M"
+   "detail": "volume $81M to $239M against $79M to $238M; price $89M to $248M against $79M to $238M; currency $53M to $159M against $79M to $238M; deals −$438M to −$332M against −$555M to −$396M"
   },
   {
    "name": "PPG's segments add up to its total",
@@ -1764,6 +1793,128 @@
    "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000315/exhibit99-3q2026earningsre.htm"
   }
  },
+ "source_list": [
+  {
+   "file": "fpa_shw_2019-01-31.htm",
+   "title": "Sherwin-Williams 2018 year-end release",
+   "filed": "2019-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312519023138/d699691dex99.htm"
+  },
+  {
+   "file": "fpa_shw_2020-01-30.htm",
+   "title": "Sherwin-Williams 2019 year-end release",
+   "filed": "2020-01-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312520019027/d879663dex99.htm"
+  },
+  {
+   "file": "fpa_shw_2021-01-28.htm",
+   "title": "Sherwin-Williams 2020 year-end release",
+   "filed": "2021-01-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312521019921/d61075dex99.htm"
+  },
+  {
+   "file": "fpa_shw_2021-04-27.htm",
+   "title": "Sherwin-Williams first-quarter 2021 release",
+   "filed": "2021-04-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312521132585/d154013dex99.htm"
+  },
+  {
+   "file": "fpa_shw_2022-01-27.htm",
+   "title": "Sherwin-Williams 2021 year-end release",
+   "filed": "2022-01-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000003/shwyepressrelease.htm"
+  },
+  {
+   "file": "fpa_shw_2023-01-26.htm",
+   "title": "Sherwin-Williams 2022 year-end release",
+   "filed": "2023-01-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980023000002/shw2022yeearningsrelease.htm"
+  },
+  {
+   "file": "fpa_shw_2024-01-25.htm",
+   "title": "Sherwin-Williams 2023 year-end release",
+   "filed": "2024-01-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980024000011/shw2023yeearningsrelease.htm"
+  },
+  {
+   "file": "fpa_shw_2025-01-30.htm",
+   "title": "Sherwin-Williams 2024 year-end release",
+   "filed": "2025-01-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980025000015/shw2024yeearningsrelease.htm"
+  },
+  {
+   "file": "fpa_shw_2026-01-29.htm",
+   "title": "Sherwin-Williams 2025 year-end release",
+   "filed": "2026-01-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000003/shw2025yeearningsrelease.htm"
+  },
+  {
+   "file": "fpa_shw_companyfacts.json",
+   "title": "Sherwin-Williams tagged company facts",
+   "filed": null,
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000089800.json"
+  },
+  {
+   "file": "fpa_ppg_10k_2025.htm",
+   "title": "PPG 2025 annual report (10-K)",
+   "filed": "2026-02-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231.htm"
+  },
+  {
+   "file": "fpa_ppg_10k_2025_tagged.xml",
+   "title": "PPG 2025 annual report, tagged data",
+   "filed": "2026-02-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231_htm.xml"
+  },
+  {
+   "file": "fpa_ppg_2025-01-30.htm",
+   "title": "PPG 2024 year-end release",
+   "filed": "2025-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000016/exhibit99-4q2024earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_1q2025.htm",
+   "title": "PPG first-quarter 2025 release",
+   "filed": "2025-04-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000130/exhibit99-1q2025earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_2q2025.htm",
+   "title": "PPG second-quarter 2025 release",
+   "filed": "2025-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000218/exhibit99-2q2025earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_3q2025.htm",
+   "title": "PPG third-quarter 2025 release",
+   "filed": "2025-10-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000306/exhibit99-3q2025earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_4q2025.htm",
+   "title": "PPG 2025 year-end release",
+   "filed": "2026-01-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000025/exhibit99-4q2025earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_1q2026.htm",
+   "title": "PPG first-quarter 2026 release",
+   "filed": "2026-04-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000167/exhibit99-1q2026earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_2q2026.htm",
+   "title": "PPG second-quarter 2026 release",
+   "filed": "2026-07-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000246/exhibit99-2q2026earningsre.htm"
+  },
+  {
+   "file": "fpa_ppg_3q2026.htm",
+   "title": "PPG third-quarter 2026 release",
+   "filed": "2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000315/exhibit99-3q2026earningsre.htm"
+  }
+ ],
  "figures": {
   "shw": [
    {
@@ -4879,5 +5030,6 @@
     "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
    }
   ]
- }
+ },
+ "finding": "Sherwin-Williams landed inside its own January profit range in 2 of the last 7 years, and a typical year finished 6.4% away from the middle of the range."
 }

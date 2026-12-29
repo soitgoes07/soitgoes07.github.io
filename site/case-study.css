@@ -316,14 +316,16 @@
 .box.near { background: var(--near); }
 .box.over { background: var(--over); }
 
-.years {
+.years,
+.picks {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 1rem;
 }
 
-.years button {
+.years button,
+.picks button {
   min-height: 2.75rem;
   padding: 0.375rem 0.875rem;
   border: 1px solid var(--muted);
@@ -335,19 +337,22 @@
   cursor: pointer;
 }
 
-.years button[aria-pressed="true"] {
+.years button[aria-pressed="true"],
+.picks button[aria-pressed="true"] {
   border-color: var(--accent);
   background: var(--accent);
   color: var(--background);
   font-weight: 600;
 }
 
-.years button:focus-visible {
+.years button:focus-visible,
+.picks button:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
 }
 
-.no-script .years { display: none; }
+.no-script .years,
+.no-script .picks { display: none; }
 
 /* --- stock panel --- */
 .panel {
@@ -558,4 +563,38 @@ details {
 
 @media (min-width: 45rem) {
   .sliders { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+
+/* --- plan-vs-actual page: January's range, the result, and the download --- */
+.no-script [data-picker][hidden] { display: block; }
+
+.bars .hit rect.plan { fill: var(--near); stroke: var(--muted); stroke-width: 1; }
+.bars .link { stroke: var(--muted); stroke-width: 2; }
+.bars .result { stroke: var(--background); stroke-width: 2; }
+.bars .result.inside { fill: var(--text); }
+.bars .result.below { fill: var(--under); }
+.bars .result.above { fill: var(--over); }
+
+.box.plan { border: 1px solid var(--muted); background: var(--near); }
+.key .box.round { border-radius: 50%; }
+.box.inside { background: var(--text); }
+.box.below { background: var(--under); }
+.box.above { background: var(--over); }
+
+.case a.download {
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.case a.download:hover { text-decoration: underline; }
+
+.case a.download:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
 }

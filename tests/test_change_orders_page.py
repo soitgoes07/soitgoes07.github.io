@@ -103,9 +103,11 @@ def test_the_finding_follows_the_values():
     assert ", and " in words.finding(same) and ", but " not in words.finding(same)
 
 
-def test_the_home_page_finding_is_the_page_finding():
+def test_the_saved_finding_is_the_page_finding_and_the_home_page_links_here():
+    # The home page leads with the plan-vs-actual finding instead (approved by Aaron, Dec 28, 2026).
     assert S["finding"] == plain(words.finding(S))
-    assert S["finding"] in text_of((SITE / "index.html").read_text())
+    assert S["finding"] in text_of(PAGE.read_text())
+    assert '<a href="change-orders.html">See the highway budgets</a>' in (SITE / "index.html").read_text()
 
 
 @pytest.mark.parametrize("rate, text", [(0.774, "barely moves"), (0.85, "raises"), (0.70, "lowers")])

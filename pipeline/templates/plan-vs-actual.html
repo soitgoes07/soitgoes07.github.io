@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How far can you trust a January plan? | Aaron Beaman</title>
+  <meta name="description" content="A financial planning case study on public filings: Sherwin-Williams' January profit plans scored against the results, PPG's sales split into price and volume, and a sales forecast in Excel.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="case-study.css">
+  <script src="change-orders.js" defer></script>
+  <script src="plan-vs-actual.js" defer></script>
+</head>
+<body class="no-script">
+  <header class="site-header">
+    <p class="site-name"><a href="index.html">Aaron Beaman</a></p>
+    <nav aria-label="Site">
+      <a href="index.html">Home</a>
+      <a href="pricing.html">Bid pricing</a>
+      <a href="plan-vs-actual.html" aria-current="page">Plan vs actual</a>
+      <a href="change-orders.html">Highway budgets</a>
+      <a href="market-data.html">Stock risk and return</a>
+    </nav>
+  </header>
+  <main class="case case-fpa">
+    <section>
+      <h1>How far can you trust a January plan?</h1>
+      <p>Every January, Sherwin-Williams tells investors the profit it expects for the year. I treated that range as its budget and compared it with what the company reported a year later.</p>
+      <p class="finding">{{finding}}</p>
+      <p><strong>The decision it supports:</strong> how wide to set the upside and downside cases around a budget.</p>
+      <p><strong>The skill it shows:</strong> budget-to-actual variance and a driver-based forecast, with the Excel model to download.</p>
+      <ul class="cards" role="list">
+        <li><strong>{{plan:scorecard.adjusted.inside|count}} of {{plan:scorecard.adjusted.count|count}}</strong> years landed inside the January range, on adjusted profit</li>
+        <li><strong>{{plan:scorecard.adjusted.typical_miss|pct1}}</strong> typical distance from the middle of the range</li>
+        <li><strong>{{plan:scorecard.adjusted.narrowest|pct1}} to {{plan:scorecard.adjusted.widest|pct1}}</strong> how far the ranges reached either side of the middle</li>
+        <li><strong>{{plan:forecast.company.cases.base.full_year_growth|plus_pct1}}</strong> my forecast for PPG's sales in {{plan:next_plan.year|text}}, made before it reported the year</li>
+      </ul>
+      <p class="small">Plans for {{plan:meta.first_year|year}} to {{plan:meta.last_year|year}}, from public filings up to {{plan:meta.newest_filing|date}}. This is a study of public filings, not investment advice.</p>
+    </section>
+
+    <section id="scorecard">
+      <h2>The plan against the year</h2>
+      <p>Sherwin-Williams gives its profit plan both as reported and as adjusted profit. Reported profit follows accounting rules and leaves nothing out, while adjusted profit leaves out costs the company names, such as those from past acquisitions. I scored both, so you don't have to take the adjustments on trust.</p>
+      <p class="hint">Pick a measure. Point to, tap or tab to a year for its numbers and the sales plan.</p>
+      {{score_picker}}
+      <ul class="legend" role="list">
+        <li class="key"><span class="box plan"></span>January's range</li>
+        <li class="key"><span class="box round inside"></span>Landed inside</li>
+        <li class="key"><span class="box round below"></span>Landed below</li>
+        <li class="key"><span class="box round above"></span>Landed above</li>
+      </ul>
+      {{score_blocks}}
+      <p>{{width}}</p>
+      <h3>What the company said about sales</h3>
+      <p>{{sales_words}}</p>
+      <details>
+        <summary>See each year's sales plan and result</summary>
+        {{sales_table}}
+      </details>
+    </section>
+
+    <section id="drivers">
+      <h2>What moved the sales</h2>
+      <p>A scorecard shows how far off a plan was, but not why. Sherwin-Williams describes its price and volume changes mostly in words, so I turned to PPG, another large paint and coatings company that publishes them as percentages. {{ppg_plan}}</p>
+      <p class="hint">Pick a part of the business. Point to, tap or tab to a bar for its numbers.</p>
+      {{bridge_picker}}
+      {{bridge_blocks}}
+      <p class="small">PPG rounds each percentage to a whole number, so every step is an estimate, shown to the nearest {{plan:meta.rounded_to|million0}}. The change in sales is as reported. "Rounding and other" is what's left between the estimates and that change. Each segment has its own rounding, so the segments' estimates don't add up exactly to the ones for all of PPG. The chart starts at the prior year's sales, so it shows the changes and not total sales.</p>
+    </section>
+
+    <section id="forecast">
+      <h2>What I'd plan for next</h2>
+      <p>{{forecast}}</p>
+      {{case_table}}
+      <p>Most of the year has already been reported, so only the fourth quarter is an estimate. For each segment, I started with last year's fourth quarter and applied its average price and volume changes from the last few quarters, while currency and acquisitions stay at the latest quarter's rate. The upside and downside cases move price and volume by the amount that segment usually changes from quarter to quarter.</p>
+      <details>
+        <summary>See what the base case assumes</summary>
+        {{driver_table}}
+      </details>
+      <h3>How the rule would have done before</h3>
+      <p>{{past}} Those quarters were already public when I set the rule, so the fourth quarter of {{plan:next_plan.year|text}} is its first real test.</p>
+      {{past_table}}
+      <h3>What a point is worth</h3>
+      <p>{{point}}</p>
+      <p>I made this forecast on {{plan:forecast.made_on|date}}, before PPG reported its fourth quarter. Once the results are out, I'll add them here, however the forecast turns out.</p>
+      <h3>Try your own numbers</h3>
+      <p>The Excel model has the scorecard, the sales steps and the forecast as live formulas. You can switch the case or type in your own price and volume, and the forecast updates.</p>
+      <p><a class="download" href="downloads/plan-vs-actual-model.xlsx" download>Download the Excel model</a></p>
+    </section>
+
+    <section id="checks">
+      <h2>How I checked this</h2>
+      <p>{{checks}} They confirm that my copy matches the filings, that the numbers add up, and that they agree with later filings and with the figures the companies tag for the SEC. I also checked a sample of figures by hand against the original filings.</p>
+      <p>I worked out the Excel model separately in Python, and the results match on all {{workbook:formulas|count}} formulas. They still matched on {{workbook:copies|count}} test copies where I changed the case or a price, and when I broke an input on purpose, the model's own checks caught it.</p>
+      <details>
+        <summary>All checks on the filings</summary>
+        {{check_list}}
+      </details>
+      <h3>Choices that affect the score</h3>
+      <ul class="issues">
+        <li><strong>Inside the range.</strong> A result counts as inside if it's at or between the ends of the range. I don't round it first.</li>
+        <li><strong>The stock split.</strong> Sherwin-Williams split its shares in {{plan:split.year|text}}, giving {{plan:split.shares|count}} for each share held, so I divided that January's range by {{plan:split.shares|count}} to match the result.</li>
+        <li><strong>Why it starts in {{plan:meta.first_year|year}}.</strong> That was the first plan made after a full year of owning Valspar, a large paint company it bought. The {{plan:meta.year_before|year}} plan gave competing versions of adjusted profit, so scoring it would take a judgment call. On the closest match, that year also finished below its range.</li>
+        <li><strong>Adjusted profit isn't the same every year.</strong> The company can leave out costs from its results that weren't in the January plan, which is another reason to look at reported profit too.</li>
+        <li><strong>A small sample.</strong> These years include the pandemic, and they show what happened. They don't predict how the next plan will turn out.</li>
+      </ul>
+    </section>
+
+    <section id="sources">
+      <h2>Sources</h2>
+      <p>Everything comes from filings with the U.S. Securities and Exchange Commission. The analysis is mine, not the companies'.</p>
+      <details>
+        <summary>Sherwin-Williams filings</summary>
+        {{shw_sources}}
+      </details>
+      <details>
+        <summary>PPG filings</summary>
+        {{ppg_sources}}
+      </details>
+      <p class="small">Data as of {{plan:meta.newest_filing|date}}, the date of the newest filing used. This page isn't refreshed automatically.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>Aaron Beaman | <a href="{{email_link}}">Email me</a> | <a href="{{linkedin_link}}">LinkedIn</a></p>
+  </footer>
+</body>
+</html>

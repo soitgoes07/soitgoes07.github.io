@@ -13,7 +13,8 @@ from pathlib import Path
 CHART_DATA = Path(__file__).resolve().parent.parent / "site" / "chart-data"
 DATA = CHART_DATA / "market"
 FILES = {"summary": "market/summary.json", "quality": "market/quality.json", "queries": "market/queries.json",
-         "changes": "change-orders/summary.json", "pricing": "pricing/summary.json"}
+         "changes": "change-orders/summary.json", "pricing": "pricing/summary.json", "plan": "plan/summary.json",
+         "workbook": "plan/workbook.json"}
 SLOT = re.compile(r"\{\{(\w+):([^|{}]+)\|(\w+)\}\}")
 MINUS = "\u2212"
 
@@ -89,15 +90,20 @@ FORMATS = {
     "whole": lambda v: f"{v:g}",
     "plus_million": lambda v: money(v, 0, "M", 1e6, plus=True),
     "plus_pct1": lambda v: ("+" if v > 0 else "") + signed(f"{100 * v:.1f}%"),
+    "about_size": lambda v: money(round(abs(v) / 1e7) * 1e7, 0, " million", 1e6),    # to the nearest $10 million, without its sign
+    "about_million": lambda v: money(round(v / 1e7) * 1e7, 0, " million", 1e6),
+    "about_plus": lambda v: money(round(v / 1e7) * 1e7, 0, "M", 1e6, plus=round(v / 1e7) != 0),
+    "plus_pct0": lambda v: ("+" if v > 0 else "") + signed(f"{100 * v:.0f}%"),
     "date": long_date,
     "text": str,
 }
 
 
 def show(outputs, name, path, fmt):
-    if fmt == "key":            # the field's own name, such as a year in a table of years
+    if fmt in ("key", "quarter"):       # the field's own name, such as a year in a table of years
         lookup(outputs, name, path)
-        return path.split(".")[-1]
+        own = path.split(".")[-1]
+        return own if fmt == "key" else f"{own[-1]}Q {own[:4]}"
     return FORMATS[fmt](lookup(outputs, name, path))
 
 

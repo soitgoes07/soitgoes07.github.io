@@ -7,6 +7,7 @@ value is in the unit beside it. The filings are company documents, so only the f
 source. The three PPG parts that move sales are named units, price, currency and deals.
 """
 import json
+import re
 from decimal import Decimal
 from pathlib import Path
 
@@ -16,7 +17,9 @@ from pipeline import fpa_forecast as ff
 from pipeline import parse_fpa as pf
 from pipeline.checks_fpa import FACTS, tagged_sales
 from pipeline.fetch_fpa import filings
+from pipeline.fpa_sentences import finding
 from pipeline.preserve_fpa import SOURCE, read
+from pipeline.slots import fill_plain
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "chart-data" / "plan" / "summary.json"
@@ -131,8 +134,15 @@ def scorecard(t):
                                      result=float(r.result), verdict=r.verdict, miss=float(r.miss),
                                      miss_rate=fraction(r.miss_percent)) for r in g.itertuples()},
             count=len(g), **{v: int((g.verdict == v).sum()) for v in ("inside", "above", "below")},
+            narrowest=min(float(r.plan_high / r.plan_middle - 1) for r in g.itertuples()),      # the range, either side of its middle
+            widest=max(float(r.plan_high / r.plan_middle - 1) for r in g.itertuples()),
             typical_miss=fraction(sizes[len(sizes) // 2]), largest_miss=fraction(sizes[-1]))
     return out
+
+
+def stock_split(t):
+    split = pf.pick(t["figures"], company="shw", kind="stock split")
+    return dict(year=split.period, shares=int(split.value))
 
 
 def next_plan(t):
@@ -142,13 +152,29 @@ def next_plan(t):
                                   for side, end in (("plan_from", "low"), ("plan_to", "high"))} for m in ("adjusted", "reported")})
 
 
+def ppg_plan(t):
+    """PPG's own January 2025 plan and what happened. One year, so it's shown and not scored with the seven."""
+    f, year = t["figures"], str(max(pf.YEARS))
+    get = lambda **k: pf.pick(f, company="ppg", period=year, **k)
+    plan_from, plan_to, result = (get(kind=k, line="adjusted").value for k in ("profit plan low", "profit plan high", "profit"))
+    return dict(year=year, plan_from=float(plan_from), plan_to=float(plan_to), result=float(result),
+                verdict="above" if result > plan_to else "below" if result < plan_from else "inside",
+                sales_words=" ".join(get(kind="sales plan").as_printed.split()), organic_growth=fraction(get(kind="organic sales growth, %").value))
+
+
+def in_numbers(words):
+    """Whether a sales plan gives figures ("2% to 4%", "four to seven percent") or only words ("low-single digit")."""
+    words = re.sub(r"\b(19|20)\d\d\b", "", words)
+    return bool(re.search(r"\d+(\.\d+)?\s*%|\b(two|three|four|five|six|seven|eight|nine|ten)\b", words))
+
+
 def sales_plans(t):
     f, out = t["figures"], {}
     for year in pf.YEARS:
         plan, after = (pf.january_file(filings(), y) for y in (year, year + 1))
         words = pf.pick(f, file=plan, kind="sales plan", period=str(year))
         now, before = (pf.pick(f, file=after, kind="sales", period=str(y)).value for y in (year, year - 1))
-        out[str(year)] = dict(words=" ".join(words.as_printed.split()), sales=million(now), growth=fraction(100 * (now / before - 1)))
+        out[str(year)] = dict(words=" ".join(words.as_printed.split()), in_numbers=in_numbers(words.as_printed), sales=million(now), growth=fraction(100 * (now / before - 1)))
     return out
 
 
@@ -181,19 +207,26 @@ def forecast(t):
                                                  for p, v in x["parts"].items()}} for s, x in f["segments"].items()},
         past_test={q: {SHORT[r.segment]: dict(forecast=million(r.forecast), actual=million(r.actual), miss=million(r.miss),
                                               miss_rate=fraction(r.miss_percent)) for r in g.itertuples()} for q, g in test.groupby("period")},
-        past_largest_miss=million(max(sizes)), past_smallest_miss=million(min(sizes)))
+        case_gap=million(f["total"]["cases"]["upside"]["full_year"] - f["total"]["cases"]["base"]["full_year"]),
+        past_quarters=len(total), past_largest_miss=million(max(sizes)), past_smallest_miss=million(min(sizes)))
 
 
 def compute():
     t = tables()
     checks = json.loads(CHECKS.read_text())
     sources = {x["file"]: dict(title=x["title"], filed=x.get("filed"), url=x["url"]) for x in filings()}
-    return dict(
-        meta=dict(first_year=min(pf.YEARS), last_year=max(pf.YEARS), newest_filing=max(x["filed"] for x in sources.values() if x["filed"]),
+    summary = dict(
+        meta=dict(first_year=min(pf.YEARS), year_before=min(pf.YEARS) - 1, last_year=max(pf.YEARS), prior_year=max(pf.YEARS) - 1,
+                  rounded_to=10_000_000,        # how the page rounds the steps between two years' sales
+                  newest_filing=max(x["filed"] for x in sources.values() if x["filed"]),
                   filings=len(sources), load=checks["load"], checks_run=len(checks["checks"]),
                   checks_passed=sum(c["status"] == "PASS" for c in checks["checks"])),
-        scorecard=scorecard(t), next_plan=next_plan(t), sales_plans=sales_plans(t), splits=splits(t), forecast=forecast(t),
-        checks=checks["checks"], sources=sources, figures=figure_list(t))
+        split=stock_split(t), scorecard=scorecard(t), next_plan=next_plan(t), ppg_plan=ppg_plan(t),
+        sales_plans=sales_plans(t), splits=splits(t), forecast=forecast(t),
+        checks=checks["checks"], sources=sources,
+        source_list=[dict(file=f, **x) for f, x in sources.items()], figures=figure_list(t))
+    summary["finding"] = fill_plain(finding(summary), {"plan": summary})            # for the home page
+    return summary
 
 
 def main():

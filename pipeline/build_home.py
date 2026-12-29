@@ -62,13 +62,24 @@ def my_work(sections, site):
         <article class="work work-{s['id']}">
           <h3>{escape(s['heading'])}</h3>
           <p>{slots.fill(escape(s['summary'], quote=False), slots.load() if '{{' in s['summary'] else {})}</p>
-          <p><a href="{escape(s['page'])}">{escape(s['link_text'], quote=False)}</a></p>
+          <p><a href="{escape(s['page'])}">{escape(s['link_text'], quote=False)}</a></p>{also(s, site)}
         </article>
 """)
     if not parts:
         return ""
     return ('    <section>\n      <h2>My work</h2>\n      <div class="work-list">\n'
             + "".join(parts) + "      </div>\n    </section>\n")
+
+
+def also(s, site):
+    """A second study in the same section, if it has one."""
+    if "also" not in s:
+        return ""
+    more = s["also"]
+    if not (site / more["page"]).is_file():
+        raise BuildError(f"section {s['id']} also links to {more['page']}, which doesn't exist")
+    return (f'\n          <p>{escape(more["text"], quote=False)} '
+            f'<a href="{escape(more["page"])}">{escape(more["link_text"], quote=False)}</a></p>')
 
 
 if __name__ == "__main__":

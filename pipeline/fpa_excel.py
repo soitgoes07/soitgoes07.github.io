@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "site" / "downloads" / "plan-vs-actual-model.xlsx"
 WORK = ROOT / "data" / "checks" / "sec_fpa" / "workbook"
 RESULTS = WORK.parent / "workbook.json"
+PUBLISHED = ROOT / "site" / "chart-data" / "plan" / "workbook.json"      # the counts the page shows
 # How far Excel may be from Python (task 7 plan): $0.001 million, a hundredth of a cent, 0.0001 of a point.
 POINT, CENTS, MILLIONS = 0.000001, 0.0001, 0.001
 SCRIPT = """
@@ -208,6 +209,8 @@ def prove():
         sys.exit("the workbook wasn't written to site/downloads")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(finished, OUT)
+    PUBLISHED.write_text(json.dumps(dict(formulas=len(ours), checks=len(model.checks), copies=len(tests),
+                                         tabs=len(fw.TABS), file=OUT.name), indent=1) + "\n")
     print(f"Wrote {OUT.relative_to(ROOT)}: {OUT.stat().st_size / 1000:.0f} KB")
 
 

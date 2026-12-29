@@ -129,7 +129,8 @@ def segments_agree_with_company(splits):
             continue
         low, high = sum(ours.dollars_low), sum(ours.dollars_high)
         a, b = theirs.dollars_low.iloc[0], theirs.dollars_high.iloc[0]
-        text = f"{part} ${low:,.0f}M to ${high:,.0f}M against ${a:,.0f}M to ${b:,.0f}M"
+        money = lambda v: f"{'\u2212' if v < 0 else ''}${abs(v):,.0f}M"
+        text = f"{part} {money(low)} to {money(high)} against {money(a)} to {money(b)}"
         seen.append(text)
         if high < a or low > b:
             odd.append(text)
