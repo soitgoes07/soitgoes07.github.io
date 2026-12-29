@@ -1,0 +1,4883 @@
+{
+ "meta": {
+  "first_year": 2019,
+  "last_year": 2025,
+  "newest_filing": "2026-10-27",
+  "filings": 20,
+  "load": "passed",
+  "checks_run": 15,
+  "checks_passed": 15
+ },
+ "scorecard": {
+  "adjusted": {
+   "years": {
+    "2019": {
+     "plan_from": 20.4,
+     "plan_to": 21.4,
+     "plan_middle": 20.9,
+     "result": 21.12,
+     "verdict": "inside",
+     "miss": 0.22,
+     "miss_rate": 0.010526315789473684
+    },
+    "2020": {
+     "plan_from": 22.7,
+     "plan_to": 23.5,
+     "plan_middle": 23.1,
+     "result": 24.58,
+     "verdict": "above",
+     "miss": 1.48,
+     "miss_rate": 0.06406926406926407
+    },
+    "2021": {
+     "plan_from": 8.8,
+     "plan_to": 9.066666666666666,
+     "plan_middle": 8.933333333333334,
+     "result": 8.15,
+     "verdict": "below",
+     "miss": -0.7833333333333333,
+     "miss_rate": -0.08768656716417911
+    },
+    "2022": {
+     "plan_from": 9.25,
+     "plan_to": 9.65,
+     "plan_middle": 9.45,
+     "result": 8.73,
+     "verdict": "below",
+     "miss": -0.72,
+     "miss_rate": -0.0761904761904762
+    },
+    "2023": {
+     "plan_from": 7.95,
+     "plan_to": 8.65,
+     "plan_middle": 8.3,
+     "result": 10.35,
+     "verdict": "above",
+     "miss": 2.05,
+     "miss_rate": 0.2469879518072289
+    },
+    "2024": {
+     "plan_from": 10.85,
+     "plan_to": 11.35,
+     "plan_middle": 11.1,
+     "result": 11.33,
+     "verdict": "inside",
+     "miss": 0.23,
+     "miss_rate": 0.02072072072072072
+    },
+    "2025": {
+     "plan_from": 11.65,
+     "plan_to": 12.05,
+     "plan_middle": 11.85,
+     "result": 11.43,
+     "verdict": "below",
+     "miss": -0.42,
+     "miss_rate": -0.035443037974683546
+    }
+   },
+   "count": 7,
+   "inside": 2,
+   "above": 2,
+   "below": 3,
+   "typical_miss": 0.06406926406926407,
+   "largest_miss": 0.2469879518072289
+  },
+  "reported": {
+   "years": {
+    "2019": {
+     "plan_from": 16.77,
+     "plan_to": 17.77,
+     "plan_middle": 17.27,
+     "result": 16.49,
+     "verdict": "below",
+     "miss": -0.78,
+     "miss_rate": -0.0451650260567458
+    },
+    "2020": {
+     "plan_from": 19.91,
+     "plan_to": 20.71,
+     "plan_middle": 20.31,
+     "result": 22.08,
+     "verdict": "above",
+     "miss": 1.77,
+     "miss_rate": 0.08714918759231906
+    },
+    "2021": {
+     "plan_from": 7.956666666666667,
+     "plan_to": 8.223333333333333,
+     "plan_middle": 8.09,
+     "result": 6.98,
+     "verdict": "below",
+     "miss": -1.11,
+     "miss_rate": -0.13720642768850433
+    },
+    "2022": {
+     "plan_from": 8.4,
+     "plan_to": 8.8,
+     "plan_middle": 8.6,
+     "result": 7.72,
+     "verdict": "below",
+     "miss": -0.88,
+     "miss_rate": -0.10232558139534884
+    },
+    "2023": {
+     "plan_from": 6.79,
+     "plan_to": 7.59,
+     "plan_middle": 7.19,
+     "result": 9.25,
+     "verdict": "above",
+     "miss": 2.06,
+     "miss_rate": 0.2865090403337969
+    },
+    "2024": {
+     "plan_from": 10.05,
+     "plan_to": 10.55,
+     "plan_middle": 10.3,
+     "result": 10.55,
+     "verdict": "inside",
+     "miss": 0.25,
+     "miss_rate": 0.024271844660194174
+    },
+    "2025": {
+     "plan_from": 10.7,
+     "plan_to": 11.1,
+     "plan_middle": 10.9,
+     "result": 10.26,
+     "verdict": "below",
+     "miss": -0.64,
+     "miss_rate": -0.05871559633027523
+    }
+   },
+   "count": 7,
+   "inside": 1,
+   "above": 2,
+   "below": 4,
+   "typical_miss": 0.08714918759231906,
+   "largest_miss": 0.2865090403337969
+  }
+ },
+ "next_plan": {
+  "year": "2026",
+  "adjusted": {
+   "plan_from": 11.5,
+   "plan_to": 11.9
+  },
+  "reported": {
+   "plan_from": 10.7,
+   "plan_to": 11.1
+  }
+ },
+ "sales_plans": {
+  "2019": {
+   "words": "For the full year 2019, we expect core net sales to increase four to seven percent",
+   "sales": 17900800000.0,
+   "growth": 0.02089024494567852
+  },
+  "2020": {
+   "words": "For the full year 2020, we expect net sales to increase 2% to 4%",
+   "sales": 18361700000.0,
+   "growth": 0.025747452627815515
+  },
+  "2021": {
+   "words": "For the full year 2021, we expect net sales to increase mid-to-high single digits",
+   "sales": 19944600000.0,
+   "growth": 0.08620661485592293
+  },
+  "2022": {
+   "words": "For the full-year 2022, we anticipate our consolidated net sales will increase by a high single digit to low double digit percentage",
+   "sales": 22148900000.0,
+   "growth": 0.11052114356768249
+  },
+  "2023": {
+   "words": "For the full year 2023, relying on indicators we see at this time, we expect consolidated net sales to be down a mid-single digit percentage to flat",
+   "sales": 23051900000.0,
+   "growth": 0.040769519028033
+  },
+  "2024": {
+   "words": "For the full year 2024, based on the indicators we see at this time, we expect consolidated net sales to be up a low to mid single digit percentage",
+   "sales": 23098500000.0,
+   "growth": 0.0020215253406443722
+  },
+  "2025": {
+   "words": "For the full year 2025, we expect consolidated Net sales to be up a low-single digit percentage",
+   "sales": 23574300000.0,
+   "growth": 0.02059874017793363
+  }
+ },
+ "splits": {
+  "2025": {
+   "architectural": {
+    "sales": 3838000000.0,
+    "prior_sales": 3921000000.0,
+    "change": -83000000.0,
+    "change_rate": -0.02116806937005866,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -78420000.0,
+      "amount_from": -98025000.0,
+      "amount_to": -58815000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 78420000.0,
+      "amount_from": 58815000.0,
+      "amount_to": 98025000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 39210000.0,
+      "amount_from": 19605000.0,
+      "amount_to": 58815000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.03,
+      "amount": -117630000.0,
+      "amount_from": -137235000.0,
+      "amount_to": -98025000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0011680693700586585,
+      "amount": -4580000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 5513000000.0,
+    "prior_sales": 5237000000.0,
+    "change": 276000000.0,
+    "change_rate": 0.05270192858506779,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 104740000.0,
+      "amount_from": 78555000.0,
+      "amount_to": 130925000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 157110000.0,
+      "amount_from": 130925000.0,
+      "amount_to": 183295000.0
+     },
+     "currency": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.002701928585067787,
+      "amount": 14150000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 6524000000.0,
+    "prior_sales": 6687000000.0,
+    "change": -163000000.0,
+    "change_rate": -0.024375654254523704,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 133740000.0,
+      "amount_from": 100305000.0,
+      "amount_to": 167175000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -66870000.0,
+      "amount_from": -100305000.0,
+      "amount_to": -33435000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 66870000.0,
+      "amount_from": 33435000.0,
+      "amount_to": 100305000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.04,
+      "amount": -267480000.0,
+      "amount_from": -300915000.0,
+      "amount_to": -234045000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.004375654254523703,
+      "amount": -29260000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "company": {
+    "sales": 15875000000.0,
+    "prior_sales": 15845000000.0,
+    "change": 30000000.0,
+    "change_rate": 0.0018933417481855476,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 158450000.0,
+      "amount_from": 79225000.0,
+      "amount_to": 237675000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 158450000.0,
+      "amount_from": 79225000.0,
+      "amount_to": 237675000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 158450000.0,
+      "amount_from": 79225000.0,
+      "amount_to": 237675000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.03,
+      "amount": -475350000.0,
+      "amount_from": -554575000.0,
+      "amount_to": -396125000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.0018933417481855476,
+      "amount": 30000000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2025Q1": {
+   "architectural": {
+    "sales": 857000000.0,
+    "prior_sales": 966000000.0,
+    "change": -109000000.0,
+    "change_rate": -0.11283643892339544,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.03,
+      "amount": -28980000.0,
+      "amount_from": -33810000.0,
+      "amount_to": -24150000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 9660000.0,
+      "amount_from": 4830000.0,
+      "amount_to": 14490000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": -0.07,
+      "amount": -67620000.0,
+      "amount_from": -72450000.0,
+      "amount_to": -62790000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -19320000.0,
+      "amount_from": -24150000.0,
+      "amount_to": -14490000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0028364389233954453,
+      "amount": -2740000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1265000000.0,
+    "prior_sales": 1184000000.0,
+    "change": 81000000.0,
+    "change_rate": 0.06841216216216216,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.06,
+      "amount": 71040000.0,
+      "amount_from": 65120000.0,
+      "amount_to": 76960000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 35520000.0,
+      "amount_from": 29600000.0,
+      "amount_to": 41440000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -11840000.0,
+      "amount_from": -17760000.0,
+      "amount_to": -5920000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -11840000.0,
+      "amount_from": -17760000.0,
+      "amount_to": -5920000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0015878378378378379,
+      "amount": -1880000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1562000000.0,
+    "prior_sales": 1699000000.0,
+    "change": -137000000.0,
+    "change_rate": -0.08063566804002355,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -16990000.0,
+      "amount_from": -25485000.0,
+      "amount_to": -8495000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -16990000.0,
+      "amount_from": -25485000.0,
+      "amount_to": -8495000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -33980000.0,
+      "amount_from": -42475000.0,
+      "amount_to": -25485000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.04,
+      "amount": -67960000.0,
+      "amount_from": -76455000.0,
+      "amount_to": -59465000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0006356680400235432,
+      "amount": -1080000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2025Q2": {
+   "architectural": {
+    "sales": 1018000000.0,
+    "prior_sales": 1070000000.0,
+    "change": -52000000.0,
+    "change_rate": -0.048598130841121495,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -21400000.0,
+      "amount_from": -26750000.0,
+      "amount_to": -16050000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 10700000.0,
+      "amount_from": 5350000.0,
+      "amount_to": 16050000.0
+     },
+     "currency": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.04,
+      "amount": -42800000.0,
+      "amount_from": -48150000.0,
+      "amount_to": -37450000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.0014018691588785046,
+      "amount": 1500000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1512000000.0,
+    "prior_sales": 1418000000.0,
+    "change": 94000000.0,
+    "change_rate": 0.06629055007052186,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 42540000.0,
+      "amount_from": 35450000.0,
+      "amount_to": 49630000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 42540000.0,
+      "amount_from": 35450000.0,
+      "amount_to": 49630000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 14180000.0,
+      "amount_from": 7090000.0,
+      "amount_to": 21270000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.003709449929478138,
+      "amount": -5260000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1665000000.0,
+    "prior_sales": 1747000000.0,
+    "change": -82000000.0,
+    "change_rate": -0.04693760732684602,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.0,
+      "amount": 0.0,
+      "amount_from": -8735000.0,
+      "amount_to": 8735000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -17470000.0,
+      "amount_from": -26205000.0,
+      "amount_to": -8735000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 17470000.0,
+      "amount_from": 8735000.0,
+      "amount_to": 26205000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.05,
+      "amount": -87350000.0,
+      "amount_from": -96085000.0,
+      "amount_to": -78615000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.0030623926731539785,
+      "amount": 5350000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2025Q3": {
+   "architectural": {
+    "sales": 1012000000.0,
+    "prior_sales": 1004000000.0,
+    "change": 8000000.0,
+    "change_rate": 0.00796812749003984,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -20080000.0,
+      "amount_from": -25100000.0,
+      "amount_to": -15060000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 20080000.0,
+      "amount_from": 15060000.0,
+      "amount_to": 25100000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.04,
+      "amount": 40160000.0,
+      "amount_from": 35140000.0,
+      "amount_to": 45180000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.03,
+      "amount": -30120000.0,
+      "amount_from": -35140000.0,
+      "amount_to": -25100000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0020318725099601593,
+      "amount": -2040000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1414000000.0,
+    "prior_sales": 1373000000.0,
+    "change": 41000000.0,
+    "change_rate": 0.02986161689730517,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -27460000.0,
+      "amount_from": -34325000.0,
+      "amount_to": -20595000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.04,
+      "amount": 54920000.0,
+      "amount_from": 48055000.0,
+      "amount_to": 61785000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 13730000.0,
+      "amount_from": 6865000.0,
+      "amount_to": 20595000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.00013838310269482883,
+      "amount": -190000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1656000000.0,
+    "prior_sales": 1655000000.0,
+    "change": 1000000.0,
+    "change_rate": 0.0006042296072507553,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.04,
+      "amount": 66200000.0,
+      "amount_from": 57925000.0,
+      "amount_to": 74475000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -16550000.0,
+      "amount_from": -24825000.0,
+      "amount_to": -8275000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 16550000.0,
+      "amount_from": 8275000.0,
+      "amount_to": 24825000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.04,
+      "amount": -66200000.0,
+      "amount_from": -74475000.0,
+      "amount_to": -57925000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.0006042296072507553,
+      "amount": 1000000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2025Q4": {
+   "architectural": {
+    "sales": 951000000.0,
+    "prior_sales": 881000000.0,
+    "change": 70000000.0,
+    "change_rate": 0.07945516458569807,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.0,
+      "amount": 0.0,
+      "amount_from": -4405000.0,
+      "amount_to": 4405000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 17620000.0,
+      "amount_from": 13215000.0,
+      "amount_to": 22025000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.09,
+      "amount": 79290000.0,
+      "amount_from": 74885000.0,
+      "amount_to": 83695000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.03,
+      "amount": -26430000.0,
+      "amount_from": -30835000.0,
+      "amount_to": -22025000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0005448354143019296,
+      "amount": -480000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1322000000.0,
+    "prior_sales": 1262000000.0,
+    "change": 60000000.0,
+    "change_rate": 0.04754358161648178,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -12620000.0,
+      "amount_from": -18930000.0,
+      "amount_to": -6310000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.04,
+      "amount": 50480000.0,
+      "amount_from": 44170000.0,
+      "amount_to": 56790000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 25240000.0,
+      "amount_from": 18930000.0,
+      "amount_to": 31550000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.002456418383518225,
+      "amount": -3100000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1641000000.0,
+    "prior_sales": 1586000000.0,
+    "change": 55000000.0,
+    "change_rate": 0.03467843631778058,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.05,
+      "amount": 79300000.0,
+      "amount_from": 71370000.0,
+      "amount_to": 87230000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -15860000.0,
+      "amount_from": -23790000.0,
+      "amount_to": -7930000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 31720000.0,
+      "amount_from": 23790000.0,
+      "amount_to": 39650000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.03,
+      "amount": -47580000.0,
+      "amount_from": -55510000.0,
+      "amount_to": -39650000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.00467843631778058,
+      "amount": 7420000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2026Q1": {
+   "architectural": {
+    "sales": 965000000.0,
+    "prior_sales": 857000000.0,
+    "change": 108000000.0,
+    "change_rate": 0.12602100350058343,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.0,
+      "amount": 0.0,
+      "amount_from": -4285000.0,
+      "amount_to": 4285000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 17140000.0,
+      "amount_from": 12855000.0,
+      "amount_to": 21425000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.12,
+      "amount": 102840000.0,
+      "amount_from": 98555000.0,
+      "amount_to": 107125000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -8570000.0,
+      "amount_from": -12855000.0,
+      "amount_to": -4285000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.003978996499416569,
+      "amount": -3410000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1334000000.0,
+    "prior_sales": 1265000000.0,
+    "change": 69000000.0,
+    "change_rate": 0.05454545454545454,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -25300000.0,
+      "amount_from": -31625000.0,
+      "amount_to": -18975000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 37950000.0,
+      "amount_from": 31625000.0,
+      "amount_to": 44275000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 37950000.0,
+      "amount_from": 31625000.0,
+      "amount_to": 44275000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 12650000.0,
+      "amount_from": 6325000.0,
+      "amount_to": 18975000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.004545454545454545,
+      "amount": 5750000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1631000000.0,
+    "prior_sales": 1562000000.0,
+    "change": 69000000.0,
+    "change_rate": 0.0441741357234315,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 15620000.0,
+      "amount_from": 7810000.0,
+      "amount_to": 23430000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -15620000.0,
+      "amount_from": -23430000.0,
+      "amount_to": -7810000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.04,
+      "amount": 62480000.0,
+      "amount_from": 54670000.0,
+      "amount_to": 70290000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.004174135723431498,
+      "amount": 6520000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2026Q2": {
+   "architectural": {
+    "sales": 1098000000.0,
+    "prior_sales": 1018000000.0,
+    "change": 80000000.0,
+    "change_rate": 0.07858546168958742,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.01,
+      "amount": -10180000.0,
+      "amount_from": -15270000.0,
+      "amount_to": -5090000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 30540000.0,
+      "amount_from": 25450000.0,
+      "amount_to": 35630000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.06,
+      "amount": 61080000.0,
+      "amount_from": 55990000.0,
+      "amount_to": 66170000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0014145383104125736,
+      "amount": -1440000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1619000000.0,
+    "prior_sales": 1512000000.0,
+    "change": 107000000.0,
+    "change_rate": 0.07076719576719577,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.0,
+      "amount": 0.0,
+      "amount_from": -7560000.0,
+      "amount_to": 7560000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 45360000.0,
+      "amount_from": 37800000.0,
+      "amount_to": 52920000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 15120000.0,
+      "amount_from": 7560000.0,
+      "amount_to": 22680000.0
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 45360000.0,
+      "amount_from": 37800000.0,
+      "amount_to": 52920000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.0007671957671957672,
+      "amount": 1160000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1778000000.0,
+    "prior_sales": 1665000000.0,
+    "change": 113000000.0,
+    "change_rate": 0.06786786786786787,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.05,
+      "amount": 83250000.0,
+      "amount_from": 74925000.0,
+      "amount_to": 91575000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.0,
+      "amount": 0.0,
+      "amount_from": -8325000.0,
+      "amount_to": 8325000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 33300000.0,
+      "amount_from": 24975000.0,
+      "amount_to": 41625000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.002132132132132132,
+      "amount": -3550000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  },
+  "2026Q3": {
+   "architectural": {
+    "sales": 1055000000.0,
+    "prior_sales": 1012000000.0,
+    "change": 43000000.0,
+    "change_rate": 0.042490118577075096,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": -0.02,
+      "amount": -20240000.0,
+      "amount_from": -25300000.0,
+      "amount_to": -15180000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.04,
+      "amount": 40480000.0,
+      "amount_from": 35420000.0,
+      "amount_to": 45540000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 20240000.0,
+      "amount_from": 15180000.0,
+      "amount_to": 25300000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.002490118577075099,
+      "amount": 2520000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "performance": {
+    "sales": 1554000000.0,
+    "prior_sales": 1414000000.0,
+    "change": 140000000.0,
+    "change_rate": 0.09900990099009901,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.05,
+      "amount": 70700000.0,
+      "amount_from": 63630000.0,
+      "amount_to": 77770000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.03,
+      "amount": 42420000.0,
+      "amount_from": 35350000.0,
+      "amount_to": 49490000.0
+     },
+     "currency": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "deals": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 28280000.0,
+      "amount_from": 21210000.0,
+      "amount_to": 35350000.0
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": -0.0009900990099009901,
+      "amount": -1400000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   },
+   "industrial": {
+    "sales": 1744000000.0,
+    "prior_sales": 1656000000.0,
+    "change": 88000000.0,
+    "change_rate": 0.05314009661835749,
+    "parts": {
+     "units": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 33120000.0,
+      "amount_from": 24840000.0,
+      "amount_to": 41400000.0
+     },
+     "price": {
+      "listed": "listed",
+      "rate": 0.02,
+      "amount": 33120000.0,
+      "amount_from": 24840000.0,
+      "amount_to": 41400000.0
+     },
+     "currency": {
+      "listed": "listed",
+      "rate": 0.01,
+      "amount": 16560000.0,
+      "amount_from": 8280000.0,
+      "amount_to": 24840000.0
+     },
+     "deals": {
+      "listed": "not listed",
+      "rate": null,
+      "amount": null,
+      "amount_from": null,
+      "amount_to": null
+     },
+     "leftover": {
+      "listed": "calculated",
+      "rate": 0.003140096618357488,
+      "amount": 5200000.0,
+      "amount_from": null,
+      "amount_to": null
+     }
+    }
+   }
+  }
+ },
+ "forecast": {
+  "made_on": "2026-12-28",
+  "quarter": "2026Q4",
+  "company": {
+   "so_far": 12778000000.0,
+   "last_fourth_quarter": 3914000000.0,
+   "last_year": 15875000000.0,
+   "point_fourth_quarter": 39140000.0,
+   "point_full_year": 158750000.0,
+   "cases": {
+    "base": {
+     "fourth_quarter": 4097000000.0,
+     "full_year": 16875000000.0,
+     "growth": 0.04675523760858457,
+     "full_year_growth": 0.06299212598425197
+    },
+    "upside": {
+     "fourth_quarter": 4201750000.0,
+     "full_year": 16979750000.0,
+     "growth": 0.07351814001021972,
+     "full_year_growth": 0.06959055118110236
+    },
+    "downside": {
+     "fourth_quarter": 3992250000.0,
+     "full_year": 16770250000.0,
+     "growth": 0.019992335206949412,
+     "full_year_growth": 0.05639370078740157
+    }
+   }
+  },
+  "segments": {
+   "architectural": {
+    "so_far": 3118000000.0,
+    "last_fourth_quarter": 951000000.0,
+    "last_year": 3838000000.0,
+    "point_fourth_quarter": 9510000.0,
+    "point_full_year": 38380000.0,
+    "cases": {
+     "base": {
+      "fourth_quarter": 989040000.0,
+      "full_year": 4107040000.0,
+      "growth": 0.04,
+      "full_year_growth": 0.0700990099009901
+     },
+     "upside": {
+      "fourth_quarter": 1003305000.0,
+      "full_year": 4121305000.0,
+      "growth": 0.055,
+      "full_year_growth": 0.07381578947368421
+     },
+     "downside": {
+      "fourth_quarter": 974775000.0,
+      "full_year": 4092775000.0,
+      "growth": 0.025,
+      "full_year_growth": 0.06638223032829599
+     }
+    },
+    "parts": {
+     "units": {
+      "rate": -0.01,
+      "step": 0.01,
+      "listed": true
+     },
+     "price": {
+      "rate": 0.03,
+      "step": 0.005,
+      "listed": true
+     },
+     "currency": {
+      "rate": 0.02,
+      "step": 0.0,
+      "listed": true
+     },
+     "deals": {
+      "rate": 0.0,
+      "step": 0.0,
+      "listed": false
+     }
+    }
+   },
+   "performance": {
+    "so_far": 4507000000.0,
+    "last_fourth_quarter": 1322000000.0,
+    "last_year": 5513000000.0,
+    "point_fourth_quarter": 13220000.0,
+    "point_full_year": 55130000.0,
+    "cases": {
+     "base": {
+      "fourth_quarter": 1401320000.0,
+      "full_year": 5908320000.0,
+      "growth": 0.06,
+      "full_year_growth": 0.0717068746598948
+     },
+     "upside": {
+      "fourth_quarter": 1434370000.0,
+      "full_year": 5941370000.0,
+      "growth": 0.085,
+      "full_year_growth": 0.07770179575548702
+     },
+     "downside": {
+      "fourth_quarter": 1368270000.0,
+      "full_year": 5875270000.0,
+      "growth": 0.035,
+      "full_year_growth": 0.06571195356430255
+     }
+    },
+    "parts": {
+     "units": {
+      "rate": 0.01,
+      "step": 0.025,
+      "listed": true
+     },
+     "price": {
+      "rate": 0.03,
+      "step": 0.0,
+      "listed": true
+     },
+     "currency": {
+      "rate": 0.0,
+      "step": 0.0,
+      "listed": false
+     },
+     "deals": {
+      "rate": 0.02,
+      "step": 0.0,
+      "listed": true
+     }
+    }
+   },
+   "industrial": {
+    "so_far": 5153000000.0,
+    "last_fourth_quarter": 1641000000.0,
+    "last_year": 6524000000.0,
+    "point_fourth_quarter": 16410000.0,
+    "point_full_year": 65240000.0,
+    "cases": {
+     "base": {
+      "fourth_quarter": 1706640000.0,
+      "full_year": 6859640000.0,
+      "growth": 0.04,
+      "full_year_growth": 0.05144696505211527
+     },
+     "upside": {
+      "fourth_quarter": 1764075000.0,
+      "full_year": 6917075000.0,
+      "growth": 0.075,
+      "full_year_growth": 0.06025061312078479
+     },
+     "downside": {
+      "fourth_quarter": 1649205000.0,
+      "full_year": 6802205000.0,
+      "growth": 0.005,
+      "full_year_growth": 0.04264331698344574
+     }
+    },
+    "parts": {
+     "units": {
+      "rate": 0.02666666666666667,
+      "step": 0.035,
+      "listed": true
+     },
+     "price": {
+      "rate": 0.0033333333333333335,
+      "step": 0.0,
+      "listed": true
+     },
+     "currency": {
+      "rate": 0.01,
+      "step": 0.0,
+      "listed": true
+     },
+     "deals": {
+      "rate": 0.0,
+      "step": 0.0,
+      "listed": false
+     }
+    }
+   }
+  },
+  "past_test": {
+   "2025Q4": {
+    "architectural": {
+     "forecast": 881000000.0,
+     "actual": 951000000.0,
+     "miss": 70000000.0,
+     "miss_rate": 0.07945516458569807
+    },
+    "performance": {
+     "forecast": 1346133333.3333333,
+     "actual": 1322000000.0,
+     "miss": -24133333.333333332,
+     "miss_rate": -0.017927892234548336
+    },
+    "industrial": {
+     "forecast": 1538420000.0,
+     "actual": 1641000000.0,
+     "miss": 102580000.0,
+     "miss_rate": 0.06667880032760884
+    },
+    "company": {
+     "forecast": 3765553333.3333335,
+     "actual": 3914000000.0,
+     "miss": 148446666.66666666,
+     "miss_rate": 0.03942227171571066
+    }
+   },
+   "2026Q1": {
+    "architectural": {
+     "forecast": 911276666.6666666,
+     "actual": 965000000.0,
+     "miss": 53723333.333333336,
+     "miss_rate": 0.058953921787382534
+    },
+    "performance": {
+     "forecast": 1336683333.3333333,
+     "actual": 1334000000.0,
+     "miss": -2683333.3333333335,
+     "miss_rate": -0.002007456266131345
+    },
+    "industrial": {
+     "forecast": 1577620000.0,
+     "actual": 1631000000.0,
+     "miss": 53380000.0,
+     "miss_rate": 0.033835777943991584
+    },
+    "company": {
+     "forecast": 3825580000.0,
+     "actual": 3930000000.0,
+     "miss": 104420000.0,
+     "miss_rate": 0.02729520752408785
+    }
+   },
+   "2026Q2": {
+    "architectural": {
+     "forecast": 1143553333.3333333,
+     "actual": 1098000000.0,
+     "miss": -45553333.333333336,
+     "miss_rate": -0.03983490057306757
+    },
+    "performance": {
+     "forecast": 1602720000.0,
+     "actual": 1619000000.0,
+     "miss": 16280000.0,
+     "miss_rate": 0.010157731855845063
+    },
+    "industrial": {
+     "forecast": 1770450000.0,
+     "actual": 1778000000.0,
+     "miss": 7550000.0,
+     "miss_rate": 0.004264452540314609
+    },
+    "company": {
+     "forecast": 4516723333.333333,
+     "actual": 4495000000.0,
+     "miss": -21723333.333333332,
+     "miss_rate": -0.00480953375492706
+    }
+   },
+   "2026Q3": {
+    "architectural": {
+     "forecast": 1092960000.0,
+     "actual": 1055000000.0,
+     "miss": -37960000.0,
+     "miss_rate": -0.03473137168789343
+    },
+    "performance": {
+     "forecast": 1503553333.3333333,
+     "actual": 1554000000.0,
+     "miss": 50446666.666666664,
+     "miss_rate": 0.03355163102517148
+    },
+    "industrial": {
+     "forecast": 1738800000.0,
+     "actual": 1744000000.0,
+     "miss": 5200000.0,
+     "miss_rate": 0.0029905682079595123
+    },
+    "company": {
+     "forecast": 4335313333.333333,
+     "actual": 4353000000.0,
+     "miss": 17686666.666666668,
+     "miss_rate": 0.004079674364175138
+    }
+   }
+  },
+  "past_largest_miss": 148446666.66666666,
+  "past_smallest_miss": 17686666.666666668
+ },
+ "checks": [
+  {
+   "name": "Raw files match their SHA-256",
+   "status": "PASS",
+   "detail": "all 20, and the untouched tables equal them"
+  },
+  {
+   "name": "Our copy has every character of the filings",
+   "status": "PASS",
+   "detail": "718,206 characters on 18 pages"
+  },
+  {
+   "name": "Every figure is where we say it is",
+   "status": "PASS",
+   "detail": "all 385 figures"
+  },
+  {
+   "name": "Schema",
+   "status": "PASS",
+   "detail": "385 figures rows and 14 scorecard rows and 125 splits rows"
+  },
+  {
+   "name": "PPG's parts add up to its sales change",
+   "status": "PASS",
+   "detail": "all 25; the widest gap is 0.47 points (2025Q4 Industrial Coatings)"
+  },
+  {
+   "name": "Segment dollars agree with PPG's company percentages",
+   "status": "PASS",
+   "detail": "volume $81M to $239M against $79M to $238M; price $89M to $248M against $79M to $238M; currency $53M to $159M against $79M to $238M; deals $-438M to $-332M against $-555M to $-396M"
+  },
+  {
+   "name": "PPG's segments add up to its total",
+   "status": "PASS",
+   "detail": "all 16 periods"
+  },
+  {
+   "name": "Four quarters add up to the year",
+   "status": "PASS",
+   "detail": "all 8, within $0M"
+  },
+  {
+   "name": "PPG's sales match its tagged data",
+   "status": "PASS",
+   "detail": "all 8 figures"
+  },
+  {
+   "name": "2025 quarters are the same in the 2026 releases",
+   "status": "PASS",
+   "detail": "all 12 figures"
+  },
+  {
+   "name": "The 10-K's words match its signs",
+   "status": "PASS",
+   "detail": "all 14 bullets"
+  },
+  {
+   "name": "Sherwin-Williams' adjustments add up",
+   "status": "PASS",
+   "detail": "all 31, to the cent"
+  },
+  {
+   "name": "Each result matches the next year's release",
+   "status": "PASS",
+   "detail": "all 12; 2025 has no next release yet"
+  },
+  {
+   "name": "Sales and reported profit match the company facts file",
+   "status": "PASS",
+   "detail": "all 37 tagged figures, 2019 to 2025"
+  },
+  {
+   "name": "January ranges in the text match the table",
+   "status": "PASS",
+   "detail": "all 36 mentions; the text gives no range for 2019 adjusted, 2020 adjusted"
+  }
+ ],
+ "sources": {
+  "fpa_shw_2019-01-31.htm": {
+   "title": "Sherwin-Williams 2018 year-end release",
+   "filed": "2019-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312519023138/d699691dex99.htm"
+  },
+  "fpa_shw_2020-01-30.htm": {
+   "title": "Sherwin-Williams 2019 year-end release",
+   "filed": "2020-01-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312520019027/d879663dex99.htm"
+  },
+  "fpa_shw_2021-01-28.htm": {
+   "title": "Sherwin-Williams 2020 year-end release",
+   "filed": "2021-01-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312521019921/d61075dex99.htm"
+  },
+  "fpa_shw_2021-04-27.htm": {
+   "title": "Sherwin-Williams first-quarter 2021 release",
+   "filed": "2021-04-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312521132585/d154013dex99.htm"
+  },
+  "fpa_shw_2022-01-27.htm": {
+   "title": "Sherwin-Williams 2021 year-end release",
+   "filed": "2022-01-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980022000003/shwyepressrelease.htm"
+  },
+  "fpa_shw_2023-01-26.htm": {
+   "title": "Sherwin-Williams 2022 year-end release",
+   "filed": "2023-01-26",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980023000002/shw2022yeearningsrelease.htm"
+  },
+  "fpa_shw_2024-01-25.htm": {
+   "title": "Sherwin-Williams 2023 year-end release",
+   "filed": "2024-01-25",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980024000011/shw2023yeearningsrelease.htm"
+  },
+  "fpa_shw_2025-01-30.htm": {
+   "title": "Sherwin-Williams 2024 year-end release",
+   "filed": "2025-01-30",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980025000015/shw2024yeearningsrelease.htm"
+  },
+  "fpa_shw_2026-01-29.htm": {
+   "title": "Sherwin-Williams 2025 year-end release",
+   "filed": "2026-01-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/89800/000008980026000003/shw2025yeearningsrelease.htm"
+  },
+  "fpa_shw_companyfacts.json": {
+   "title": "Sherwin-Williams tagged company facts",
+   "filed": null,
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000089800.json"
+  },
+  "fpa_ppg_10k_2025.htm": {
+   "title": "PPG 2025 annual report (10-K)",
+   "filed": "2026-02-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231.htm"
+  },
+  "fpa_ppg_10k_2025_tagged.xml": {
+   "title": "PPG 2025 annual report, tagged data",
+   "filed": "2026-02-19",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000046/ppg-20251231_htm.xml"
+  },
+  "fpa_ppg_2025-01-30.htm": {
+   "title": "PPG 2024 year-end release",
+   "filed": "2025-01-31",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000016/exhibit99-4q2024earningsre.htm"
+  },
+  "fpa_ppg_1q2025.htm": {
+   "title": "PPG first-quarter 2025 release",
+   "filed": "2025-04-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000130/exhibit99-1q2025earningsre.htm"
+  },
+  "fpa_ppg_2q2025.htm": {
+   "title": "PPG second-quarter 2025 release",
+   "filed": "2025-07-29",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000218/exhibit99-2q2025earningsre.htm"
+  },
+  "fpa_ppg_3q2025.htm": {
+   "title": "PPG third-quarter 2025 release",
+   "filed": "2025-10-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987925000306/exhibit99-3q2025earningsre.htm"
+  },
+  "fpa_ppg_4q2025.htm": {
+   "title": "PPG 2025 year-end release",
+   "filed": "2026-01-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000025/exhibit99-4q2025earningsre.htm"
+  },
+  "fpa_ppg_1q2026.htm": {
+   "title": "PPG first-quarter 2026 release",
+   "filed": "2026-04-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000167/exhibit99-1q2026earningsre.htm"
+  },
+  "fpa_ppg_2q2026.htm": {
+   "title": "PPG second-quarter 2026 release",
+   "filed": "2026-07-28",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000246/exhibit99-2q2026earningsre.htm"
+  },
+  "fpa_ppg_3q2026.htm": {
+   "title": "PPG third-quarter 2026 release",
+   "filed": "2026-10-27",
+   "url": "https://www.sec.gov/Archives/edgar/data/79879/000007987926000315/exhibit99-3q2026earningsre.htm"
+  }
+ },
+ "figures": {
+  "shw": [
+   {
+    "kind": "profit plan low",
+    "period": "2019",
+    "line": "reported",
+    "value": 16.77,
+    "unit": "$ per share",
+    "printed": "16.77",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 5: Diluted net income per common share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2019",
+    "line": "reported",
+    "value": 17.77,
+    "unit": "$ per share",
+    "printed": "17.77",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 5: Diluted net income per common share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.43,
+    "unit": "$ per share",
+    "printed": ".43",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 9: Pension plan settlement expense"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.43,
+    "unit": "$ per share",
+    "printed": ".43",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 9: Pension plan settlement expense"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.56,
+    "unit": "$ per share",
+    "printed": ".56",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 13: Transaction and integration costs"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.56,
+    "unit": "$ per share",
+    "printed": ".56",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 13: Transaction and integration costs"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 2.64,
+    "unit": "$ per share",
+    "printed": "2.64",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 14: Purchase accounting impacts"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 2.64,
+    "unit": "$ per share",
+    "printed": "2.64",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 14: Purchase accounting impacts"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2019",
+    "line": "adjusted",
+    "value": 20.4,
+    "unit": "$ per share",
+    "printed": "20.40",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 18: Diluted net income per share excluding acquisition-related costs and other non-operating expenses"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2019",
+    "line": "adjusted",
+    "value": 21.4,
+    "unit": "$ per share",
+    "printed": "21.40",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Table 8, row 18: Diluted net income per share excluding acquisition-related costs and other non-operating expenses"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2019",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2019, we expect core net sales to increase four to seven percent",
+    "file": "fpa_shw_2019-01-31.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "reported",
+    "value": 16.49,
+    "unit": "$ per share",
+    "printed": "16.49",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 1.0,
+    "unit": "$ per share",
+    "printed": "1.00",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 8: Trademark impairment"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": -0.36,
+    "unit": "$ per share",
+    "printed": "(.36)",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 9: Brazil indirect tax credit"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": -0.28,
+    "unit": "$ per share",
+    "printed": "(.28)",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 10: California litigation expense provision reduction"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.79,
+    "unit": "$ per share",
+    "printed": ".79",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 11: Tax credit investment loss"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.27,
+    "unit": "$ per share",
+    "printed": ".27",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 12: Pension plan settlement expense"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 0.69,
+    "unit": "$ per share",
+    "printed": ".69",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 16: Integration costs (1)"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjustment",
+    "value": 2.52,
+    "unit": "$ per share",
+    "printed": "2.52",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 17: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjusted",
+    "value": 21.12,
+    "unit": "$ per share",
+    "printed": "21.12",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 8, row 21: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2020",
+    "line": "reported",
+    "value": 19.91,
+    "unit": "$ per share",
+    "printed": "19.91",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 7: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2020",
+    "line": "reported",
+    "value": 20.71,
+    "unit": "$ per share",
+    "printed": "20.71",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 7: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2020",
+    "line": "adjustment",
+    "value": 0.25,
+    "unit": "$ per share",
+    "printed": ".25",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 9: Integration costs (1)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2020",
+    "line": "adjustment",
+    "value": 0.25,
+    "unit": "$ per share",
+    "printed": ".25",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 9: Integration costs (1)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2020",
+    "line": "adjustment",
+    "value": 2.54,
+    "unit": "$ per share",
+    "printed": "2.54",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 10: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2020",
+    "line": "adjustment",
+    "value": 2.54,
+    "unit": "$ per share",
+    "printed": "2.54",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 10: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2020",
+    "line": "adjusted",
+    "value": 22.7,
+    "unit": "$ per share",
+    "printed": "22.70",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 14: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2020",
+    "line": "adjusted",
+    "value": 23.5,
+    "unit": "$ per share",
+    "printed": "23.50",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 9, row 14: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2020",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2020, we expect net sales to increase 2% to 4%",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2019",
+    "line": "net sales, $ millions",
+    "value": 17900.8,
+    "unit": "$ millions",
+    "printed": "17,900.8",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 14, row 4: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2018",
+    "line": "net sales, $ millions",
+    "value": 17534.5,
+    "unit": "$ millions",
+    "printed": "17,534.5",
+    "file": "fpa_shw_2020-01-30.htm",
+    "where": "Table 14, row 4: Net sales"
+   },
+   {
+    "kind": "profit",
+    "period": "2020",
+    "line": "reported",
+    "value": 22.08,
+    "unit": "$ per share",
+    "printed": "22.08",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2021",
+    "line": "reported",
+    "value": 23.87,
+    "unit": "$ per share",
+    "printed": "23.87",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2021",
+    "line": "reported",
+    "value": 24.67,
+    "unit": "$ per share",
+    "printed": "24.67",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2020",
+    "line": "adjustment",
+    "value": 2.5,
+    "unit": "$ per share",
+    "printed": "2.50",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 7: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2021",
+    "line": "adjustment",
+    "value": 2.53,
+    "unit": "$ per share",
+    "printed": "2.53",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 7: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2021",
+    "line": "adjustment",
+    "value": 2.53,
+    "unit": "$ per share",
+    "printed": "2.53",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 7: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit",
+    "period": "2020",
+    "line": "adjusted",
+    "value": 24.58,
+    "unit": "$ per share",
+    "printed": "24.58",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 9: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2021",
+    "line": "adjusted",
+    "value": 26.4,
+    "unit": "$ per share",
+    "printed": "26.40",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 9: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2021",
+    "line": "adjusted",
+    "value": 27.2,
+    "unit": "$ per share",
+    "printed": "27.20",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 9, row 9: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "reported",
+    "value": 16.49,
+    "unit": "$ per share",
+    "printed": "16.49",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 10, row 7: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2019",
+    "line": "adjusted",
+    "value": 21.12,
+    "unit": "$ per share",
+    "printed": "21.12",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 10, row 22: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2021",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2021, we expect net sales to increase mid-to-high single digits",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2020",
+    "line": "net sales, $ millions",
+    "value": 18361.7,
+    "unit": "$ millions",
+    "printed": "18,361.7",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 15, row 5: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2019",
+    "line": "net sales, $ millions",
+    "value": 17900.8,
+    "unit": "$ millions",
+    "printed": "17,900.8",
+    "file": "fpa_shw_2021-01-28.htm",
+    "where": "Table 15, row 5: Net sales"
+   },
+   {
+    "kind": "stock split",
+    "period": "2021",
+    "line": "shares for one",
+    "value": 3.0,
+    "unit": "shares for one",
+    "printed": "three-for-one",
+    "file": "fpa_shw_2021-04-27.htm",
+    "where": "Table 9, row 1: "
+   },
+   {
+    "kind": "profit",
+    "period": "2021",
+    "line": "reported",
+    "value": 6.98,
+    "unit": "$ per share",
+    "printed": "6.98",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2022",
+    "line": "reported",
+    "value": 8.4,
+    "unit": "$ per share",
+    "printed": "8.40",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2022",
+    "line": "reported",
+    "value": 8.8,
+    "unit": "$ per share",
+    "printed": "8.80",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2021",
+    "line": "adjustment",
+    "value": 0.34,
+    "unit": "$ per share",
+    "printed": "0.34",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 7: Loss on divestiture"
+   },
+   {
+    "kind": "profit",
+    "period": "2021",
+    "line": "adjustment",
+    "value": 0.83,
+    "unit": "$ per share",
+    "printed": "0.83",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 11: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2022",
+    "line": "adjustment",
+    "value": 0.85,
+    "unit": "$ per share",
+    "printed": "0.85",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 11: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2022",
+    "line": "adjustment",
+    "value": 0.85,
+    "unit": "$ per share",
+    "printed": "0.85",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 11: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit",
+    "period": "2021",
+    "line": "adjusted",
+    "value": 8.15,
+    "unit": "$ per share",
+    "printed": "8.15",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2022",
+    "line": "adjusted",
+    "value": 9.25,
+    "unit": "$ per share",
+    "printed": "9.25",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2022",
+    "line": "adjusted",
+    "value": 9.65,
+    "unit": "$ per share",
+    "printed": "9.65",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 7, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2020",
+    "line": "reported",
+    "value": 7.36,
+    "unit": "$ per share",
+    "printed": "7.36",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 8, row 5: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2020",
+    "line": "adjusted",
+    "value": 8.19,
+    "unit": "$ per share",
+    "printed": "8.19",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 8, row 7: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2022",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full-year 2022, we anticipate our consolidated net sales will increase by a high single digit to low double digit percentage",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2021",
+    "line": "net sales, $ millions",
+    "value": 19944.6,
+    "unit": "$ millions",
+    "printed": "19,944.6",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 10, row 8: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2020",
+    "line": "net sales, $ millions",
+    "value": 18361.7,
+    "unit": "$ millions",
+    "printed": "18,361.7",
+    "file": "fpa_shw_2022-01-27.htm",
+    "where": "Table 10, row 8: Net sales"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "reported",
+    "value": 7.72,
+    "unit": "$ per share",
+    "printed": "7.72",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2023",
+    "line": "reported",
+    "value": 6.79,
+    "unit": "$ per share",
+    "printed": "6.79",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2023",
+    "line": "reported",
+    "value": 7.59,
+    "unit": "$ per share",
+    "printed": "7.59",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "adjustment",
+    "value": 0.15,
+    "unit": "$ per share",
+    "printed": ".15",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 9: Severance and other"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.35,
+    "unit": "$ per share",
+    "printed": ".35",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 9: Severance and other"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.25,
+    "unit": "$ per share",
+    "printed": ".25",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 9: Severance and other"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "adjustment",
+    "value": 0.05,
+    "unit": "$ per share",
+    "printed": ".05",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 10: Impairment"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "adjustment",
+    "value": 0.81,
+    "unit": "$ per share",
+    "printed": ".81",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 13: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.81,
+    "unit": "$ per share",
+    "printed": ".81",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 13: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.81,
+    "unit": "$ per share",
+    "printed": ".81",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 13: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "adjusted",
+    "value": 8.73,
+    "unit": "$ per share",
+    "printed": "8.73",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 15: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2023",
+    "line": "adjusted",
+    "value": 7.95,
+    "unit": "$ per share",
+    "printed": "7.95",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 15: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2023",
+    "line": "adjusted",
+    "value": 8.65,
+    "unit": "$ per share",
+    "printed": "8.65",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 7, row 15: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2021",
+    "line": "reported",
+    "value": 6.98,
+    "unit": "$ per share",
+    "printed": "6.98",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 8, row 5: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2021",
+    "line": "adjusted",
+    "value": 8.15,
+    "unit": "$ per share",
+    "printed": "8.15",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 8, row 8: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2023",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2023, relying on indicators we see at this time, we expect consolidated net sales to be down a mid-single digit percentage to flat",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2022",
+    "line": "net sales, $ millions",
+    "value": 22148.9,
+    "unit": "$ millions",
+    "printed": "22,148.9",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 10, row 8: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2021",
+    "line": "net sales, $ millions",
+    "value": 19944.6,
+    "unit": "$ millions",
+    "printed": "19,944.6",
+    "file": "fpa_shw_2023-01-26.htm",
+    "where": "Table 10, row 8: Net sales"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "reported",
+    "value": 9.25,
+    "unit": "$ per share",
+    "printed": "9.25",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2024",
+    "line": "reported",
+    "value": 10.05,
+    "unit": "$ per share",
+    "printed": "10.05",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2024",
+    "line": "reported",
+    "value": 10.55,
+    "unit": "$ per share",
+    "printed": "10.55",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.04,
+    "unit": "$ per share",
+    "printed": ".04",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 9: Severance and other"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.05,
+    "unit": "$ per share",
+    "printed": ".05",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 10: Impairment of assets related to China divestiture"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": -0.06,
+    "unit": "$ per share",
+    "printed": "(.06)",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 11: Gain on divestiture of domestic aerosol business"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.06,
+    "unit": "$ per share",
+    "printed": ".06",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 12: Discrete income tax expense related to China divestiture (1)"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.07,
+    "unit": "$ per share",
+    "printed": ".07",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 15: Impairment related to trademarks"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.16,
+    "unit": "$ per share",
+    "printed": ".16",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 16: Devaluation of the Argentine Peso"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjustment",
+    "value": 0.78,
+    "unit": "$ per share",
+    "printed": ".78",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 17: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2024",
+    "line": "adjustment",
+    "value": 0.8,
+    "unit": "$ per share",
+    "printed": ".80",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 17: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2024",
+    "line": "adjustment",
+    "value": 0.8,
+    "unit": "$ per share",
+    "printed": ".80",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 17: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjusted",
+    "value": 10.35,
+    "unit": "$ per share",
+    "printed": "10.35",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 19: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2024",
+    "line": "adjusted",
+    "value": 10.85,
+    "unit": "$ per share",
+    "printed": "10.85",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 19: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2024",
+    "line": "adjusted",
+    "value": 11.35,
+    "unit": "$ per share",
+    "printed": "11.35",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 10, row 19: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "reported",
+    "value": 7.72,
+    "unit": "$ per share",
+    "printed": "7.72",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 11, row 5: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2022",
+    "line": "adjusted",
+    "value": 8.73,
+    "unit": "$ per share",
+    "printed": "8.73",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 11, row 13: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2024",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2024, based on the indicators we see at this time, we expect consolidated net sales to be up a low to mid single digit percentage",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2023",
+    "line": "net sales, $ millions",
+    "value": 23051.9,
+    "unit": "$ millions",
+    "printed": "23,051.9",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 7, row 8: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2022",
+    "line": "net sales, $ millions",
+    "value": 22148.9,
+    "unit": "$ millions",
+    "printed": "22,148.9",
+    "file": "fpa_shw_2024-01-25.htm",
+    "where": "Table 7, row 8: Net sales"
+   },
+   {
+    "kind": "profit",
+    "period": "2024",
+    "line": "reported",
+    "value": 10.55,
+    "unit": "$ per share",
+    "printed": "10.55",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2025",
+    "line": "reported",
+    "value": 10.7,
+    "unit": "$ per share",
+    "printed": "10.70",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2025",
+    "line": "reported",
+    "value": 11.1,
+    "unit": "$ per share",
+    "printed": "11.10",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2024",
+    "line": "adjustment",
+    "value": 0.78,
+    "unit": "$ per share",
+    "printed": ".78",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 8: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.8,
+    "unit": "$ per share",
+    "printed": ".80",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 8: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.8,
+    "unit": "$ per share",
+    "printed": ".80",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 8: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.15,
+    "unit": "$ per share",
+    "printed": ".15",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 10: Severance and other restructuring expenses"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.15,
+    "unit": "$ per share",
+    "printed": ".15",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 10: Severance and other restructuring expenses"
+   },
+   {
+    "kind": "profit",
+    "period": "2024",
+    "line": "adjusted",
+    "value": 11.33,
+    "unit": "$ per share",
+    "printed": "11.33",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2025",
+    "line": "adjusted",
+    "value": 11.65,
+    "unit": "$ per share",
+    "printed": "11.65",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2025",
+    "line": "adjusted",
+    "value": 12.05,
+    "unit": "$ per share",
+    "printed": "12.05",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 10, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "reported",
+    "value": 9.25,
+    "unit": "$ per share",
+    "printed": "9.25",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 11, row 5: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2023",
+    "line": "adjusted",
+    "value": 10.35,
+    "unit": "$ per share",
+    "printed": "10.35",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 11, row 18: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2025",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2025, we expect consolidated Net sales to be up a low-single digit percentage",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2024",
+    "line": "net sales, $ millions",
+    "value": 23098.5,
+    "unit": "$ millions",
+    "printed": "23,098.5",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 7, row 8: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2023",
+    "line": "net sales, $ millions",
+    "value": 23051.9,
+    "unit": "$ millions",
+    "printed": "23,051.9",
+    "file": "fpa_shw_2025-01-30.htm",
+    "where": "Table 7, row 8: Net sales"
+   },
+   {
+    "kind": "profit",
+    "period": "2025",
+    "line": "reported",
+    "value": 10.26,
+    "unit": "$ per share",
+    "printed": "10.26",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2026",
+    "line": "reported",
+    "value": 10.7,
+    "unit": "$ per share",
+    "printed": "10.70",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2026",
+    "line": "reported",
+    "value": 11.1,
+    "unit": "$ per share",
+    "printed": "11.10",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 6: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.78,
+    "unit": "$ per share",
+    "printed": ".78",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 8: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2026",
+    "line": "adjustment",
+    "value": 0.8,
+    "unit": "$ per share",
+    "printed": ".80",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 8: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2026",
+    "line": "adjustment",
+    "value": 0.8,
+    "unit": "$ per share",
+    "printed": ".80",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 8: Acquisition-related amortization expense (2)"
+   },
+   {
+    "kind": "profit",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.34,
+    "unit": "$ per share",
+    "printed": ".34",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 9: Severance and other restructuring expenses"
+   },
+   {
+    "kind": "profit",
+    "period": "2025",
+    "line": "adjustment",
+    "value": 0.05,
+    "unit": "$ per share",
+    "printed": ".05",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 10: Trademark impairment"
+   },
+   {
+    "kind": "profit",
+    "period": "2025",
+    "line": "adjusted",
+    "value": 11.43,
+    "unit": "$ per share",
+    "printed": "11.43",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2026",
+    "line": "adjusted",
+    "value": 11.5,
+    "unit": "$ per share",
+    "printed": "11.50",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2026",
+    "line": "adjusted",
+    "value": 11.9,
+    "unit": "$ per share",
+    "printed": "11.90",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 10, row 12: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2024",
+    "line": "reported",
+    "value": 10.55,
+    "unit": "$ per share",
+    "printed": "10.55",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 11, row 5: Diluted net income per share"
+   },
+   {
+    "kind": "profit",
+    "period": "2024",
+    "line": "adjusted",
+    "value": 11.33,
+    "unit": "$ per share",
+    "printed": "11.33",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 11, row 18: Adjusted diluted net income per share"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2026",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "For the full year 2026, we expect consolidated Net sales to be up by a low to mid-single digit percentage",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2025",
+    "line": "net sales, $ millions",
+    "value": 23574.3,
+    "unit": "$ millions",
+    "printed": "23,574.3",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 7, row 8: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024",
+    "line": "net sales, $ millions",
+    "value": 23098.5,
+    "unit": "$ millions",
+    "printed": "23,098.5",
+    "file": "fpa_shw_2026-01-29.htm",
+    "where": "Table 7, row 8: Net sales"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2018",
+    "line": "net sales, $ millions",
+    "value": 17534.5,
+    "unit": "$ millions",
+    "printed": "17534500000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2019",
+    "line": "net sales, $ millions",
+    "value": 17900.8,
+    "unit": "$ millions",
+    "printed": "17900800000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2020",
+    "line": "net sales, $ millions",
+    "value": 18361.7,
+    "unit": "$ millions",
+    "printed": "18361700000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2021",
+    "line": "net sales, $ millions",
+    "value": 19944.6,
+    "unit": "$ millions",
+    "printed": "19944600000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2022",
+    "line": "net sales, $ millions",
+    "value": 22148.9,
+    "unit": "$ millions",
+    "printed": "22148900000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2023",
+    "line": "net sales, $ millions",
+    "value": 23051.9,
+    "unit": "$ millions",
+    "printed": "23051900000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2024",
+    "line": "net sales, $ millions",
+    "value": 23098.5,
+    "unit": "$ millions",
+    "printed": "23098500000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2025",
+    "line": "net sales, $ millions",
+    "value": 23574.3,
+    "unit": "$ millions",
+    "printed": "23574300000",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2019",
+    "line": "reported",
+    "value": 16.49,
+    "unit": "$ per share",
+    "printed": "16.49",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2020",
+    "line": "reported",
+    "value": 22.08,
+    "unit": "$ per share",
+    "printed": "22.08",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2021",
+    "line": "reported",
+    "value": 6.98,
+    "unit": "$ per share",
+    "printed": "6.98",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2022",
+    "line": "reported",
+    "value": 7.72,
+    "unit": "$ per share",
+    "printed": "7.72",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2023",
+    "line": "reported",
+    "value": 9.25,
+    "unit": "$ per share",
+    "printed": "9.25",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2024",
+    "line": "reported",
+    "value": 10.55,
+    "unit": "$ per share",
+    "printed": "10.55",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   },
+   {
+    "kind": "tagged profit",
+    "period": "2025",
+    "line": "reported",
+    "value": 10.26,
+    "unit": "$ per share",
+    "printed": "10.26",
+    "file": "fpa_shw_companyfacts.json",
+    "where": "Tag EarningsPerShareDiluted"
+   }
+  ],
+  "ppg": [
+   {
+    "kind": "sales",
+    "period": "2025",
+    "line": "Global Architectural Coatings",
+    "value": 3838.0,
+    "unit": "$ millions",
+    "printed": "$3,838",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 23, row 4: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024",
+    "line": "Global Architectural Coatings",
+    "value": 3921.0,
+    "unit": "$ millions",
+    "printed": "$3,921",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 23, row 4: Net sales"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025",
+    "line": "Global Architectural Coatings",
+    "value": -0.03,
+    "unit": "%",
+    "printed": "-3%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Divestitures"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025",
+    "line": "Global Architectural Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "-2%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Lower sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025",
+    "line": "Global Architectural Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Higher selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025",
+    "line": "Global Architectural Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Favorable foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2025",
+    "line": "Performance Coatings",
+    "value": 5513.0,
+    "unit": "$ millions",
+    "printed": "$5,513",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 24, row 4: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024",
+    "line": "Performance Coatings",
+    "value": 5237.0,
+    "unit": "$ millions",
+    "printed": "$5,237",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 24, row 4: Net sales"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Higher selling prices"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025",
+    "line": "Performance Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Higher sales volumes"
+   },
+   {
+    "kind": "sales",
+    "period": "2025",
+    "line": "Industrial Coatings",
+    "value": 6524.0,
+    "unit": "$ millions",
+    "printed": "$6,524",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 25, row 4: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024",
+    "line": "Industrial Coatings",
+    "value": 6687.0,
+    "unit": "$ millions",
+    "printed": "$6,687",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 25, row 4: Net sales"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025",
+    "line": "Industrial Coatings",
+    "value": -0.04,
+    "unit": "%",
+    "printed": "-4%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Divestitures"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "-1%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Lower selling prices"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025",
+    "line": "Industrial Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Higher sales volumes"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025",
+    "line": "Industrial Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Favorable foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2025",
+    "line": "PPG total",
+    "value": 15875.0,
+    "unit": "$ millions",
+    "printed": "$15,875",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 15, row 8: Total"
+   },
+   {
+    "kind": "sales",
+    "period": "2024",
+    "line": "PPG total",
+    "value": 15845.0,
+    "unit": "$ millions",
+    "printed": "$15,845",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Table 15, row 8: Total"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025",
+    "line": "PPG total",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Higher selling prices"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025",
+    "line": "PPG total",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Higher sales volumes"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025",
+    "line": "PPG total",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Favorable foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025",
+    "line": "PPG total",
+    "value": -0.03,
+    "unit": "%",
+    "printed": "-3%",
+    "file": "fpa_ppg_10k_2025.htm",
+    "where": "Text: Divestitures"
+   },
+   {
+    "kind": "profit plan low",
+    "period": "2025",
+    "line": "adjusted",
+    "value": 7.75,
+    "unit": "$ per share",
+    "printed": "$7.75",
+    "file": "fpa_ppg_2025-01-30.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "profit plan high",
+    "period": "2025",
+    "line": "adjusted",
+    "value": 8.05,
+    "unit": "$ per share",
+    "printed": "$8.05",
+    "file": "fpa_ppg_2025-01-30.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales plan",
+    "period": "2025",
+    "line": "words",
+    "value": null,
+    "unit": "words",
+    "printed": "organic sales growth of a low single-digit percentage for the year",
+    "file": "fpa_ppg_2025-01-30.htm",
+    "where": "Text"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "PPG total",
+    "value": 3684.0,
+    "unit": "$ millions",
+    "printed": "$3,684",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 1, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q1",
+    "line": "PPG total",
+    "value": 3849.0,
+    "unit": "$ millions",
+    "printed": "$3,849",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 1, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "Global Architectural Coatings",
+    "value": 857.0,
+    "unit": "$ millions",
+    "printed": "$857",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 2, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q1",
+    "line": "Global Architectural Coatings",
+    "value": 966.0,
+    "unit": "$ millions",
+    "printed": "$966",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 2, row 3: Net sales (a)"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q1",
+    "line": "Global Architectural Coatings",
+    "value": -0.03,
+    "unit": "%",
+    "printed": "(3)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q1",
+    "line": "Global Architectural Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q1",
+    "line": "Global Architectural Coatings",
+    "value": -0.07,
+    "unit": "%",
+    "printed": "(7)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 2, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q1",
+    "line": "Global Architectural Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 2, row 7: Divestitures"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "Performance Coatings",
+    "value": 1265.0,
+    "unit": "$ millions",
+    "printed": "$1,265",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 3, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q1",
+    "line": "Performance Coatings",
+    "value": 1184.0,
+    "unit": "$ millions",
+    "printed": "$1,184",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 3, row 3: Net sales (a)"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q1",
+    "line": "Performance Coatings",
+    "value": 0.06,
+    "unit": "%",
+    "printed": "+6%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 3, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q1",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 3, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q1",
+    "line": "Performance Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 3, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q1",
+    "line": "Performance Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 3, row 7: Divestitures and other"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "Industrial Coatings",
+    "value": 1562.0,
+    "unit": "$ millions",
+    "printed": "$1,562",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 4, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q1",
+    "line": "Industrial Coatings",
+    "value": 1699.0,
+    "unit": "$ millions",
+    "printed": "$1,699",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 4, row 3: Net sales (a)"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q1",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q1",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q1",
+    "line": "Industrial Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 4, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q1",
+    "line": "Industrial Coatings",
+    "value": -0.04,
+    "unit": "%",
+    "printed": "(4)%",
+    "file": "fpa_ppg_1q2025.htm",
+    "where": "Table 4, row 7: Divestitures"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "PPG total",
+    "value": 4195.0,
+    "unit": "$ millions",
+    "printed": "$4,195",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 1, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q2",
+    "line": "PPG total",
+    "value": 4235.0,
+    "unit": "$ millions",
+    "printed": "$4,235",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 1, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "Global Architectural Coatings",
+    "value": 1018.0,
+    "unit": "$ millions",
+    "printed": "$1,018",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 2, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q2",
+    "line": "Global Architectural Coatings",
+    "value": 1070.0,
+    "unit": "$ millions",
+    "printed": "$1,070",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 2, row 3: Net sales (a)"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q2",
+    "line": "Global Architectural Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q2",
+    "line": "Global Architectural Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q2",
+    "line": "Global Architectural Coatings",
+    "value": -0.04,
+    "unit": "%",
+    "printed": "(4)%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 2, row 6: Divestitures and other"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "Performance Coatings",
+    "value": 1512.0,
+    "unit": "$ millions",
+    "printed": "$1,512",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 3, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q2",
+    "line": "Performance Coatings",
+    "value": 1418.0,
+    "unit": "$ millions",
+    "printed": "$1,418",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 3, row 3: Net sales (a)"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q2",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 3, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q2",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 3, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q2",
+    "line": "Performance Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 3, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "Industrial Coatings",
+    "value": 1665.0,
+    "unit": "$ millions",
+    "printed": "$1,665",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 4, row 3: Net sales (a)"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q2",
+    "line": "Industrial Coatings",
+    "value": 1747.0,
+    "unit": "$ millions",
+    "printed": "$1,747",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 4, row 3: Net sales (a)"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q2",
+    "line": "Industrial Coatings",
+    "value": 0.0,
+    "unit": "%",
+    "printed": "—%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q2",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q2",
+    "line": "Industrial Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 4, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q2",
+    "line": "Industrial Coatings",
+    "value": -0.05,
+    "unit": "%",
+    "printed": "(5)%",
+    "file": "fpa_ppg_2q2025.htm",
+    "where": "Table 4, row 7: Divestitures and other"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "PPG total",
+    "value": 4082.0,
+    "unit": "$ millions",
+    "printed": "$4,082",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q3",
+    "line": "PPG total",
+    "value": 4032.0,
+    "unit": "$ millions",
+    "printed": "$4,032",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "Global Architectural Coatings",
+    "value": 1012.0,
+    "unit": "$ millions",
+    "printed": "$1,012",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q3",
+    "line": "Global Architectural Coatings",
+    "value": 1004.0,
+    "unit": "$ millions",
+    "printed": "$1,004",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q3",
+    "line": "Global Architectural Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q3",
+    "line": "Global Architectural Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q3",
+    "line": "Global Architectural Coatings",
+    "value": 0.04,
+    "unit": "%",
+    "printed": "+4%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 2, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q3",
+    "line": "Global Architectural Coatings",
+    "value": -0.03,
+    "unit": "%",
+    "printed": "(3)%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 3, row 2: Divestitures and other"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "Performance Coatings",
+    "value": 1414.0,
+    "unit": "$ millions",
+    "printed": "$1,414",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q3",
+    "line": "Performance Coatings",
+    "value": 1373.0,
+    "unit": "$ millions",
+    "printed": "$1,373",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q3",
+    "line": "Performance Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q3",
+    "line": "Performance Coatings",
+    "value": 0.04,
+    "unit": "%",
+    "printed": "+4%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q3",
+    "line": "Performance Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 4, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "Industrial Coatings",
+    "value": 1656.0,
+    "unit": "$ millions",
+    "printed": "$1,656",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 5, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q3",
+    "line": "Industrial Coatings",
+    "value": 1655.0,
+    "unit": "$ millions",
+    "printed": "$1,655",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 5, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q3",
+    "line": "Industrial Coatings",
+    "value": 0.04,
+    "unit": "%",
+    "printed": "+4%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 5, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q3",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 5, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q3",
+    "line": "Industrial Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 5, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q3",
+    "line": "Industrial Coatings",
+    "value": -0.04,
+    "unit": "%",
+    "printed": "(4)%",
+    "file": "fpa_ppg_3q2025.htm",
+    "where": "Table 5, row 7: Divestitures and other"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q4",
+    "line": "PPG total",
+    "value": 3914.0,
+    "unit": "$ millions",
+    "printed": "$3,914",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q4",
+    "line": "PPG total",
+    "value": 3729.0,
+    "unit": "$ millions",
+    "printed": "$3,729",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q4",
+    "line": "Global Architectural Coatings",
+    "value": 951.0,
+    "unit": "$ millions",
+    "printed": "$951",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q4",
+    "line": "Global Architectural Coatings",
+    "value": 881.0,
+    "unit": "$ millions",
+    "printed": "$881",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q4",
+    "line": "Global Architectural Coatings",
+    "value": 0.0,
+    "unit": "%",
+    "printed": "—%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q4",
+    "line": "Global Architectural Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q4",
+    "line": "Global Architectural Coatings",
+    "value": 0.09,
+    "unit": "%",
+    "printed": "+9%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 2, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q4",
+    "line": "Global Architectural Coatings",
+    "value": -0.03,
+    "unit": "%",
+    "printed": "(3)%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 2, row 7: Divestitures and other"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q4",
+    "line": "Performance Coatings",
+    "value": 1322.0,
+    "unit": "$ millions",
+    "printed": "$1,322",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 3, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q4",
+    "line": "Performance Coatings",
+    "value": 1262.0,
+    "unit": "$ millions",
+    "printed": "$1,262",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 3, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q4",
+    "line": "Performance Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 3, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q4",
+    "line": "Performance Coatings",
+    "value": 0.04,
+    "unit": "%",
+    "printed": "+4%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 3, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q4",
+    "line": "Performance Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 3, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q4",
+    "line": "Industrial Coatings",
+    "value": 1641.0,
+    "unit": "$ millions",
+    "printed": "$1,641",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2024Q4",
+    "line": "Industrial Coatings",
+    "value": 1586.0,
+    "unit": "$ millions",
+    "printed": "$1,586",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2025Q4",
+    "line": "Industrial Coatings",
+    "value": 0.05,
+    "unit": "%",
+    "printed": "+5%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2025Q4",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2025Q4",
+    "line": "Industrial Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 4, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2025Q4",
+    "line": "Industrial Coatings",
+    "value": -0.03,
+    "unit": "%",
+    "printed": "(3)%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 4, row 7: Divestitures and other"
+   },
+   {
+    "kind": "profit",
+    "period": "2025",
+    "line": "adjusted",
+    "value": 7.58,
+    "unit": "$ per share",
+    "printed": "$7.58",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Table 5, row 8: Adjusted EPS (a)(b)"
+   },
+   {
+    "kind": "organic sales growth, %",
+    "period": "2025",
+    "line": "result",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "2%",
+    "file": "fpa_ppg_4q2025.htm",
+    "where": "Text: For the full year, we consistently delivered higher sales volumes and selling pr"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q1",
+    "line": "PPG total",
+    "value": 3930.0,
+    "unit": "$ millions",
+    "printed": "$3,930",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "PPG total",
+    "value": 3684.0,
+    "unit": "$ millions",
+    "printed": "$3,684",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q1",
+    "line": "Global Architectural Coatings",
+    "value": 965.0,
+    "unit": "$ millions",
+    "printed": "$965",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "Global Architectural Coatings",
+    "value": 857.0,
+    "unit": "$ millions",
+    "printed": "$857",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q1",
+    "line": "Global Architectural Coatings",
+    "value": 0.0,
+    "unit": "%",
+    "printed": "—%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q1",
+    "line": "Global Architectural Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q1",
+    "line": "Global Architectural Coatings",
+    "value": 0.12,
+    "unit": "%",
+    "printed": "+12%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 3, row 2: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2026Q1",
+    "line": "Global Architectural Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 3, row 3: Divestitures"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q1",
+    "line": "Performance Coatings",
+    "value": 1334.0,
+    "unit": "$ millions",
+    "printed": "$1,334",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "Performance Coatings",
+    "value": 1265.0,
+    "unit": "$ millions",
+    "printed": "$1,265",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q1",
+    "line": "Performance Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q1",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q1",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 4, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2026Q1",
+    "line": "Performance Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 4, row 7: Acquisitions"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q1",
+    "line": "Industrial Coatings",
+    "value": 1631.0,
+    "unit": "$ millions",
+    "printed": "$1,631",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 5, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q1",
+    "line": "Industrial Coatings",
+    "value": 1562.0,
+    "unit": "$ millions",
+    "printed": "$1,562",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 5, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q1",
+    "line": "Industrial Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 5, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q1",
+    "line": "Industrial Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 5, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q1",
+    "line": "Industrial Coatings",
+    "value": 0.04,
+    "unit": "%",
+    "printed": "+4%",
+    "file": "fpa_ppg_1q2026.htm",
+    "where": "Table 5, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q2",
+    "line": "PPG total",
+    "value": 4495.0,
+    "unit": "$ millions",
+    "printed": "$4,495",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "PPG total",
+    "value": 4195.0,
+    "unit": "$ millions",
+    "printed": "$4,195",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q2",
+    "line": "Global Architectural Coatings",
+    "value": 1098.0,
+    "unit": "$ millions",
+    "printed": "$1,098",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "Global Architectural Coatings",
+    "value": 1018.0,
+    "unit": "$ millions",
+    "printed": "$1,018",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q2",
+    "line": "Global Architectural Coatings",
+    "value": -0.01,
+    "unit": "%",
+    "printed": "(1)%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q2",
+    "line": "Global Architectural Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q2",
+    "line": "Global Architectural Coatings",
+    "value": 0.06,
+    "unit": "%",
+    "printed": "+6%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 2, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q2",
+    "line": "Performance Coatings",
+    "value": 1619.0,
+    "unit": "$ millions",
+    "printed": "$1,619",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 3, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "Performance Coatings",
+    "value": 1512.0,
+    "unit": "$ millions",
+    "printed": "$1,512",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 3, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q2",
+    "line": "Performance Coatings",
+    "value": 0.0,
+    "unit": "%",
+    "printed": "—%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 3, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q2",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 3, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q2",
+    "line": "Performance Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 3, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2026Q2",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 3, row 7: Acquisitions"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q2",
+    "line": "Industrial Coatings",
+    "value": 1778.0,
+    "unit": "$ millions",
+    "printed": "$1,778",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q2",
+    "line": "Industrial Coatings",
+    "value": 1665.0,
+    "unit": "$ millions",
+    "printed": "$1,665",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q2",
+    "line": "Industrial Coatings",
+    "value": 0.05,
+    "unit": "%",
+    "printed": "+5%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q2",
+    "line": "Industrial Coatings",
+    "value": 0.0,
+    "unit": "%",
+    "printed": "—%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q2",
+    "line": "Industrial Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_2q2026.htm",
+    "where": "Table 4, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q3",
+    "line": "PPG total",
+    "value": 4353.0,
+    "unit": "$ millions",
+    "printed": "$4,353",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "PPG total",
+    "value": 4082.0,
+    "unit": "$ millions",
+    "printed": "$4,082",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 1, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q3",
+    "line": "Global Architectural Coatings",
+    "value": 1055.0,
+    "unit": "$ millions",
+    "printed": "$1,055",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "Global Architectural Coatings",
+    "value": 1012.0,
+    "unit": "$ millions",
+    "printed": "$1,012",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 2, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q3",
+    "line": "Global Architectural Coatings",
+    "value": -0.02,
+    "unit": "%",
+    "printed": "(2)%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 2, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q3",
+    "line": "Global Architectural Coatings",
+    "value": 0.04,
+    "unit": "%",
+    "printed": "+4%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 2, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q3",
+    "line": "Global Architectural Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 3, row 2: Foreign currency translation"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q3",
+    "line": "Performance Coatings",
+    "value": 1554.0,
+    "unit": "$ millions",
+    "printed": "$1,554",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "Performance Coatings",
+    "value": 1414.0,
+    "unit": "$ millions",
+    "printed": "$1,414",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 4, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q3",
+    "line": "Performance Coatings",
+    "value": 0.05,
+    "unit": "%",
+    "printed": "+5%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 4, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q3",
+    "line": "Performance Coatings",
+    "value": 0.03,
+    "unit": "%",
+    "printed": "+3%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 4, row 5: Selling prices"
+   },
+   {
+    "kind": "part: deals",
+    "period": "2026Q3",
+    "line": "Performance Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 4, row 6: Acquisitions"
+   },
+   {
+    "kind": "sales",
+    "period": "2026Q3",
+    "line": "Industrial Coatings",
+    "value": 1744.0,
+    "unit": "$ millions",
+    "printed": "$1,744",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 5, row 3: Net sales"
+   },
+   {
+    "kind": "sales",
+    "period": "2025Q3",
+    "line": "Industrial Coatings",
+    "value": 1656.0,
+    "unit": "$ millions",
+    "printed": "$1,656",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 5, row 3: Net sales"
+   },
+   {
+    "kind": "part: units",
+    "period": "2026Q3",
+    "line": "Industrial Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 5, row 4: Sales volumes"
+   },
+   {
+    "kind": "part: price",
+    "period": "2026Q3",
+    "line": "Industrial Coatings",
+    "value": 0.02,
+    "unit": "%",
+    "printed": "+2%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 5, row 5: Selling prices"
+   },
+   {
+    "kind": "part: currency",
+    "period": "2026Q3",
+    "line": "Industrial Coatings",
+    "value": 0.01,
+    "unit": "%",
+    "printed": "+1%",
+    "file": "fpa_ppg_3q2026.htm",
+    "where": "Table 5, row 6: Foreign currency translation"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2025",
+    "line": "Global Architectural Coatings",
+    "value": 3838.0,
+    "unit": "$ millions",
+    "printed": "3838000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2024",
+    "line": "Global Architectural Coatings",
+    "value": 3921.0,
+    "unit": "$ millions",
+    "printed": "3921000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2025",
+    "line": "Performance Coatings",
+    "value": 5513.0,
+    "unit": "$ millions",
+    "printed": "5513000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2024",
+    "line": "Performance Coatings",
+    "value": 5237.0,
+    "unit": "$ millions",
+    "printed": "5237000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2025",
+    "line": "Industrial Coatings",
+    "value": 6524.0,
+    "unit": "$ millions",
+    "printed": "6524000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2024",
+    "line": "Industrial Coatings",
+    "value": 6687.0,
+    "unit": "$ millions",
+    "printed": "6687000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2025",
+    "line": "PPG total",
+    "value": 15875.0,
+    "unit": "$ millions",
+    "printed": "15875000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   },
+   {
+    "kind": "tagged sales",
+    "period": "2024",
+    "line": "PPG total",
+    "value": 15845.0,
+    "unit": "$ millions",
+    "printed": "15845000000",
+    "file": "fpa_ppg_10k_2025_tagged.xml",
+    "where": "Tag RevenueFromContractWithCustomerExcludingAssessedTax"
+   }
+  ]
+ }
+}
