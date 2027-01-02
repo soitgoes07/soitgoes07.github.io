@@ -1,0 +1,400 @@
+{
+  "what": "A forecast of the average US airfare in 2027. Dollars each way, with taxes, without bag or seat fees.",
+  "made_on": "2027-01-01",
+  "last_real_fares": {
+    "quarter": "2026Q2",
+    "year": 2026,
+    "months": "April to June",
+    "fare": 278
+  },
+  "national": {
+    "2027Q1": {
+      "year": 2027,
+      "months": "January to March",
+      "fare": 301,
+      "range": {
+        "from": 286,
+        "to": 315
+      }
+    },
+    "2027Q2": {
+      "year": 2027,
+      "months": "April to June",
+      "fare": 299,
+      "range": {
+        "from": 286,
+        "to": 312
+      }
+    },
+    "2027Q3": {
+      "year": 2027,
+      "months": "July to September",
+      "fare": 279,
+      "range": {
+        "from": 260,
+        "to": 297
+      }
+    },
+    "2027Q4": {
+      "year": 2027,
+      "months": "October to December",
+      "fare": 304,
+      "range": {
+        "from": 279,
+        "to": 329
+      }
+    }
+  },
+  "fuel_used": {
+    "what": "Jet fuel, dollars a gallon, from the energy outlook",
+    "prices": {
+      "2026Q3": 3.85,
+      "2026Q4": 3.84,
+      "2027Q1": 3.09,
+      "2027Q2": 2.98,
+      "2027Q3": 3.06,
+      "2027Q4": 2.99
+    }
+  },
+  "fuel_what_ifs": {
+    "stays_at_3_85": {
+      "what": "Fuel stays at its summer 2026 price all year",
+      "prices": {
+        "2027Q1": 3.85,
+        "2027Q2": 3.85,
+        "2027Q3": 3.85,
+        "2027Q4": 3.85
+      },
+      "fares": {
+        "2027Q1": 305,
+        "2027Q2": 306,
+        "2027Q3": 287,
+        "2027Q4": 314
+      }
+    },
+    "back_to_2025_prices_by_summer": {
+      "what": "Fuel falls back to its average 2025 price by summer",
+      "prices": {
+        "2027Q1": 3.0,
+        "2027Q2": 2.4,
+        "2027Q3": 2.18,
+        "2027Q4": 2.18
+      },
+      "fares": {
+        "2027Q1": 300,
+        "2027Q2": 294,
+        "2027Q3": 270,
+        "2027Q4": 293
+      }
+    }
+  },
+  "estimated_2026": {
+    "2026Q3": {
+      "year": 2026,
+      "months": "July to September",
+      "fare": 266
+    },
+    "2026Q4": {
+      "year": 2026,
+      "months": "October to December",
+      "fare": 297
+    }
+  },
+  "from_nashville": {
+    "New York": {
+      "2027Q1": {
+        "fare": 221,
+        "range": {
+          "from": 182,
+          "to": 261
+        }
+      },
+      "2027Q2": {
+        "fare": 252,
+        "range": {
+          "from": 208,
+          "to": 297
+        }
+      },
+      "2027Q3": {
+        "fare": 214,
+        "range": {
+          "from": 175,
+          "to": 254
+        }
+      },
+      "2027Q4": {
+        "fare": 257,
+        "range": {
+          "from": 208,
+          "to": 306
+        }
+      }
+    },
+    "Miami": {
+      "2027Q1": {
+        "fare": 257,
+        "range": {
+          "from": 211,
+          "to": 302
+        }
+      },
+      "2027Q2": {
+        "fare": 244,
+        "range": {
+          "from": 201,
+          "to": 287
+        }
+      },
+      "2027Q3": {
+        "fare": 207,
+        "range": {
+          "from": 169,
+          "to": 245
+        }
+      },
+      "2027Q4": {
+        "fare": 253,
+        "range": {
+          "from": 205,
+          "to": 301
+        }
+      }
+    },
+    "Los Angeles": {
+      "2027Q1": {
+        "fare": 368,
+        "range": {
+          "from": 302,
+          "to": 434
+        }
+      },
+      "2027Q2": {
+        "fare": 364,
+        "range": {
+          "from": 300,
+          "to": 429
+        }
+      },
+      "2027Q3": {
+        "fare": 323,
+        "range": {
+          "from": 263,
+          "to": 382
+        }
+      },
+      "2027Q4": {
+        "fare": 370,
+        "range": {
+          "from": 300,
+          "to": 441
+        }
+      }
+    },
+    "Orlando": {
+      "2027Q1": {
+        "fare": 264,
+        "range": {
+          "from": 216,
+          "to": 311
+        }
+      },
+      "2027Q2": {
+        "fare": 245,
+        "range": {
+          "from": 201,
+          "to": 288
+        }
+      },
+      "2027Q3": {
+        "fare": 233,
+        "range": {
+          "from": 190,
+          "to": 276
+        }
+      },
+      "2027Q4": {
+        "fare": 260,
+        "range": {
+          "from": 210,
+          "to": 309
+        }
+      }
+    },
+    "Denver": {
+      "2027Q1": {
+        "fare": 262,
+        "range": {
+          "from": 215,
+          "to": 308
+        }
+      },
+      "2027Q2": {
+        "fare": 262,
+        "range": {
+          "from": 215,
+          "to": 309
+        }
+      },
+      "2027Q3": {
+        "fare": 239,
+        "range": {
+          "from": 195,
+          "to": 283
+        }
+      },
+      "2027Q4": {
+        "fare": 263,
+        "range": {
+          "from": 213,
+          "to": 313
+        }
+      }
+    }
+  },
+  "practice": {
+    "2027Q1": {
+      "quarters_ahead": 3,
+      "tries": 36,
+      "eight_in_ten_within": 0.049,
+      "typical_miss": 0.028,
+      "typical_miss_without_knowing_fuel": 0.03
+    },
+    "2027Q2": {
+      "quarters_ahead": 4,
+      "tries": 35,
+      "eight_in_ten_within": 0.044,
+      "typical_miss": 0.029,
+      "typical_miss_without_knowing_fuel": 0.031
+    },
+    "2027Q3": {
+      "quarters_ahead": 5,
+      "tries": 34,
+      "eight_in_ten_within": 0.066,
+      "typical_miss": 0.043,
+      "typical_miss_without_knowing_fuel": 0.04
+    },
+    "2027Q4": {
+      "quarters_ahead": 6,
+      "tries": 33,
+      "eight_in_ten_within": 0.081,
+      "typical_miss": 0.051,
+      "typical_miss_without_knowing_fuel": 0.047
+    }
+  },
+  "trip_error": {
+    "eight_in_ten_within": 0.172,
+    "where_from": "Guessing 2025 from 2022 and 2023 on trips with 100 or more passengers a day. Worked out in December 2026, before this file's own pipeline was built, and used here as given."
+  },
+  "method": [
+    "Changes are measured against the same quarter a year before, in logs.",
+    "January 2020 to June 2023 is left out: the fits don't try to explain any quarter in it.",
+    "Summer and fall 2026 come from the airfare part of the consumer price index, which is published months sooner than fares.",
+    "The four quarters of 2027 come from the price of jet fuel, using the energy outlook's own yearly changes.",
+    "The range is how far off 8 in 10 practice runs stayed. One run starts from each quarter since 2011, skipping the pandemic.",
+    "A trip's fare is its usual share of the national fare in that season, averaged over 2024 and 2025."
+  ],
+  "limits": [
+    "The practice runs used the real price of fuel. Each one is also scored without it, with fuel left where it was.",
+    "Fuel rose faster in 2026 than in any earlier season the practice runs cover, so the real range is probably wider.",
+    "No single trip's 2026 fare was looked at."
+  ],
+  "sources": {
+    "fares": {
+      "what": "Average fares between pairs of cities, 1996 on (Consumer Airfare Report, table 6)",
+      "publisher": "U.S. Department of Transportation",
+      "released": "2026-12-16",
+      "files": [
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=0",
+          "sha256": "8797f92ce78a285f1d2d9263c681fd8f1dac6238bf973f02a0e2223ae30c7932"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=50000",
+          "sha256": "c377cf82fcc7ccd0d8caefbb2b4353a5b04a33ee94ea69dee9e3e7886c44765e"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=100000",
+          "sha256": "f5daef0217c6bd3874c08337380e75f1683b51b756640cd93075c2a26874f794"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=150000",
+          "sha256": "14392850cd96f9ae3ad8c6caa251da690ce892a51443b809ee425db9ee824b59"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=200000",
+          "sha256": "acbcd9b63791ab31709bf3027ac8f5c893c9b3a3a93eac849a8a24a75234a38e"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=250000",
+          "sha256": "2ce4a621d2674dd866a70e4e05a50997e8cf492a84d9167024ada112ca384213"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=300000",
+          "sha256": "5bde6ee3221cc89b0ef0e62400b10fd409c52108681d5d60528becea1c44831f"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=350000",
+          "sha256": "8f3d7470f9c3df0566affde05c4c05e4b90997190e7922d1eebf7df5d881a606"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=400000",
+          "sha256": "2248dc886de1f46b53f048847c293beea0de9075ae5283c3eeef589b5185cd2c"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=450000",
+          "sha256": "d2cd6c45ca70bc8598714b64ce95711b867122238454a89268a6a814061aea19"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=500000",
+          "sha256": "2e02575a90d1b3d36a59a356d4b87020e1577ab18996b4d796b180ef5059004e"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=550000",
+          "sha256": "715434cb91af736c9eb5bb6f8bc14000be8377c919774553915923ce05e5d6dc"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=600000",
+          "sha256": "f08546312c3c2d7a888ac8b10c0de337e2dc4786f70a8b9e921c524f1bc4889e"
+        },
+        {
+          "url": "https://data.transportation.gov/resource/yj5y-b2ir.csv?%24select=%3A%2A%2C%2A&%24order=%3Aid&%24limit=50000&%24offset=650000",
+          "sha256": "5b21d4d234711e8b0ab89af3d0b795964319a7e63ca4d0760e0455a528f6b229"
+        }
+      ]
+    },
+    "jet_fuel": {
+      "what": "Jet fuel, U.S. Gulf Coast, weekly (WJFUELUSGULF)",
+      "publisher": "U.S. Energy Information Administration, from FRED",
+      "released": "2026-09-10",
+      "files": [
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WJFUELUSGULF",
+          "sha256": "d612b2a131dfeaca55add0f67e83f369967cf9a0a9c1dccd7f2a820520da7ae3"
+        }
+      ]
+    },
+    "airfare_price_index": {
+      "what": "Consumer price index for airline fares, monthly (CUUR0000SETG01)",
+      "publisher": "U.S. Bureau of Labor Statistics, from FRED",
+      "released": "2026-12-10",
+      "files": [
+        {
+          "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUUR0000SETG01",
+          "sha256": "c5408eebc99d2e7ceeb4c5ec1533a08f3bcf6b0c07ec62caa39db78f83924b4f"
+        }
+      ]
+    },
+    "jet_fuel_outlook": {
+      "what": "Short-Term Energy Outlook, December 2026, table 2: wholesale jet fuel by quarter",
+      "publisher": "U.S. Energy Information Administration",
+      "released": "2026-12-08",
+      "files": [
+        {
+          "url": "https://www.eia.gov/outlooks/steo/archives/dec26.pdf",
+          "sha256": "c7ae559c6b1793a3e39ed30a0ffae867df4e5b56a705239eb51d8c2d7adfe2d5"
+        }
+      ]
+    }
+  }
+}

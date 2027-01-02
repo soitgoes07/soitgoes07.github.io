@@ -18,11 +18,11 @@ from pipeline.parse_texas import RAW, SOURCE_COLUMNS, SYSTEM_COLUMNS, ParseError
 SOURCE = Path("data/source/texas")
 
 
-def pages(folder):
+def pages(folder, start="page_"):
     """The download's bytes, page by page under one header, each page checked against its SHA-256."""
     base = folder.parents[1]
     listed = [json.loads(x) for x in (base / "manifest.jsonl").read_text().splitlines()]
-    prefix = f"{folder.relative_to(base)}/page_"
+    prefix = f"{folder.relative_to(base)}/{start}"
     hashes = {e["file"]: e["sha256"] for e in listed if e["file"].startswith(prefix)}
     if not hashes:
         raise ParseError(f"the manifest lists no pages in {folder}")
